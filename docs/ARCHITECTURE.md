@@ -65,12 +65,12 @@ flowchart TD
 Separa por completo el contenido editorial de la lógica de interfaz mediante cuatro constantes exportadas:
 - `PROFILE`: URLs canónicas (`email`, `linkedin`, `github`, `whatsapp`, `formspree`, `credly`).
 - `COPY`: diccionario simétrico `{ es, en }` con `pageTitle`, `pageDescription`, etiquetas de navegación y accesibilidad, hero (`heroEyebrow`, `heroAvailability`, CTAs), `proofStats` (4 métricas), `projectFilters` (`all`, `ai`, `data`, `clients`), etiquetas del modal de Case Study, `stackTierLabels` (`core` y `ecosystem`), 3 certificaciones (`certAws*`, `certDp*`, `certGoogle*`), experiencia, educación y rutas de CV (`./cv/CV_Katherine_Gomez.pdf` vs `./cv/CV_Katherine_Gomez_en.pdf`).
-- `PROJECTS`: arreglo de 6 proyectos curados con `categories`, `impact`, `description`, `key`, `stack`, enlaces (`demo`, `repo`, `marketplace`, `accessNote`), y opcionalmente `plate` + `caseStudy`:
+- `PROJECTS`: arreglo de 6 proyectos curados con `categories`, `impact`, `description`, `key`, `stack`, enlaces (`demo`, `repo`, `marketplace`, `openVsx`, `accessNote`), y opcionalmente `plate` + `caseStudy`:
   1. `medora` (**Medora & CORA AI** — `['ai', 'clients']`, placa `'medora'`, `caseStudy`).
   2. `fabric-adventureworks` (**Data Pipeline en Microsoft Fabric — AdventureWorks2022** — `['data']`, placa `'fabric'`, `caseStudy`).
   3. `codescribe` (**CodeScribe AI** — `['ai']`, placa `'codescribe'`, `caseStudy`).
   4. `evengo` (**EvenGo** — `['ai', 'data']`, captura `./images/evengo.jpg`).
-  5. `gitsos` (**GitSOS** — `['ai']`, captura `./images/gitsos.jpg`, `marketplace: ''` renderizado como badge de publicación en VS Code Marketplace).
+  5. `gitsos` (**GitSOS** — `['ai']`, captura `./images/gitsos.jpg`, enlaces a `VS Code Marketplace` y `Open VSX`).
   6. `gogym` (**GoGYM** — `['clients', 'data']`, captura `./images/gogym.jpg`).
 - `STACK`: 4 categorías visibles simultáneamente:
   - `tier: 'core'`: `ai-llms`, `data-cloud`, `engineering`.

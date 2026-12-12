@@ -272,6 +272,10 @@ function renderProjectsList() {
         marketplaceHtml = `<span class="proj-badge">${t.marketplaceBadge}</span>`;
       }
 
+      const openVsxHtml = proj.openVsx
+        ? `<a href="${proj.openVsx}" target="_blank" rel="noopener noreferrer">${t.openVsxBtn}</a>`
+        : '';
+
       const accessHtml = proj.accessNote
         ? `<span class="proj-private">${proj.accessNote[lang]}</span>`
         : '';
@@ -286,7 +290,7 @@ function renderProjectsList() {
             <p class="proj-desc">${proj.description[lang]}</p>
             <p class="proj-key"><strong>${t.keyDecision}</strong>${proj.key[lang]}</p>
             <ul class="proj-stack">${proj.stack.map((tech) => `<li>${tech}</li>`).join('')}</ul>
-            <div class="proj-links">${demoHtml}${caseStudyHtml}${repoHtml}${marketplaceHtml}${accessHtml}</div>
+            <div class="proj-links">${demoHtml}${caseStudyHtml}${repoHtml}${marketplaceHtml}${openVsxHtml}${accessHtml}</div>
           </div>
         </article>
       `;

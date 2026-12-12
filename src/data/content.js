@@ -79,6 +79,7 @@ export const COPY = {
     demo: 'Demo en vivo',
     repo: 'Repositorio',
     marketplaceBtn: 'VS Code Marketplace',
+    openVsxBtn: 'Open VSX',
     marketplaceBadge: 'Publicada en VS Code Marketplace',
     caseStudyBtn: 'Ver arquitectura',
     keyDecision: 'Decisión clave',
@@ -226,6 +227,7 @@ export const COPY = {
     demo: 'Live demo',
     repo: 'Repository',
     marketplaceBtn: 'VS Code Marketplace',
+    openVsxBtn: 'Open VSX',
     marketplaceBadge: 'Published on VS Code Marketplace',
     caseStudyBtn: 'View architecture',
     keyDecision: 'Key decision',
@@ -540,7 +542,8 @@ export const PROJECTS = [
     stack: ['Gemini API', 'Astro', 'React', 'Tailwind CSS', 'Streaming', 'VS Code Extension'],
     demo: 'https://git-sos.vercel.app/',
     repo: 'https://github.com/KLGomez/GitSOS',
-    marketplace: ''
+    marketplace: 'https://marketplace.visualstudio.com/items?itemName=klgomez.gitsos',
+    openVsx: 'https://open-vsx.org/extension/klgomez/gitsos'
   },
   {
     id: 'gogym',
