@@ -135,6 +135,148 @@ function renderProjectPlate(plateId, title, altText) {
     `;
   }
 
+  if (plateId === 'evengo') {
+    return `
+      <svg viewBox="0 0 640 400" role="img" aria-label="${safeLabel}" font-family="'DM Sans', system-ui, sans-serif">
+        <defs>
+          <marker id="arrow-evengo-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#171918" />
+          </marker>
+          <marker id="arrow-evengo-copper" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#bd431f" />
+          </marker>
+        </defs>
+        <rect width="640" height="400" fill="#f0eedf" />
+        <rect x="24" y="24" width="592" height="352" rx="20" fill="#f7f5ea" stroke="#171918" stroke-opacity="0.16" stroke-width="1.5" />
+
+        <rect x="42" y="42" width="256" height="28" rx="14" fill="#dfee97" stroke="#171918" stroke-opacity="0.2" />
+        <text x="170" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#171918">EVENGO · ETL + LLM FINOPS 2×</text>
+
+        <rect x="42" y="102" width="122" height="130" rx="14" fill="#f0eedf" stroke="#171918" stroke-width="1.5" />
+        <text x="103" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#171918">Datos GCBA</text>
+        <text x="103" y="170" text-anchor="middle" font-size="11.5" fill="#171918" fill-opacity="0.8">Open Data</text>
+        <text x="103" y="188" text-anchor="middle" font-size="11.5" fill="#171918" fill-opacity="0.8">+ Clima</text>
+
+        <rect x="186" y="102" width="126" height="130" rx="14" fill="#bd431f" />
+        <text x="249" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#f7f5ea">ETL &amp; Trimming</text>
+        <text x="249" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f7f5ea">FinOps · 2× cuota</text>
+        <text x="249" y="188" text-anchor="middle" font-size="11.5" fill="#f7f5ea" fill-opacity="0.92">~2 → 4+ consultas</text>
+
+        <rect x="334" y="102" width="126" height="130" rx="14" fill="#171918" />
+        <text x="397" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#f0eedf">Gemini API</text>
+        <text x="397" y="170" text-anchor="middle" font-size="11.5" fill="#dfee97">Vercel Serverless</text>
+        <text x="397" y="188" text-anchor="middle" font-size="11.5" fill="#f0eedf" fill-opacity="0.82">Agente eventos</text>
+
+        <rect x="482" y="102" width="116" height="130" rx="14" fill="#dfee97" stroke="#171918" stroke-width="1.5" />
+        <text x="540" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#171918">PWA + iCal</text>
+        <text x="540" y="170" text-anchor="middle" font-size="11.5" fill="#171918">React UI</text>
+        <text x="540" y="188" text-anchor="middle" font-size="11.5" fill="#171918">Export agenda</text>
+
+        <path d="M 164 167 L 180 167" fill="none" stroke="#bd431f" stroke-width="2" marker-end="url(#arrow-evengo-copper)" />
+        <path d="M 312 167 L 328 167" fill="none" stroke="#171918" stroke-width="2" marker-end="url(#arrow-evengo-dark)" />
+        <path d="M 460 167 L 476 167" fill="none" stroke="#171918" stroke-width="2" marker-end="url(#arrow-evengo-dark)" />
+
+        <path d="M 249 232 L 249 276 M 397 232 L 397 276 M 540 232 L 540 276" fill="none" stroke="#bd431f" stroke-width="1.6" stroke-dasharray="4 3" />
+
+        <rect x="42" y="276" width="556" height="70" rx="14" fill="#171918" />
+        <circle cx="70" cy="311" r="7" fill="#e46f48" />
+        <text x="90" y="307" font-size="14.5" font-weight="700" fill="#f0eedf">CI/CD Automatizado</text>
+        <text x="90" y="327" font-size="12" fill="#dfee97">Tests unitarios con Vitest · Pipeline en GitHub Actions · Payload optimizado</text>
+      </svg>
+    `;
+  }
+
+  if (plateId === 'gitsos') {
+    return `
+      <svg viewBox="0 0 640 400" role="img" aria-label="${safeLabel}" font-family="'DM Sans', system-ui, sans-serif">
+        <defs>
+          <marker id="arrow-gitsos-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#f0eedf" />
+          </marker>
+          <marker id="arrow-gitsos-copper" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#e46f48" />
+          </marker>
+        </defs>
+        <rect width="640" height="400" fill="#171918" />
+        <rect x="24" y="24" width="592" height="352" rx="20" fill="#171918" stroke="#f0eedf" stroke-opacity="0.22" stroke-width="1.5" />
+
+        <rect x="46" y="44" width="256" height="28" rx="14" fill="#dfee97" />
+        <text x="174" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#171918">GITSOS · STREAMING &amp; DEVTOOLS</text>
+
+        <rect x="46" y="106" width="238" height="96" rx="14" fill="#f7f5ea" />
+        <text x="64" y="136" font-size="14.5" font-weight="700" fill="#171918">Error / Merge Conflict</text>
+        <text x="64" y="158" font-size="12.5" fill="#171918" fill-opacity="0.8">Logs de consola y ramas Git</text>
+        <text x="64" y="178" font-size="12" font-weight="600" fill="#bd431f">Diagnóstico interactivo</text>
+
+        <rect x="356" y="106" width="238" height="96" rx="14" fill="#e46f48" />
+        <text x="374" y="136" font-size="14.5" font-weight="700" fill="#171918">Astro + React / VS Code</text>
+        <text x="374" y="158" font-size="12.5" fill="#171918">Guía Web + Extensión IDE</text>
+        <text x="374" y="178" font-size="12" font-weight="700" fill="#171918">Contexto de flujo de trabajo</text>
+
+        <rect x="356" y="248" width="238" height="98" rx="14" fill="#f0eedf" />
+        <text x="374" y="278" font-size="14.5" font-weight="700" fill="#171918">Gemini API</text>
+        <text x="374" y="299" font-size="13.5" font-weight="700" fill="#bd431f">(Streaming)</text>
+        <text x="374" y="322" font-size="12" fill="#171918" fill-opacity="0.8">Respuestas progresivas en vivo</text>
+
+        <rect x="46" y="248" width="238" height="98" rx="14" fill="#dfee97" />
+        <text x="64" y="278" font-size="14.5" font-weight="700" fill="#171918">Resolución Paso a Paso</text>
+        <text x="64" y="300" font-size="12.5" fill="#171918">Comandos seguros de rescate</text>
+        <text x="64" y="322" font-size="12" font-weight="700" fill="#9a3416">VS Code Marketplace · Open VSX</text>
+
+        <path d="M 284 154 L 350 154" fill="none" stroke="#f0eedf" stroke-width="2.4" marker-end="url(#arrow-gitsos-light)" />
+        <path d="M 475 202 L 475 242" fill="none" stroke="#e46f48" stroke-width="2.4" marker-end="url(#arrow-gitsos-copper)" />
+        <path d="M 356 297 L 290 297" fill="none" stroke="#f0eedf" stroke-width="2.4" marker-end="url(#arrow-gitsos-light)" />
+      </svg>
+    `;
+  }
+
+  if (plateId === 'gogym') {
+    return `
+      <svg viewBox="0 0 640 400" role="img" aria-label="${safeLabel}" font-family="'DM Sans', system-ui, sans-serif">
+        <defs>
+          <marker id="arrow-gogym-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#171918" />
+          </marker>
+          <marker id="arrow-gogym-copper" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#bd431f" />
+          </marker>
+        </defs>
+        <rect width="640" height="400" fill="#f0eedf" />
+        <rect x="24" y="24" width="592" height="352" rx="20" fill="#f7f5ea" stroke="#171918" stroke-opacity="0.16" stroke-width="1.5" />
+
+        <rect x="48" y="44" width="254" height="28" rx="14" fill="#dfee97" stroke="#171918" stroke-opacity="0.2" />
+        <text x="175" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#171918">GOGYM · DESPLIEGUE ON-PREMISE ×2</text>
+
+        <rect x="48" y="146" width="146" height="108" rx="14" fill="#f0eedf" stroke="#171918" stroke-width="1.5" />
+        <circle cx="68" cy="172" r="5" fill="#bd431f" />
+        <text x="80" y="176" font-size="13.5" font-weight="700" fill="#171918">Web Admin</text>
+        <text x="64" y="200" font-size="12" fill="#171918" fill-opacity="0.8">React · Roles RBAC</text>
+        <text x="64" y="220" font-size="12" fill="#171918" fill-opacity="0.8">Check-in y socios</text>
+
+        <rect x="234" y="146" width="148" height="108" rx="14" fill="#171918" />
+        <text x="250" y="178" font-size="14" font-weight="700" fill="#f0eedf">NestJS API</text>
+        <text x="250" y="202" font-size="12" fill="#dfee97">Auth JWT · Roles</text>
+        <text x="250" y="222" font-size="12" fill="#f0eedf" fill-opacity="0.82">Asistencia y cuotas</text>
+
+        <rect x="422" y="88" width="170" height="92" rx="14" fill="#bd431f" />
+        <text x="438" y="118" font-size="14" font-weight="700" fill="#f7f5ea">MongoDB</text>
+        <text x="438" y="139" font-size="12.5" font-weight="500" fill="#f7f5ea">Instancia local</text>
+        <text x="438" y="159" font-size="11.5" fill="#f7f5ea" fill-opacity="0.92">2 gimnasios on-premise</text>
+
+        <rect x="422" y="220" width="170" height="112" rx="14" fill="#171918" stroke="#bd431f" stroke-width="2" />
+        <rect x="438" y="234" width="84" height="20" rx="10" fill="#dfee97" />
+        <text x="480" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="#171918">OPERACIÓN</text>
+        <text x="438" y="276" font-size="14" font-weight="700" fill="#f0eedf">Control Morosidad</text>
+        <text x="438" y="298" font-size="11.5" font-weight="500" fill="#e46f48">Métricas y reemplazo</text>
+        <text x="438" y="314" font-size="11.5" font-weight="500" fill="#e46f48">de registro en papel</text>
+
+        <path d="M 194 200 L 228 200" fill="none" stroke="#171918" stroke-width="2.2" marker-end="url(#arrow-gogym-dark)" />
+        <path d="M 382 182 L 402 182 L 402 134 L 416 134" fill="none" stroke="#bd431f" stroke-width="2.2" marker-end="url(#arrow-gogym-copper)" />
+        <path d="M 382 218 L 402 218 L 402 276 L 416 276" fill="none" stroke="#171918" stroke-width="2.2" marker-end="url(#arrow-gogym-dark)" />
+      </svg>
+    `;
+  }
+
   return `
     <svg viewBox="0 0 640 400" role="img" aria-label="${safeLabel}" font-family="'DM Sans', system-ui, sans-serif">
       <defs>

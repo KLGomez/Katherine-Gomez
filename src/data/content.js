@@ -501,8 +501,8 @@ export const PROJECTS = [
     id: 'evengo',
     name: 'EvenGo',
     categories: ['ai', 'data'],
-    plate: '',
-    image: './images/evengo.jpg',
+    plate: 'evengo',
+    image: '',
     context: { es: 'IA + ETL + FinOps', en: 'AI + ETL + FinOps' },
     impact: {
       es: '2× consultas por cuota de tokens (~2 → 4+) · CI/CD con Vitest',
@@ -524,8 +524,8 @@ export const PROJECTS = [
     id: 'gitsos',
     name: 'GitSOS',
     categories: ['ai'],
-    plate: '',
-    image: './images/gitsos.jpg',
+    plate: 'gitsos',
+    image: '',
     context: { es: 'Asistente Dev · VS Code Extension', en: 'Dev Assistant · VS Code Extension' },
     impact: {
       es: 'Publicada como extensión gratuita en VS Code Marketplace · Streaming',
@@ -549,8 +549,8 @@ export const PROJECTS = [
     id: 'gogym',
     name: 'GoGYM',
     categories: ['clients', 'data'],
-    plate: '',
-    image: './images/gogym.jpg',
+    plate: 'gogym',
+    image: '',
     context: { es: 'Cliente real · On-premise', en: 'Real client · On-premise' },
     impact: {
       es: 'Desplegado on-premise en 2 gimnasios · Mejor control de morosidad',
