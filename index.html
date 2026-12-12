@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Katherine Lujan Gomez · AI &amp; Data Engineer | Python · SQL · AWS · LLMs</title>
+    <meta
+      name="description"
+      content="AI &amp; Data Engineer con entregas end-to-end en producción: agentes LLM con LangChain/Gemini (FinOps), pipelines ETL y arquitectura Medallón en Microsoft Fabric, plataformas en AWS y despliegues on-premise en Argentina y remoto LATAM."
+    />
+    <meta name="author" content="Katherine Lujan Gomez" />
+    <meta name="theme-color" content="#f0eedf" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Katherine Lujan Gomez · AI &amp; Data Engineer" />
+    <meta
+      property="og:description"
+      content="Agentes LLM con FinOps, pipelines ETL en Microsoft Fabric, plataformas en AWS y entregas end-to-end para clientes reales."
+    />
+    <meta property="og:image" content="./images/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Katherine Lujan Gomez · AI &amp; Data Engineer" />
+    <meta
+      name="twitter:description"
+      content="AI &amp; Data Engineer · Python · SQL · AWS · Microsoft Fabric · LangChain &amp; Gemini."
+    />
+    <meta name="twitter:image" content="./images/og-cover.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Katherine Lujan Gomez",
+        "jobTitle": "AI & Data Engineer",
+        "email": "mailto:katherinelujangomez@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Buenos Aires",
+          "addressRegion": "CABA / AMBA",
+          "addressCountry": "AR"
+        },
+        "knowsAbout": [
+          "AI Engineering",
+          "LLM Agents",
+          "LLM FinOps",
+          "LangChain",
+          "Data Engineering",
+          "Microsoft Fabric",
+          "Medallion Architecture",
+          "Python",
+          "SQL",
+          "FastAPI",
+          "AWS"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/katherinelujangomez/",
+          "https://github.com/KLGomez",
+          "https://www.credly.com/badges/b8255d84-9540-4350-ad6d-7059c958eeca/public_url"
+        ]
+      }
+    </script>
+
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('kg-theme');
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#141513');
+          }
+          var savedLang = localStorage.getItem('kg-lang');
+          var lang = savedLang || ((navigator.language || '').toLowerCase().startsWith('en') ? 'en' : 'es');
+          if (lang === 'en' || lang === 'es') {
+            document.documentElement.lang = lang;
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" id="skipLink">Saltar al contenido principal</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="Katherine Lujan Gomez">
+          Katherine<span>.</span>
+        </a>
+
+        <nav class="site-nav" id="nav" aria-label="Navegación principal">
+          <a href="#about">Sobre mí</a>
+          <a href="#value">En qué ayudo</a>
+          <a href="#projects">Proyectos</a>
+          <a href="#exp">Experiencia</a>
+          <a href="#stack">Stack</a>
+          <a href="#edu">Educación</a>
+          <a href="#contact">Contacto</a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="lang-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" data-lang="es" aria-pressed="true">ES</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+
+          <button
+            type="button"
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Cambiar a modo oscuro"
+            aria-pressed="false"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+            </svg>
+          </button>
+
+          <a
+            class="cv-link"
+            id="cvTop"
+            data-cv-link
+            href="./cv/CV_Katherine_Gomez.pdf"
+            download="CV_Katherine_Gomez.pdf"
+          >
+            Descargar CV
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero tilo" id="top" aria-labelledby="heroTitle">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="hero-eyebrow" id="heroEyebrow">AI &amp; Data Engineer · Python · SQL · AWS · LLMs &amp; Agents</p>
+            <h1 class="hero-title" id="heroTitle">Sistemas de Datos e IA<br /><em>en producción.</em></h1>
+            <p class="bodycopy" id="heroBio">
+              Diseño, construyo y despliego agentes con LLMs, pipelines de datos y plataformas en la nube u on-premise para clientes reales. Certificada en AWS (CLF-C02) y preparando Microsoft Fabric (DP-700).
+            </p>
+            <p class="hero-availability" id="heroAvailability">
+              Buenos Aires (CABA / AMBA) · Presencial / Híbrido · Remoto LATAM
+            </p>
+
+            <div class="hero-actions">
+              <a class="cta cta-primary" href="#projects" id="heroPrimary">Ver proyectos</a>
+              <a class="cta cta-secondary" href="#contact" id="heroSecondary">Hablemos</a>
+            </div>
+
+            <ul class="hero-links" aria-label="Perfiles y contacto directo">
+              <li><a href="https://github.com/KLGomez" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/katherinelujangomez/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a href="mailto:katherinelujangomez@gmail.com">katherinelujangomez@gmail.com</a></li>
+            </ul>
+          </div>
+
+          <div class="hero-stage">
+            <div
+              id="visual"
+              tabindex="0"
+              role="region"
+              aria-label="Escena interactiva 3D de Tilo. Usa el cursor o las flechas del teclado para mover la mirada y la tecla Inicio para centrar."
+            >
+              <div class="canvas-mount"></div>
+
+              <svg
+                class="fallback-art"
+                viewBox="0 0 440 440"
+                width="440"
+                height="440"
+                role="img"
+                aria-label="Ilustración estática de Tilo en cerámica crema y cobre"
+              >
+                <defs>
+                  <radialGradient id="tiloShadow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#36311a" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#36311a" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="tiloCeramic" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f7f5ea" />
+                    <stop offset="100%" stop-color="#ded8ba" />
+                  </linearGradient>
+                  <linearGradient id="tiloCopper" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#cd5a33" />
+                    <stop offset="100%" stop-color="#9e3918" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="220" cy="364" rx="112" ry="20" fill="url(#tiloShadow)" />
+                <line x1="234" y1="88" x2="244" y2="54" stroke="url(#tiloCopper)" stroke-width="5" stroke-linecap="round" />
+                <circle cx="246" cy="48" r="9" fill="#dfee97" stroke="#171918" stroke-width="2" />
+                <rect x="197" y="218" width="46" height="32" rx="10" fill="#777867" />
+                <rect x="130" y="280" width="26" height="58" rx="13" fill="url(#tiloCeramic)" transform="rotate(14 143 309)" />
+                <circle cx="133" cy="339" r="15" fill="url(#tiloCopper)" />
+                <rect x="284" y="280" width="26" height="58" rx="13" fill="url(#tiloCeramic)" transform="rotate(-14 297 309)" />
+                <circle cx="307" cy="339" r="15" fill="url(#tiloCopper)" />
+                <rect x="158" y="240" width="124" height="94" rx="34" fill="url(#tiloCeramic)" stroke="#171918" stroke-opacity="0.12" stroke-width="2" />
+                <circle cx="220" cy="283" r="15" fill="url(#tiloCopper)" />
+                <circle cx="220" cy="283" r="7" fill="#101b1a" />
+                <circle cx="116" cy="158" r="24" fill="url(#tiloCopper)" />
+                <circle cx="112" cy="158" r="16" fill="url(#tiloCeramic)" />
+                <circle cx="324" cy="158" r="24" fill="url(#tiloCopper)" />
+                <circle cx="328" cy="158" r="16" fill="url(#tiloCeramic)" />
+                <rect x="122" y="88" width="196" height="142" rx="44" fill="url(#tiloCeramic)" stroke="#171918" stroke-opacity="0.12" stroke-width="2" />
+                <rect x="142" y="114" width="156" height="94" rx="28" fill="#777867" />
+                <rect x="148" y="119" width="144" height="84" rx="24" fill="#101b1a" />
+                <rect x="180" y="148" width="16" height="28" rx="8" fill="#dfee97" />
+                <rect x="244" y="148" width="16" height="28" rx="8" fill="#dfee97" />
+              </svg>
+
+              <p id="metrics" class="sr-only" aria-live="off"></p>
+            </div>
+
+            <div class="stage-footer">
+              <button type="button" class="stage-action" id="action">Saludar a Tilo</button>
+              <p class="hero-response" id="response" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="proof-bar" id="proofBar" aria-label="Indicadores clave de impacto">
+        <div class="wrap">
+          <ul class="proof-grid" id="proofGrid">
+            <li class="proof-item">
+              <strong>1.5+ años</strong>
+              <span>entregas end-to-end para PyMEs en producción</span>
+            </li>
+            <li class="proof-item">
+              <strong>2×</strong>
+              <span>consultas al agente por cuota de tokens (LLM FinOps)</span>
+            </li>
+            <li class="proof-item">
+              <strong>AWS CLF-C02</strong>
+              <span>certificada (Credly) · preparando Microsoft DP-700</span>
+            </li>
+            <li class="proof-item">
+              <strong>VS Code</strong>
+              <span>extensión GitSOS publicada en Marketplace</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="aboutTitle">
+        <div class="wrap about-layout">
+          <div>
+            <h2 class="section-title" id="aboutTitle">Sobre mí</h2>
+            <p class="section-prose" id="aboutProse">
+              Trabajo de punta a punta con clientes reales: relevamiento de requerimientos, estimación de tiempos, diseño de arquitectura, desarrollo, despliegue en la nube u on-premise y soporte. Mi foco une Ingeniería de Datos e IA aplicada con criterio de costos (FinOps).
+            </p>
+          </div>
+
+          <aside class="now-card" id="nowBlock" aria-labelledby="nowHeading">
+            <h3 class="now-heading" id="nowHeading">Ahora mismo…</h3>
+            <ul class="now-list" id="nowList">
+              <li>preparando la certificación Microsoft Fabric Data Engineer (DP-700),</li>
+              <li>completando la Tecnicatura Universitaria en Programación en UNaB (19/24 materias)</li>
+              <li>y proyectando la Licenciatura en Ciencia de Datos (2027 · 6/30 materias por equivalencia).</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section-tinted" id="value" aria-labelledby="valueTitle">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title" id="valueTitle">En qué puedo ayudar</h2>
+            <p class="section-lead" id="valueLead"></p>
+          </div>
+          <ol class="value-grid" id="valueList"></ol>
+        </div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projectsTitle">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title" id="projectsTitle">Proyectos</h2>
+            <p class="section-lead" id="projectsLead"></p>
+          </div>
+          <div class="project-filters" id="projectFilters" role="group" aria-label="Filtrar proyectos por enfoque"></div>
+          <div class="projects-list" id="projectsList"></div>
+        </div>
+      </section>
+
+      <section class="section section-tinted" id="exp" aria-labelledby="expTitle">
+        <div class="wrap exp-layout">
+          <div class="section-head">
+            <h2 class="section-title" id="expTitle">Experiencia</h2>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </section>
+
+      <section class="section" id="stack" aria-labelledby="stackTitle">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title" id="stackTitle">Stack</h2>
+            <p class="section-lead" id="stackLead"></p>
+          </div>
+
+          <div class="stack-grid" id="stackGrid"></div>
+        </div>
+      </section>
+
+      <section class="section section-tinted" id="edu" aria-labelledby="eduTitle">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title" id="eduTitle">Educación y certificaciones</h2>
+          </div>
+          <div class="certs-grid" id="certsGrid"></div>
+          <div class="edu-list" id="eduList"></div>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contactTitle">
+        <div class="wrap contact-layout">
+          <div class="contact-info">
+            <h2 class="section-title" id="contactTitle">Hablemos</h2>
+            <p class="section-lead" id="contactLead"></p>
+
+            <p class="contact-email">
+              <a href="mailto:katherinelujangomez@gmail.com">katherinelujangomez&#8203;@gmail.com</a>
+            </p>
+
+            <div class="contact-actions">
+              <button type="button" class="btn-secondary" id="copyEmail">Copiar correo</button>
+              <a class="btn-secondary" href="https://wa.me/541138726478" target="_blank" rel="noopener noreferrer">
+                WhatsApp +54 11 3872-6478
+              </a>
+              <a class="btn-secondary" href="https://github.com/KLGomez" target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+              <a class="btn-secondary" href="https://www.linkedin.com/in/katherinelujangomez/" target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            </div>
+
+            <p class="status-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+          </div>
+
+          <form class="contact-form" id="contactForm" action="https://formspree.io/f/xovaoyvn" method="POST">
+            <label for="fieldName">
+              <span id="labelName">Nombre</span>
+              <input id="fieldName" name="name" type="text" autocomplete="name" required />
+            </label>
+
+            <label for="fieldEmail">
+              <span id="labelEmail">Correo</span>
+              <input id="fieldEmail" name="email" type="email" autocomplete="email" required />
+            </label>
+
+            <label for="fieldMessage">
+              <span id="labelMessage">Mensaje</span>
+              <textarea id="fieldMessage" name="message" rows="5" required></textarea>
+            </label>
+
+            <input class="hp-field" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="form-actions">
+              <button type="submit" class="cta cta-primary form-submit" id="formSubmit">Enviar mensaje</button>
+            </div>
+
+            <p class="status-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p id="footerCopy">© 2026 Katherine Lujan Gomez · Buenos Aires, AR · CABA / AMBA &amp; Remoto LATAM</p>
+        <a
+          class="footer-cv"
+          id="cvFooter"
+          data-cv-link
+          href="./cv/CV_Katherine_Gomez.pdf"
+          download="CV_Katherine_Gomez.pdf"
+        >
+          Descargar CV
+        </a>
+      </div>
+    </footer>
+
+    <dialog class="case-modal" id="caseModal" aria-labelledby="caseModalTitle">
+      <div class="case-modal-card">
+        <div class="case-modal-head">
+          <div>
+            <span class="case-modal-kicker" id="caseModalKicker"></span>
+            <h2 class="case-modal-title" id="caseModalTitle"></h2>
+          </div>
+          <button type="button" class="case-modal-close" id="caseModalClose" aria-label="Cerrar detalle de arquitectura">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="case-modal-body" id="caseModalBody"></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
