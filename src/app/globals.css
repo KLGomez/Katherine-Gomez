@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #f0eedf;
+  --surface: #f7f5ea;
+  --surface-alt: #e8e5d4;
+  --line: rgba(23, 25, 24, 0.14);
+  --line-strong: rgba(23, 25, 24, 0.28);
+  --ink: #171918;
+  --mute: #545748;
+  --copper: #bd431f;
+  --copper-ink: #9a3416;
+  --copper-hover: #9a3416;
+  --btn-bg: #171918;
+  --btn-ink: #f7f5ea;
+  --btn-hover: #2b2e2c;
+  --lime: #dfee97;
+  --focus-ring: #9a3416;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg: #141513;
+  --surface: #1d1f1b;
+  --surface-alt: #252822;
+  --line: rgba(240, 238, 223, 0.14);
+  --line-strong: rgba(240, 238, 223, 0.28);
+  --ink: #f0eedf;
+  --mute: #b7b9ad;
+  --copper: #e46f48;
+  --copper-ink: #e46f48;
+  --copper-hover: #f08967;
+  --btn-bg: #f0eedf;
+  --btn-ink: #141513;
+  --btn-hover: #ffffff;
+  --lime: #dfee97;
+  --focus-ring: #dfee97;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-copper: var(--copper);
+  --color-copper-ink: var(--copper-ink);
+  --color-copper-hover: var(--copper-hover);
+  --color-btn-bg: var(--btn-bg);
+  --color-btn-ink: var(--btn-ink);
+  --color-lime: var(--lime);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --font-display: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+.hero-glow {
+  background: radial-gradient(ellipse at 75% 45%, #e2dfc6, transparent 54%);
+}
+
+html[data-theme="dark"] .hero-glow {
+  background: radial-gradient(
+    ellipse at 75% 45%,
+    rgba(228, 111, 72, 0.16),
+    rgba(223, 238, 151, 0.04) 45%,
+    transparent 65%
+  );
+}
