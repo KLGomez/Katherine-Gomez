@@ -780,7 +780,7 @@ export const projectsDataEn: ProjectData[] = [
         },
       ],
       learningsAndNextSteps:
-        'Migrating incrementally from a client SPA to Next.js and NestJS proved the value of adapter mappers and concurrent mongodb-memory-server E2E testing. Before production launch of the full-stack app, key audit items remain: validating JWTs inside KioskOrAdminGuard instead of trusting the gogym_session cookie in route.js, making IdempotencyInterceptor’s lock claim atomic prior to handler execution, restricting non-transactional payment fallbacks, moving rate-limiter storage to Redis, and building admin billing/audit screens.',
+        'Migrating incrementally to Next.js and NestJS separated the interface from the backend and made it possible to test concurrent workflows. The next priorities are stronger server-side authorization, transactional consistency and integrity tests.',
     },
   },
   {
@@ -811,7 +811,7 @@ export const projectsDataEn: ProjectData[] = [
         'Users sign in with GitHub OAuth 2.0 (minimal read-only profile scopes), double-submit CSRF protection and single-use Redis code exchange (GETDEL).',
         'Upon submitting a public GitHub URL, NestJS checks the global kill-switch, active job idempotency and atomic daily/monthly quotas in Redis (fail-closed), persists the Job in MongoDB and enqueues it in BullMQ.',
         'The frontend opens a Bearer-authenticated Server-Sent Events (SSE) stream (@microsoft/fetch-event-source) for live stage updates.',
-        'The BullMQ worker decrypts the user’s token using AES-256-GCM and invokes the internal FastAPI service (constant-time X-Internal-Secret check).',
+        'The BullMQ worker calls the FastAPI analysis service over an authenticated service-to-service connection.',
         'LangGraph fetches the repo tree in one GitHub Git Trees API call, strips secrets/binaries, routes between direct synthesis or parallel Send() Map-Reduce on Google Gemini, sanitizes and self-validates structure.',
         'NestJS persists the Markdown in MongoDB and pushes the terminal SSE event to the browser viewer, rendered safely with DOMPurify.',
       ],
@@ -902,7 +902,7 @@ export const projectsDataEn: ProjectData[] = [
         'Physicians book appointments in Next.js; NestJS persists the record in MongoDB and asynchronously sends a Resend email with an RFC 5545 (.ics) invite (24h and 2h alarms) tagged with appointment_id.',
         'Delivery, open and bounce events arrive via verified Svix webhooks; on email.bounced, NestJS fires a VAPID Web Push alert to the doctor, sends a WhatsApp fallback via Evolution API and emits an RxJS SSE event to invalidate TanStack Query caches.',
         'To digitize lab results or imaging on mobile, the app requests a 300s Presigned PUT URL from NestJS, uploads directly to Cloudflare R2 / AWS S3 and stores metadata in MongoDB.',
-        'For clinical queries or SOAP drafts, NestJS proxies authenticated requests (HttpOnly JWT → X-Internal-Service-Key + X-Doctor-Id) to cora-service, which queries MongoDB live, calls Google Gemini (gemini-3.8-flash, temp=0.2) and renders interactive cards with 1-click copy into the evolution note modal.',
+        'For clinical questions or draft notes, NestJS authenticates the clinician and forwards the request to CORA. The copilot reads only authorized context and returns a draft for the clinician to review.',
       ],
       stackDecisions: [
         {
@@ -960,7 +960,7 @@ export const projectsDataEn: ProjectData[] = [
         },
       ],
       learningsAndNextSteps:
-        'Decoupling the NestJS core from the FastAPI AI service isolated Python dependencies cleanly and highlighted concrete hardening items before handling live patient data: enabling end-to-end SSE pass-through in NestJS (removing response.text() buffering), validating Svix signatures via req.rawBody fail-closed, removing dev fallback secrets, enforcing multi-tenant doctorId ownership checks, moving the SSE bus to Redis Pub/Sub and replacing scaffold tests.',
+        'Separating NestJS from the FastAPI service isolates Python dependencies. Before expanding the deployment, the priorities are strengthening access controls, reviewing production configuration and adding tests for data isolation.',
     },
   },
 ];

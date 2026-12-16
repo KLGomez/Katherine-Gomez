@@ -72,7 +72,7 @@ El orden actual de `portfolio.data.ts` (`#1 CodeScribe AI`, `#2 Medora`, `#3 GoG
 2. **`#2 EvenGo`** (*Destacado*) — Demo interactiva rápida + 140 tests + Oxlint 0 errores + enfoque claro en **LLM FinOps** y failover `Gemini → Groq`.
 3. **`#3 GoGYM`** (*Destacado*) — Demuestra rigor backend transaccional (`NestJS`, concurrencia atómica, `Idempotency-Key`, rotación JWT, E2E con `mongodb-memory-server`) + demo navegable en Netlify.
 4. **`#4 CodeScribe AI`** (*Destacado*) — El techo arquitectónico más alto del portfolio (`LangGraph Map-Reduce`, `BullMQ`, `Redis fail-closed`, 235+ tests). Debe subir a `#1` **apenas despliegues su modo `/demo` de costo `$0` y hagas merge a `main`**.
-5. **`#5 Medora`** (*Secundario / En endurecimiento hasta resolver seguridad y deploy*) — Técnicamente muy rico, pero hoy tiene secretos fallback en repo público, bypass de firma `Svix`, IDOR pendiente y tests scaffold; exponerlo arriba hoy ante un Tech Lead curioso es arriesgado.
+5. **Medora** (caso de cliente, con una iteración técnica aún en revisión): priorizar el aporte, el alcance probado y el estado antes de mostrarlo como una solución lista para producción.
 
 ### Fortaleza y debilidad de cada proyecto
 
@@ -82,11 +82,11 @@ El orden actual de `portfolio.data.ts` (`#1 CodeScribe AI`, `#2 Medora`, `#3 GoG
 
 #### `#2 Medora`
 * **Qué compra un recruiter / Tech Lead:** Arquitectura políglota realista orientada a negocio (agenda `SSE`, `.ics` RFC 5545 + `Svix` + fallback automático WhatsApp/Web Push, subida directa a `Cloudflare R2`/`AWS S3` sin pasar por servidor, `CORA AI` en solo lectura y adaptabilidad `Docker` + `Vercel Serverless`).
-* **Qué objeción o duda levanta:** **Es el proyecto con mayor riesgo reputacional si un Tech Lead audita el código hoy.** `src/data/content.js` afirma *"Cliente real · Producción · 0 turnos superpuestos · Código privado"* y *"LangChain + AWS S3"*, pero los repositorios están en GitHub con secretos fallback hardcodeados (`INTERNAL_SERVICE_KEY`, `JWT_SECRET`, `'password123'`), `langchain` instalado sin usarse, tests scaffold `"Hello World!"` en NestJS y sin `liveUrl`.
+* **Qué aclarar:** diferenciar la versión instalada de la iteración actual y describir los controles pendientes de validación a alto nivel, sin valores ni detalles internos.
 
 #### `#3 GoGYM`
 * **Qué compra un recruiter / Tech Lead:** Madurez sólida en ingeniería backend: control atómico anti-overbooking probado con `Promise.all` en `mongodb-memory-server`, rotación de `refresh_token` con *reuse detection* + *single-flight* en cliente, pagos inmutables en centavos con `Idempotency-Key` y auditoría transversal con redacción de secretos.
-* **Qué objeción o duda levanta:** Sus ramas más avanzadas (`feat/initial-api` y `feat/api-integration`) no están en `main`; en `route.js` existe una vulnerabilidad obvia de proxy (`gogym_session === 'admin'`); en `src/data/content.js` el link de demo apunta a la landing (`go-gym-langing.vercel.app`) en vez de la app demo (`somosgogym.netlify.app/login`); y el flujo de caja/auditoría aún no tiene pantallas en frontend.
+* **Qué aclarar:** separar la versión de desarrollo de la demo pública, enlazar a la pantalla correcta y explicar qué flujos ya tienen interfaz.
 
 #### `#4 EvenGo`
 * **Qué compra un recruiter / Tech Lead:** Ingeniería **LLM FinOps** medible y testeada (`trimForLLM`, *short-circuit* a 0 tokens, *sliding window*, failover `Gemini → Groq → estático`), integración de datos reales del GCBA, **140 tests en Vitest** y **0 warnings en Oxlint** en CI.
@@ -101,7 +101,7 @@ El orden actual de `portfolio.data.ts` (`#1 CodeScribe AI`, `#2 Medora`, `#3 GoG
 ## 4. Red Flags y Fricciones de Conversión
 
 1. **Contradicciones fácticas graves entre el sitio live (`src/data/content.js`) y el código real auditado:**
-   * En `src/data/content.js`, **Medora** figura como *"Código privado · Desplegado en 1 consultorio · 0 turnos superpuestos"* usando `LangChain` y **GoGYM** como *"Desplegado on-premise en 2 gimnasios"* enlazando a `GoGYM-Project` y `go-gym-langing.vercel.app`. Sin embargo, la auditoría del código muestra repositorios en GitHub (`Medora-back`, `GoGYM-back`, `GoGYM-front`), `langchain` sin importar en `cora-service`, `liveUrl` pendiente, auto-seeding demo y código clave aún en ramas feature. Si un Hiring Manager abre el repo desde tu portfolio y detecta que la historia comercial no coincide con el código o los commits, **se destruye la confianza en toda la entrevista**.
+   * Presentar por separado las instalaciones del cliente, las demos públicas y las ramas de investigación. Adjuntar evidencia no sensible y no atribuir métricas ni tecnologías a una versión que no se pueda verificar.
 2. **Cuatro de cinco proyectos sin prueba ejecutable (`liveUrl: "[COMPLETAR MANUALMENTE]"`) y ramas ocultas en GitHub:**
    * Un recruiter no clona 3 repositorios Docker para ver cómo funciona una app: dedica 30 segundos a hacer clic en *Live Demo*. Hoy `CodeScribe AI` (que incluso tiene un modo `/demo` sin costo de tokens), `Medora`, y la app full-stack de `GoGYM` no tienen enlace activo en `portfolio.data.ts`, y en `CodeScribe AI`, `GoGYM`, `EvenGo` y `GitSOS` el mejor código vive en `release/ola-0-1`, `feat/*`, `develop` o `chore/post-publicacion` en lugar de `main`.
 3. **Capturas reales ignoradas y `og:image` roto en redes:**
@@ -109,7 +109,7 @@ El orden actual de `portfolio.data.ts` (`#1 CodeScribe AI`, `#2 Medora`, `#3 GoG
 4. **Crisis de posicionamiento y efecto "todólogo" en el CTA:**
    * `index.html` vende `AI & Data Engineer`, `PORTFOLIO_MASTER_CONTENT.md` vende `Full-Stack & AI Engineer`, y `contactLead` pide simultáneamente *Junior AI Engineer, Forward-Deployed AI, Data Engineer o Full-Stack*. Pedir 4 roles distintos en el último bloque antes del formulario hace que ni el recruiter de Data ni el de Full-Stack te perciban como especialista.
 5. **Bloqueadores de seguridad visibles en repositorios públicos (`Medora`, `GoGYM`, `EvenGo`, `GitSOS`):**
-   * Un Tech Lead que inspecciona tus repos antes de llamarte a entrevista va a encontrar `JWT_SECRET` y `INTERNAL_SERVICE_KEY` con defaults hardcodeados (`Medora`), bypass de cookie no-`HttpOnly` `gogym_session === 'admin'` (`GoGYM/route.js`), `CORS *` + `allow_credentials=True` (`cora-service`), endpoints de chat IA públicos sin rate-limiting (`EvenGo`, `GitSOS`) y `webhooks` sin `req.rawBody` (`Medora`). Dejar esto en repos públicos sin corregir o al menos documentar como deuda en progreso baja la evaluación de seniority.
+   * Antes de ampliar un despliegue, un Tech Lead esperaría ver autorización del lado del servidor, gestión centralizada de credenciales, validación de integraciones y pruebas de aislamiento de datos.
 6. **Ausencia total de bases de datos relacionales (`SQL` / `PostgreSQL`) en `portfolio.data.ts`:**
    * Aunque `src/data/content.js` menciona `SQL (SQL Server, PostgreSQL, MySQL)`, **los 5 proyectos unificados en `portfolio.data.ts` usan exclusivamente `MongoDB`** (o son stateless). Para roles Full-Stack y Backend en LATAM/remoto, no mostrar al menos un proyecto o módulo con modelado relacional, migraciones y SQL en código es una fricción seria en filtros técnicos.
 7. **Brecha de conversión en `portfolio.data.ts` y enlaces rotos:**
@@ -195,8 +195,8 @@ El orden actual de `portfolio.data.ts` (`#1 CodeScribe AI`, `#2 Medora`, `#3 GoG
 #### Mejoras de Alto Impacto (1 semana)
 1. **Desplegar `/demo` de `CodeScribe AI` y reordenar el Home:** Publicar el frontend estático de `CodeScribe AI` apuntando al modo `/demo` curado (costo `$0/mes` de LLM), reordenar el portfolio colocando arriba **proyectos 100 % verificables en vivo** (`GitSOS`, `EvenGo`, `CodeScribe AI`, `GoGYM`), y grabar **3 GIFs o videos Loom de 30–45 segundos** mostrando flujo real de cada sistema.
 2. **Cerrar los 4 blockers de seguridad en repos públicos antes de mandar CVs masivamente:**
-   * `GoGYM`: reparar `route.js` (no confiar en cookie `gogym_session`) y mover `KIOSK_API_KEY` a `.required()` en prod.
-   * `Medora`: eliminar defaults de `JWT_SECRET`, `INTERNAL_SERVICE_KEY` y `'password123'`, validar `req.rawBody` en `Svix` y restringir `CORS` en `cora-service`.
+   * **GoGYM:** validar la autorización del lado del servidor y revisar la configuración de producción.
+   * **Medora:** revisar la gestión de credenciales, la autenticación entre servicios, la validación de notificaciones y la separación de acceso por profesional.
    * `EvenGo` y `GitSOS`: restringir `CORS` y añadir rate-limiting en `/api/chat`.
 3. **Completar `portfolio.data.ts` como fuente única del nuevo sitio:** Agregar al tipo `ProfileData` las propiedades de conversión (`email`, `linkedin`, `github`, `cvEsUrl`, `cvEnUrl`, `availability`, `englishLevel`, `certifications`, `experienceSummary`) y reemplazar la data actual desincronizada en `src/data/content.js`.
 4. **Alinear historia real de clientes y formación:** Asegurar que tu CV, LinkedIn y `src/data/content.js` cuenten exactamente lo mismo que el código público de GitHub (qué está desplegado en clientes reales, qué es MVP/demo y qué stack usó cada versión).
@@ -227,6 +227,6 @@ El orden actual de `portfolio.data.ts` (`#1 CodeScribe AI`, `#2 Medora`, `#3 GoG
 * **Qué evalúa el Hiring Manager:** Si elegiste MongoDB por comodidad de tutorial o si entendés el modelo relacional, ACID y modelado de datos.
 * **Estrategia de respuesta recomendada:** Validá con hechos de tu propio código sin sobreactuar: *"Elegí MongoDB en estos proyectos por agilidad con esquemas documentales y soporte de Replica Set, pero apliqué disciplina estricta de integridad: en GoGYM implementé transacciones multi-documento, montos en centavos enteros, índices compuestos únicos para evitar overbooking y colecciones append-only para pagos y auditoría; y en agregaciones ($facet, $lookup) evité N+1. También trabajé con SQL Server en mi formación de datos y entiendo cuándo un modelo financiero o multi-tenant justifica ir directo a PostgreSQL."*
 
-#### 5. *"En tu portfolio hablás mucho de seguridad, FinOps y testing, pero en tus repos públicos hay secretos por defecto hardcodeados, endpoints de chat sin rate-limiting y ramas sin mergear a `main`. ¿Qué criterio usás para decidir cuándo un código está listo para producción?"*
+#### 5. ¿Cómo validás que una versión está lista para producción y qué evidencia mostrarías sin exponer detalles internos?
 * **Qué evalúa el Tech Lead:** Madurez ingenieril real (*production readiness*), capacidad de autocrítica y si entendés la diferencia entre *"funciona en local"* y *"es seguro en producción"*.
 * **Estrategia de respuesta recomendada:** Convertí la objeción en demostración de criterio Staff-level: *"Justamente mantuve esos repos en ramas de desarrollo/pre-staging y documenté esas brechas en auditoría porque no considero que estén listos para tráfico productivo real hasta cerrarlas: por ejemplo, en GoGYM tengo pendiente cerrar el trust de cookie en el BFF de check-in y hacer atómico el claim de idempotencia; en Medora pasar req.rawBody en Svix y quitar fallbacks de desarrollo; y en EvenGo/GitSOS agregar rate-limiting en Edge antes de abrir `/api/chat`. A diferencia de un MVP, mi checklist de salida a producción exige fail-closed en secretos y cuotas, CI verde y merge limpio a `main`."*

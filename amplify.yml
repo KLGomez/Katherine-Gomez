@@ -9,6 +9,7 @@ frontend:
         - npm run build
         - node tests/check-static-export.mjs
         - node tests/check-portfolio-content.mjs
+        - node tests/check-public-copy.mjs
   artifacts:
     baseDirectory: out
     files:
