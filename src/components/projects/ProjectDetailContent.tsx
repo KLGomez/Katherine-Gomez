@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { GithubIcon } from '@/components/icons/BrandIcons';
 import { ProjectPlate } from '@/components/projects/ProjectPlate';
+import { CodeScribeArchitecture } from './CodeScribeArchitecture';
 import { getLocalizedProjectBySlug, getLocalizedProjects, UI_COPY } from '@/data/i18n';
 import { isValidExternalUrl, profileData, type ProjectSlug } from '@/data/portfolio.data';
 import { useLocale } from '@/lib/locale';
@@ -182,7 +183,8 @@ export function ProjectDetailContent({ slug }: ProjectDetailContentProps) {
         </header>
 
         <figure className="overflow-hidden rounded-[24px] border border-line bg-surface">
-          <ProjectPlate slug={metadata.slug} title={project.name} locale={locale} />
+          {metadata.slug === 'codescribe-ai' ? <CodeScribeArchitecture locale={locale} /> :
+            <ProjectPlate slug={metadata.slug} title={project.name} locale={locale} />}
           <figcaption className="px-5 py-4 text-sm text-mute">{summary.visual}</figcaption>
         </figure>
 
