@@ -12,8 +12,8 @@ import {
   type ProjectCategory,
 } from '@/data/portfolio.data';
 import { useLocale } from '@/lib/locale';
-import { ArchitectureCard } from './ProjectArchitecture';
-import { CodeScribeCard } from './CodeScribeArchitecture';
+import { ProjectFlowPreview, projectFlowDecision } from './ProjectFlowPreview';
+import styles from './ProjectShowcase.module.css';
 
 export function ProjectsExplorer() {
   const { locale } = useLocale();
@@ -157,8 +157,8 @@ export function ProjectsExplorer() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
-          {filteredProjects.map((project) => {
+        <div className={styles.grid} data-project-showcase>
+          {filteredProjects.map((project, index) => {
             const { metadata, cardPreview } = project;
             const liveHref = isValidExternalUrl(metadata.links.liveUrl)
               ? metadata.links.liveUrl
@@ -178,26 +178,29 @@ export function ProjectsExplorer() {
             return (
               <article
                 key={metadata.slug}
-                className="flex h-full flex-col overflow-hidden rounded-[22px] border border-line bg-surface transition-colors hover:border-line-strong"
+                className={`${styles.card} flex h-full flex-col gap-4 rounded-[22px] border border-line bg-surface p-4 transition-colors hover:border-copper-ink sm:p-5`}
               >
+                <div className="flex items-center justify-between gap-2">
+                  <span aria-hidden="true" className="font-display text-sm font-bold tabular-nums text-copper-ink">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-right text-xs font-semibold tracking-wide text-copper-ink uppercase">
+                    {t.categoryLabels[metadata.category]}
+                  </span>
+                </div>
+
                 <Link
                   href={`/projects/${metadata.slug}`}
-                  className="block w-full overflow-hidden border-b border-line bg-surface-alt"
+                  aria-label={`${t.caseStudyBtn}: ${cardPreview.title}`}
+                  className="block rounded-xl transition-colors hover:ring-1 hover:ring-copper-ink"
                 >
-                  {metadata.slug === 'codescribe-ai' ? <CodeScribeCard locale={locale} /> :
-                    <ArchitectureCard slug={metadata.slug} locale={locale} />}
+                  <ProjectFlowPreview slug={metadata.slug} locale={locale} />
                 </Link>
 
-                <div className="flex flex-1 flex-col gap-3.5 p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-semibold tracking-wide text-copper-ink uppercase">
-                      {t.categoryLabels[metadata.category]}
-                    </span>
-                    <span className="inline-flex items-center rounded-full border border-line bg-bg px-3 py-1 text-xs font-medium text-ink">
-                      {metadata.statusBadge}
-                    </span>
-                  </div>
-
+                <div className="flex flex-1 flex-col gap-3">
+                  <span className="inline-flex self-start items-center rounded-full border border-line bg-bg px-3 py-1 text-xs font-medium text-ink">
+                    {metadata.statusBadge}
+                  </span>
                   <h3 className="font-display text-xl font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-2xl">
                     <Link
                       href={`/projects/${metadata.slug}`}
@@ -211,6 +214,10 @@ export function ProjectsExplorer() {
 
                   <p className="text-sm leading-relaxed text-mute">
                     {cardPreview.executiveSummary}
+                  </p>
+
+                  <p className="border-l-2 border-copper-ink pl-3 text-sm leading-snug text-ink">
+                    {projectFlowDecision(metadata.slug, locale)}
                   </p>
 
                   <ul className="mt-auto flex flex-wrap gap-2 pt-2">

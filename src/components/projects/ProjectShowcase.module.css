@@ -1,0 +1,29 @@
+.grid {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.card { min-width: 0; }
+@media (min-width: 768px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+  .card { grid-column: span 2; }
+  .card:last-child:nth-child(odd) { grid-column: 2 / span 2; }
+}
+@media (min-width: 1100px) {
+  .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .card:last-child:nth-child(odd) { grid-column: span 2; }
+  .card:last-child:nth-child(3n + 1) { grid-column: 3 / span 2; }
+  .card:nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / span 2; }
+}
+.plate {
+  background-color: var(--surface-alt);
+  background-image: radial-gradient(circle, var(--line) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+.diagram { display: block; width: 100%; height: auto; }
+.diagram text { font-family: var(--font-body); font-weight: 700; font-size: 12.5px; fill: var(--ink); }
+.node { fill: var(--surface); stroke: var(--line-strong); }
+.decision { fill: var(--surface); stroke: var(--copper-ink); }
+.output { fill: color-mix(in srgb, var(--surface) 82%, var(--lime) 18%); stroke: var(--line-strong); }
+.wire { fill: none; stroke: var(--copper-ink); stroke-width: 1.5; }
+.alternate { stroke-dasharray: 3 3; }
+.pin { fill: var(--copper-ink); }
