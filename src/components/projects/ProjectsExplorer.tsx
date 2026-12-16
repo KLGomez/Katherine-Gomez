@@ -13,6 +13,7 @@ import {
 } from '@/data/portfolio.data';
 import { useLocale } from '@/lib/locale';
 import { ProjectPlate } from './ProjectPlate';
+import { CodeScribeCard } from './CodeScribeArchitecture';
 
 export function ProjectsExplorer() {
   const { locale } = useLocale();
@@ -183,7 +184,8 @@ export function ProjectsExplorer() {
                   href={`/projects/${metadata.slug}`}
                   className="block w-full overflow-hidden border-b border-line bg-surface-alt"
                 >
-                  <ProjectPlate slug={metadata.slug} title={project.name} locale={locale} />
+                  {metadata.slug === 'codescribe-ai' ? <CodeScribeCard locale={locale} /> :
+                    <ProjectPlate slug={metadata.slug} title={project.name} locale={locale} />}
                 </Link>
 
                 <div className="flex flex-1 flex-col gap-3.5 p-6">
