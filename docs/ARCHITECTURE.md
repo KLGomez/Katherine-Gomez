@@ -10,9 +10,9 @@ Este documento explica cómo está diseñado, tipado y conectado el portfolio pr
 Presenta el posicionamiento profesional (**Full-Stack & Applied AI Engineer · TypeScript · Python · AWS CLF-C02**), métricas verificables (`proofStats`), 5 casos de estudio técnicos profundos en rutas estáticas dedicadas (`/projects/[slug]`), matriz de habilidades por dominio, certificaciones, formación académica y canales de contacto directo, manteniendo la identidad visual **Tilo** (tema claro crema/cobre y oscuro obsidiana/lima) y una escena 3D interactiva en WebGL con degradación limpia a SVG.
 
 ### Actores, entradas, decisiones y salidas
-- **Fuente única de verdad (`src/data/portfolio.data.ts`):** centraliza `profileData`, `projectsData`, `PROJECT_CATEGORIES`, `ALL_PROJECT_TAGS` y los helpers `getProjectBySlug` e `isValidExternalUrl`.
-- **Capa Server Components / SSG (`src/app/`):** `RootLayout`, `HomePage`, `ProjectDetailPage` (pre-renderizado en build time con `generateStaticParams` y `generateMetadata`), `NotFoundPage`, `Footer` y `ProjectPlate`.
-- **Capa Client Components (`'use client'`):** encapsula exclusivamente estado interactivo y APIs de navegador en `Navbar` (menú móvil), `ThemeToggle` (`useSyncExternalStore`), `TiloStage` (Three.js dinámico + fallback SVG), `ProjectsExplorer` (filtros por categoría y tag) y `ContactSection` (portapapeles + Formspree).
+- **Fuente única de verdad (`src/data/portfolio.data.ts`) e i18n (`src/data/i18n.ts`, `src/lib/locale.ts`):** centralizan `profileData`/`profileDataEn`, `projectsData`/`projectsDataEn`, `UI_COPY` (`ES`/`EN`), `PROJECT_CATEGORIES`, `ALL_PROJECT_TAGS` y los helpers `getProjectBySlug` e `isValidExternalUrl`.
+- **Capa Server Components / SSG (`src/app/`):** `RootLayout`, `HomePage`, `ProjectDetailPage` (pre-renderizado en build time con `generateStaticParams` y `generateMetadata`).
+- **Capa Client Components (`'use client'`):** encapsula estado interactivo, idioma (`LanguageSwitch`, `HomeContent`, `ProjectDetailContent`, `NotFoundPage`), tema (`ThemeToggle`), Three.js (`TiloStage`), filtros (`ProjectsExplorer`) y contacto (`ContactSection`).
 - **Estáticos (`public/`):** `favicon.svg`, `images/og-cover.png`, capturas en `images/*.jpg` y CVs (`cv/CV_Katherine_Gomez.pdf` y `cv/CV_Katherine_Gomez_en.pdf`).
 - **Salidas externas:** envío `POST` a **Formspree** (`profileData.contact.formspree`) con campo honeypot `_gotcha` y enlaces verificados (GitHub, LinkedIn, Credly, WhatsApp, demos y VS Code Marketplace).
 
