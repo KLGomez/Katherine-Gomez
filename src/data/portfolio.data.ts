@@ -198,12 +198,12 @@ export const profileData: ProfileData = {
   brandLabel: 'Katherine.',
   location: 'Buenos Aires, AR',
   availability: 'Buenos Aires (CABA / AMBA) · Presencial / Híbrido · Remoto LATAM',
-  eyebrow: 'Full-Stack & Applied AI Engineer · TypeScript · Python · AWS CLF-C02',
+  eyebrow: 'Desarrolladora de software e IA aplicada',
   headline:
-    'Construyo aplicaciones Full-Stack y copilotos de IA listos para producción, con foco en seguridad, concurrencia y experiencia de usuario.',
+    'Construyo agentes de IA y aplicaciones que automatizan procesos reales.',
   heroSubtitle: [
-    'Full-Stack & Applied AI Engineer (TypeScript · React / Next.js · NestJS · Python / FastAPI).',
-    'Arquitectura modular, APIs resilientes en MongoDB/Redis y sistemas con LLMs diseñados con control real de costos (FinOps).',
+    'Desarrollo APIs con Python y FastAPI, integro sistemas y llevo el resultado a interfaces en React.',
+    'En cada caso te muestro qué construí, qué decisiones tomé y cómo lo probé.',
   ],
   specializations: [
     'Full-Stack Engineering',
@@ -211,8 +211,8 @@ export const profileData: ProfileData = {
     'AWS Cloud (CLF-C02)',
   ],
   cta: {
-    primaryLabel: 'Hablemos',
-    primaryHref: '#contact',
+    primaryLabel: 'Ver casos de estudio',
+    primaryHref: '#projects',
     secondaryLabel: 'Descargar CV',
     secondaryHref: '/cv/CV_Katherine_Gomez.pdf',
   },
@@ -232,16 +232,16 @@ export const profileData: ProfileData = {
       label: 'extensión GitSOS publicada en Marketplace + web en Vercel',
     },
     {
-      value: '235+ & 140',
-      label: 'tests automatizados en CI (CodeScribe AI & EvenGo)',
+      value: 'CodeScribe AI',
+      label: 'orquestación con FastAPI y LangGraph',
     },
     {
       value: 'AWS CLF-C02',
       label: 'certificada oficialmente (Credly) · preparando DP-700',
     },
     {
-      value: '5 Ecosistemas',
-      label: 'Full-Stack + IA aplicada con seguridad y LLM FinOps',
+      value: 'EvenGo',
+      label: 'demo pública de un agente con herramientas y proveedores alternativos',
     },
   ],
   bio: [
@@ -414,19 +414,13 @@ export const profileData: ProfileData = {
     },
   ],
   education: [
+    { period: 'Diciembre 2026 · En curso', title: 'Python para Desarrollo de Agentes con IA', institution: 'EducaciónIT', details: 'Formación aplicada al desarrollo de agentes con Python.', tag: 'En curso' },
     {
       period: '2023 – Actualidad',
       title: 'Tecnicatura Universitaria en Programación',
       institution: 'Universidad Nacional Guillermo Brown (UNaB)',
-      details: '19 de 24 materias aprobadas.',
+      details: 'Tecnicatura en curso.',
       tag: 'Carrera en curso',
-    },
-    {
-      period: 'Inicio 2027',
-      title: 'Licenciatura en Ciencia de Datos',
-      institution: 'Universidad Nacional Guillermo Brown (UNaB)',
-      details: '6 de 30 materias aprobadas por equivalencia.',
-      tag: 'Próximo paso',
     },
     {
       period: 'Feb – Nov 2025 · 395 hs',
@@ -449,7 +443,7 @@ export const profileData: ProfileData = {
     { name: 'Español', level: 'Nativo' },
     {
       name: 'Inglés',
-      level: 'B1+ (lectura técnica fluida; práctica conversacional en curso)',
+      level: 'B1+ (buena lectura técnica; práctica conversacional en curso)',
     },
   ],
 };
@@ -598,8 +592,8 @@ export const projectsData: ProjectData[] = [
       category: 'Full-Stack & IA Aplicada',
       role: 'Arquitectura Serverless, Ingeniería LLM/FinOps, Desarrollo Frontend React/PWA, Integración de APIs/ETL y QA/Testing',
       status:
-        'En vivo en Vercel (125 commits en develop, 140 tests en 9 suites, 0 errores en Oxlint, CI en GitHub Actions; main pendiente de merge)',
-      statusBadge: 'En Vivo · 140 Tests CI',
+        'Aplicación pública en Vercel. El código y la automatización de pruebas se pueden consultar por separado.',
+      statusBadge: 'Aplicación pública',
       links: {
         repoUrl: 'https://github.com/KLGomez/EvenGo',
         liveUrl: 'https://even-go.vercel.app/',
@@ -738,24 +732,10 @@ export const projectsData: ProjectData[] = [
       category: 'Full-Stack & Operaciones',
       role: 'Arquitectura Full-Stack, Desarrollo Backend NestJS/MongoDB, Migración a Next.js App Router, Seguridad de Sesiones e Integridad Transaccional',
       status:
-        'Demo SPA pública operativa en Netlify; API NestJS y App Next.js en Release Candidate (ramas feat/* pendientes de merge a main)',
-      statusBadge: 'Demo en Vivo · Release Candidate',
+        'El proyecto tuvo implementaciones locales en dos gimnasios. El enlace público abre una demo SPA con datos simulados, distinta de esas instalaciones.',
+      statusBadge: 'Demo pública · Datos simulados',
       links: {
-        repoUrl: 'https://github.com/KLGomez/GoGYM-back',
-        additionalRepos: [
-          {
-            label: 'Frontend App (Next.js)',
-            url: 'https://github.com/KLGomez/GoGYM-front',
-          },
-          {
-            label: 'Landing Page',
-            url: 'https://github.com/KLGomez/GoGYM-langing',
-          },
-          {
-            label: 'Demo SPA (Vite)',
-            url: 'https://github.com/KLGomez/GoGYM-Demo',
-          },
-        ],
+        repoUrl: 'https://github.com/KLGomez/GoGYM-Demo',
         liveUrl: '[COMPLETAR MANUALMENTE]',
         demoUrl: 'https://somosgogym.netlify.app/login',
       },
@@ -897,8 +877,8 @@ export const projectsData: ProjectData[] = [
       category: 'IA & Sistemas Distribuidos',
       role: 'Arquitectura de Microservicios, Desarrollo Full-Stack TypeScript/Python, Ingeniería de IA/LangGraph y DevSecOps',
       status:
-        'Release Candidate / Pre-Staging (rama release/ola-0-1 en los 3 repositorios; 235+ tests pasando en CI)',
-      statusBadge: 'Release Candidate · 235+ Tests CI',
+        'Versión de prueba con código público. El modo de demostración es local; no hay una URL pública enlazada.',
+      statusBadge: 'Versión de prueba · Código público',
       links: {
         repoUrl: 'https://github.com/KLGomez/CodeScribeAI-back',
         additionalRepos: [
@@ -1070,20 +1050,10 @@ export const projectsData: ProjectData[] = [
       category: 'Full-Stack & IA Aplicada',
       role: 'Arquitectura Full-Stack Políglota, Desarrollo Backend NestJS/FastAPI, Frontend Mobile-First y Diseño de Copiloto IA',
       status:
-        'MVP Avanzado · En Endurecimiento (adaptación serverless para Vercel lista; pendiente de remediación de seguridad, tests y deploy)',
-      statusBadge: 'MVP Avanzado · En Endurecimiento',
+        'Una versión se implementó en un consultorio. La arquitectura de este caso incluye una iteración posterior que sigue en revisión técnica; no hay demo pública.',
+      statusBadge: 'Caso de cliente · Revisión técnica',
       links: {
-        repoUrl: 'https://github.com/KLGomez/Medora-back',
-        additionalRepos: [
-          {
-            label: 'Frontend (Mobile-First PWA)',
-            url: 'https://github.com/KLGomez/Medora-front',
-          },
-          {
-            label: 'Servicio CORA AI (FastAPI)',
-            url: 'https://github.com/KLGomez/CORA-AI-service',
-          },
-        ],
+        repoUrl: 'https://github.com/KLGomez/Medora-front',
         liveUrl: '[COMPLETAR MANUALMENTE]',
       },
     },

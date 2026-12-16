@@ -1,6 +1,6 @@
 'use client';
 
-import { Award, Download, ExternalLink, GraduationCap, Languages, Mail } from 'lucide-react';
+import { ArrowRight, Award, Download, ExternalLink, GraduationCap, Languages } from 'lucide-react';
 import { ContactSection } from '@/components/contact/ContactSection';
 import { TiloStage } from '@/components/hero/TiloStage';
 import { GithubIcon, LinkedinIcon } from '@/components/icons/BrandIcons';
@@ -72,7 +72,7 @@ export function HomeContent() {
                 href={profile.cta.primaryHref}
                 className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-btn-bg bg-btn-bg px-7 text-base font-medium text-btn-ink transition-all hover:-translate-y-0.5 hover:border-copper-hover hover:bg-copper-hover hover:text-[#f7f5ea]"
               >
-                <Mail className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 <span>{profile.cta.primaryLabel}</span>
               </a>
 

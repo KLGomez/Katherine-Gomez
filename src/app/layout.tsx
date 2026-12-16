@@ -21,7 +21,7 @@ const dmSans = DM_Sans({
 });
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://katherine-gomez-portfolio.vercel.app';
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://main.dlvfp8cjtgcej.amplifyapp.com';
 
 export const viewport: Viewport = {
   themeColor: '#f0eedf',
@@ -30,11 +30,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${profileData.name} · Full-Stack & Applied AI Engineer`,
+    default: `${profileData.name} · Software & Applied AI Developer`,
     template: `%s · ${profileData.name}`,
   },
   description:
-    'Full-Stack & Applied AI Engineer (TypeScript, React, Next.js, NestJS, Python, FastAPI). Sistemas distribuidos, agentes LLM con FinOps, seguridad aplicativa y AWS Cloud (CLF-C02).',
+    'Software & Applied AI Developer (TypeScript, React, Next.js, NestJS, Python, FastAPI). Sistemas distribuidos, agentes LLM con FinOps, seguridad aplicativa y AWS Cloud (CLF-C02).',
   authors: [{ name: profileData.name }],
   icons: {
     icon: '/favicon.svg',
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_AR',
     url: SITE_URL,
-    title: `${profileData.name} · Full-Stack & Applied AI Engineer`,
+    title: `${profileData.name} · Software & Applied AI Developer`,
     description:
-      'Aplicaciones Full-Stack y copilotos de IA listos para producción con TypeScript, NestJS, FastAPI, LangGraph, Google Gemini y AWS.',
+      'Casos de estudio de agentes de IA, APIs e integraciones con Python, FastAPI, LangGraph y React.',
     images: [
       {
         url: '/images/og-cover.png',
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${profileData.name} · Full-Stack & Applied AI Engineer`,
+    title: `${profileData.name} · Software & Applied AI Developer`,
     description:
       'TypeScript · Next.js · NestJS · Python · FastAPI · LangGraph · Google Gemini · AWS CLF-C02.',
     images: ['/images/og-cover.png'],
@@ -68,7 +68,7 @@ const PERSON_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profileData.name,
-  jobTitle: 'Full-Stack & Applied AI Engineer',
+  jobTitle: 'Software & Applied AI Developer',
   email: `mailto:${profileData.contact.email}`,
   address: {
     '@type': 'PostalAddress',
