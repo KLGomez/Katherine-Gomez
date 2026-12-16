@@ -8,6 +8,7 @@ frontend:
       commands:
         - npm run build
         - node tests/check-static-export.mjs
+        - node tests/check-portfolio-content.mjs
   artifacts:
     baseDirectory: out
     files:

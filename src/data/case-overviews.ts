@@ -1,0 +1,98 @@
+import type { ProjectSlug } from './portfolio.data';
+import type { Locale } from '@/lib/locale';
+
+type CaseOverview = {
+  title: string;
+  subtitle: string;
+  problem: string;
+  contribution: string;
+  evidence: string;
+  visual: string;
+};
+
+export const caseOverviews: Record<Locale, Record<ProjectSlug, CaseOverview>> = {
+  es: {
+    'codescribe-ai': {
+      title: 'CodeScribe AI — Documentación de arquitectura con IA',
+      subtitle: 'Convierte un repositorio en una guía técnica y diagramas, con seguimiento del análisis en tiempo real.',
+      problem: 'Documentar repositorios lleva tiempo y un análisis largo no debería bloquear la interfaz.',
+      contribution: 'Construí el flujo asíncrono de análisis con Python, FastAPI y LangGraph, integrado con GitHub y una interfaz React.',
+      evidence: 'Código público, diagrama y flujo técnico. La demo descrita en el caso corre localmente; no es un servicio publicado.',
+      visual: 'Diagrama de arquitectura: de la cola de análisis a la documentación generada.',
+    },
+    evengo: {
+      title: 'EvenGo — Agente para planificar salidas en Buenos Aires',
+      subtitle: 'Combina eventos de la ciudad y el clima para recomendar actividades y armar un itinerario.',
+      problem: 'Elegir una salida obliga a cruzar horarios, ubicaciones y clima en varias páginas.',
+      contribution: 'Integré datos públicos, clima y herramientas del agente en React. Reduje el contenido enviado al modelo y sumé alternativas cuando falla un proveedor.',
+      evidence: 'La agenda pública y el repositorio están disponibles. El caso explica qué datos se recortan antes de llamar al modelo.',
+      visual: 'Captura de la agenda cultural pública de EvenGo.',
+    },
+    gitsos: {
+      title: 'GitSOS — Guía de Git y extensión para VS Code',
+      subtitle: 'Ayuda paso a paso para aprender Git y resolver errores desde la web o el editor.',
+      problem: 'Un error o un conflicto de Git puede detener el trabajo de alguien que recién empieza.',
+      contribution: 'Construí la guía web, el asistente con respuestas en tiempo real y la extensión de VS Code.',
+      evidence: 'La web y la ficha de la extensión en Visual Studio Marketplace se pueden abrir sin pedir acceso al código.',
+      visual: 'Captura de la guía web de GitSOS con el asistente abierto.',
+    },
+    medora: {
+      title: 'Medora — Gestión de turnos y copiloto CORA',
+      subtitle: 'Organiza la agenda de un consultorio y reúne el contexto para una consulta en un copiloto de solo lectura.',
+      problem: 'Una agenda dispersa y los recordatorios manuales dificultan el seguimiento de turnos.',
+      contribution: 'Diseñé CORA como servicio Python/FastAPI y trabajé en la agenda y los recordatorios de la plataforma.',
+      evidence: 'Una versión se implementó en un consultorio. El diagrama describe una iteración posterior en revisión; no muestra datos clínicos ni es una demo pública.',
+      visual: 'Diagrama del sistema de agenda, notificaciones y copiloto; no es una captura clínica.',
+    },
+    gogym: {
+      title: 'GoGYM — Gestión de gimnasios y acceso QR',
+      subtitle: 'Reúne socios, membresías, asistencia y reservas en una sola herramienta operativa.',
+      problem: 'Los registros dispersos dificultan seguir vencimientos y controlar la asistencia.',
+      contribution: 'En equipo, trabajé en el desarrollo y las pruebas de un sistema con roles, asistencia y control de membresías.',
+      evidence: 'El proyecto tuvo instalaciones locales en dos gimnasios. El enlace público es una demo aparte, con datos ficticios.',
+      visual: 'Captura del panel de la demo de GoGYM con datos simulados.',
+    },
+  },
+  en: {
+    'codescribe-ai': {
+      title: 'CodeScribe AI — AI-assisted architecture documentation',
+      subtitle: 'Turns a repository into a technical guide and diagrams, with analysis progress visible in real time.',
+      problem: 'Documenting repositories takes time, and long-running analysis should not block the interface.',
+      contribution: 'I built the asynchronous analysis workflow with Python, FastAPI and LangGraph, integrated with GitHub and a React interface.',
+      evidence: 'Public code, an architecture diagram and a technical walkthrough. The demo mode in the case runs locally; it is not a hosted service.',
+      visual: 'Architecture diagram: from the analysis queue to generated documentation.',
+    },
+    evengo: {
+      title: 'EvenGo — AI agent for planning outings in Buenos Aires',
+      subtitle: 'Combines city events and weather to suggest activities and build an itinerary.',
+      problem: 'Planning an outing means checking schedules, locations and weather across several sites.',
+      contribution: 'I integrated public data, weather and agent tools into React. I trimmed model inputs and added fallback when a provider fails.',
+      evidence: 'The public events app and source are available. The case explains which data is removed before calling the model.',
+      visual: 'Screenshot of the public EvenGo events guide.',
+    },
+    gitsos: {
+      title: 'GitSOS — Git guide and VS Code extension',
+      subtitle: 'Step-by-step help with Git and troubleshooting from the web or the editor.',
+      problem: 'A Git error or merge conflict can bring a beginner’s work to a halt.',
+      contribution: 'I built the web guide, the streaming assistant and the VS Code extension.',
+      evidence: 'The web app and the Visual Studio Marketplace listing are public.',
+      visual: 'Screenshot of the GitSOS web guide with its assistant open.',
+    },
+    medora: {
+      title: 'Medora — Appointment workflows and the CORA copilot',
+      subtitle: 'Organizes appointments and brings context into a read-only copilot for consultations.',
+      problem: 'Disconnected calendars and manual reminders make appointments harder to track.',
+      contribution: 'I designed CORA as a Python/FastAPI service and worked on the platform’s scheduling and reminder workflows.',
+      evidence: 'A version was deployed at a clinic. This diagram describes a later iteration under review and contains no patient data; there is no public demo.',
+      visual: 'Diagram of scheduling, notifications and the copilot; not a clinical screenshot.',
+    },
+    gogym: {
+      title: 'GoGYM — Gym operations and QR check-in',
+      subtitle: 'Brings memberships, attendance, bookings and check-in into one operations tool.',
+      problem: 'Scattered records make it hard to track membership renewals and attendance.',
+      contribution: 'As part of a team, I contributed to development and testing of role-based access, attendance and membership workflows.',
+      evidence: 'The project had on-premises deployments at two gyms. The public link shows a separate demo with fictional data.',
+      visual: 'Screenshot of the GoGYM demo dashboard with simulated data.',
+    },
+  },
+};

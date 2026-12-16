@@ -110,7 +110,7 @@ export function ProjectPlate({ slug, title, locale = 'es' }: ProjectPlateProps) 
           {isEn ? 'DOMPurify · Strict CSP' : 'DOMPurify · CSP estricta'}
         </text>
         <text x="64" y="322" fontSize="12" fontWeight="700" fill="#9a3416">
-          {isEn ? '235+ Automated Tests' : '235+ Tests automatizados'}
+          {isEn ? 'Public code' : 'Código público'}
         </text>
 
         <path

@@ -1,3 +1,4 @@
+import { caseOverviews } from './case-overviews';
 import {
   profileData,
   projectsData,
@@ -118,7 +119,7 @@ export interface UiCopy {
 
 export const UI_COPY: Record<Locale, UiCopy> = {
   es: {
-    pageTitle: 'Katherine Lujan Gomez · Full-Stack & Applied AI Engineer',
+    pageTitle: 'Katherine Lujan Gomez · Software & Applied AI Developer',
     skipToContent: 'Saltar al contenido principal',
     navAria: 'Navegación principal',
     mobileNavAria: 'Navegación móvil',
@@ -148,7 +149,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     projects: {
       title: 'Proyectos y Casos de Estudio',
       subtitle:
-        'Ecosistemas Full-Stack, herramientas para desarrolladores y sistemas con IA aplicada ordenados por evidencia productiva y madurez de entrega.',
+        'Casos de software e IA aplicada. Cada uno muestra mi aporte y qué podés verificar.',
       filterCategoryAria: 'Filtrar por categoría',
       filterTechLabel: 'Filtrar por tecnología clave',
       filterTechAria: 'Filtrar por tecnología',
@@ -238,7 +239,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
   },
   en: {
-    pageTitle: 'Katherine Lujan Gomez · Full-Stack & Applied AI Engineer',
+    pageTitle: 'Katherine Lujan Gomez · Software & Applied AI Developer',
     skipToContent: 'Skip to main content',
     navAria: 'Main navigation',
     mobileNavAria: 'Mobile navigation',
@@ -268,7 +269,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     projects: {
       title: 'Projects & Case Studies',
       subtitle:
-        'Full-Stack ecosystems, developer tools and applied AI systems ordered by live production proof and delivery maturity.',
+        'Software and applied AI case studies. Each one shows my contribution and what you can verify.',
       filterCategoryAria: 'Filter by category',
       filterTechLabel: 'Filter by key technology',
       filterTechAria: 'Filter by technology',
@@ -362,12 +363,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
 export const profileDataEn: ProfileData = {
   ...profileData,
   availability: 'Buenos Aires (CABA / AMBA) · On-site / Hybrid · Remote LATAM',
-  eyebrow: 'Full-Stack & Applied AI Engineer · TypeScript · Python · AWS CLF-C02',
+  eyebrow: 'Software & Applied AI Developer',
   headline:
-    'I build production-ready Full-Stack applications and AI copilots, focused on security, concurrency and user experience.',
+    'I build AI agents and web applications that automate real workflows.',
   heroSubtitle: [
-    'Full-Stack & Applied AI Engineer (TypeScript · React / Next.js · NestJS · Python / FastAPI).',
-    'Modular architecture, resilient APIs on MongoDB/Redis and LLM systems engineered with real cost control (FinOps).',
+    'I develop Python and FastAPI services, connect them to existing systems, and bring the results into React interfaces.',
+    'My case studies show what I built, the decisions behind it, and how I tested it.',
   ],
   specializations: [
     'Full-Stack Engineering',
@@ -375,8 +376,8 @@ export const profileDataEn: ProfileData = {
     'AWS Cloud (CLF-C02)',
   ],
   cta: {
-    primaryLabel: 'Let’s talk',
-    primaryHref: '#contact',
+    primaryLabel: 'View case studies',
+    primaryHref: '#projects',
     secondaryLabel: 'Download Resume',
     secondaryHref: profileData.contact.cvEnUrl,
   },
@@ -386,16 +387,16 @@ export const profileDataEn: ProfileData = {
       label: 'GitSOS extension published on Marketplace + web app on Vercel',
     },
     {
-      value: '235+ & 140',
-      label: 'automated CI tests (CodeScribe AI & EvenGo)',
+      value: 'CodeScribe AI',
+      label: 'orchestration with FastAPI and LangGraph',
     },
     {
       value: 'AWS CLF-C02',
       label: 'officially certified (Credly) · preparing DP-700',
     },
     {
-      value: '5 Ecosystems',
-      label: 'Full-Stack + Applied AI with security and LLM FinOps',
+      value: 'EvenGo',
+      label: 'public agent demo with tools and provider fallback',
     },
   ],
   bio: [
@@ -482,19 +483,13 @@ export const profileDataEn: ProfileData = {
     },
   ],
   education: [
+    { period: 'December 2026 · In progress', title: 'Python for AI Agent Development', institution: 'EducaciónIT', details: 'Applied training in building AI agents with Python.', tag: 'In progress' },
     {
       period: '2023 – Present',
       title: 'University Technical Degree in Programming',
       institution: 'Universidad Nacional Guillermo Brown (UNaB)',
-      details: '19 of 24 courses completed.',
+      details: 'Degree in progress.',
       tag: 'In progress',
-    },
-    {
-      period: 'Starting 2027',
-      title: 'B.S. in Data Science',
-      institution: 'Universidad Nacional Guillermo Brown (UNaB)',
-      details: '6 of 30 courses credited by equivalency.',
-      tag: 'Next step',
     },
     {
       period: 'Feb – Nov 2025 · 395 hrs',
@@ -517,7 +512,7 @@ export const profileDataEn: ProfileData = {
     { name: 'Spanish', level: 'Native' },
     {
       name: 'English',
-      level: 'B1+ (fluent technical reading; active conversational practice)',
+      level: 'B1+ (strong technical reading; conversation practice ongoing)',
     },
   ],
 };
@@ -615,8 +610,8 @@ export const projectsDataEn: ProjectData[] = [
       ...projectsData[1]!.metadata,
       role: 'Serverless Architecture, LLM/FinOps Engineering, React/PWA Frontend, API/ETL Integration & QA Testing',
       status:
-        'Live on Vercel (125 commits on develop, 140 tests across 9 suites, 0 Oxlint errors, GitHub Actions CI; main merge pending)',
-      statusBadge: 'Live · 140 CI Tests',
+        'Public app on Vercel. Source code and automated tests can be reviewed separately.',
+      statusBadge: 'Public app',
     },
     cardPreview: {
       ...projectsData[1]!.cardPreview,
@@ -706,8 +701,8 @@ export const projectsDataEn: ProjectData[] = [
       ...projectsData[2]!.metadata,
       role: 'Full-Stack Architecture, NestJS/MongoDB Backend Engineering, Next.js App Router Migration, Session Security & Transactional Integrity',
       status:
-        'Public SPA demo live on Netlify; NestJS API & Next.js App in Release Candidate (feature branches pending merge to main)',
-      statusBadge: 'Live Demo · Release Candidate',
+        'The project was deployed on premises at two gyms. The public link opens a separate SPA demo with simulated data.',
+      statusBadge: 'Public demo · Simulated data',
     },
     cardPreview: {
       ...projectsData[2]!.cardPreview,
@@ -796,8 +791,8 @@ export const projectsDataEn: ProjectData[] = [
       ...projectsData[3]!.metadata,
       role: 'Microservices Architecture, Full-Stack TypeScript/Python Engineering, LangGraph AI Workflows & DevSecOps',
       status:
-        'Release Candidate / Pre-Staging (release/ola-0-1 branch across 3 repos; 40 frontend + 117 unit & 6 E2E backend + 72+ AI tests passing in CI)',
-      statusBadge: 'Release Candidate · 235+ CI Tests',
+        'Release candidate with public source code. The demo mode runs locally; no hosted demo is linked.',
+      statusBadge: 'Release candidate · Public code',
     },
     cardPreview: {
       ...projectsData[3]!.cardPreview,
@@ -887,8 +882,8 @@ export const projectsDataEn: ProjectData[] = [
       ...projectsData[4]!.metadata,
       role: 'Polyglot Full-Stack Architecture, NestJS/FastAPI Backend Engineering, Mobile-First Frontend & Clinical Copilot Design',
       status:
-        'Advanced MVP · Hardening in progress (Vercel serverless adapter ready; security fixes, test replacement and production deploy pending)',
-      statusBadge: 'Advanced MVP · Hardening',
+        'A version was deployed at a clinic. This case also describes a later iteration still under technical review; there is no public demo.',
+      statusBadge: 'Client case · Technical review',
     },
     cardPreview: {
       ...projectsData[4]!.cardPreview,
@@ -975,7 +970,22 @@ export function getLocalizedProfile(locale: Locale): ProfileData {
 }
 
 export function getLocalizedProjects(locale: Locale): ProjectData[] {
-  return locale === 'en' ? projectsDataEn : projectsData;
+  const projects = locale === 'en' ? projectsDataEn : projectsData;
+  return ['codescribe-ai', 'evengo', 'gitsos', 'medora', 'gogym'].flatMap((slug) =>
+    projects.filter((project) => project.metadata.slug === slug).map((project) => {
+      const overview = caseOverviews[locale][project.metadata.slug];
+      return {
+        ...project,
+        cardPreview: {
+          ...project.cardPreview,
+          title: overview.title,
+          tagline: overview.subtitle,
+          executiveSummary: overview.evidence,
+          imageAlt: overview.visual,
+        },
+      };
+    }),
+  );
 }
 
 export function getLocalizedProjectBySlug(

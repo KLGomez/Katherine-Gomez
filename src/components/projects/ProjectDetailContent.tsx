@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { caseOverviews } from '@/data/case-overviews';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -44,6 +45,7 @@ export function ProjectDetailContent({ slug }: ProjectDetailContentProps) {
 
   const { metadata, cardPreview, caseStudy } = project;
   const { links } = metadata;
+  const summary = caseOverviews[locale][metadata.slug];
 
   const liveHref = isValidExternalUrl(links.liveUrl) ? links.liveUrl : undefined;
   const demoHref = isValidExternalUrl(links.demoUrl) ? links.demoUrl : undefined;
@@ -88,7 +90,20 @@ export function ProjectDetailContent({ slug }: ProjectDetailContentProps) {
             {cardPreview.tagline}
           </p>
 
-          <dl className="grid grid-cols-1 gap-4 rounded-[18px] border border-line bg-surface p-5 sm:grid-cols-2">
+          <dl data-case-overview className="grid grid-cols-1 gap-5 rounded-[18px] border border-line bg-surface p-5 sm:grid-cols-3">
+            {[
+              [locale === 'en' ? 'Problem' : 'Problema', summary.problem],
+              [locale === 'en' ? 'My contribution' : 'Mi aporte', summary.contribution],
+              [locale === 'en' ? 'What you can verify' : 'Qué podés verificar', summary.evidence],
+            ].map(([label, copy]) => (
+              <div key={label}>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-mute">{label}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-ink">{copy}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <dt className="text-xs font-semibold tracking-wide text-mute uppercase">
                 {t.roleLabel}
@@ -176,7 +191,7 @@ export function ProjectDetailContent({ slug }: ProjectDetailContentProps) {
               fill
               priority
               sizes="(max-width: 1040px) 100vw, 1040px"
-              className="object-cover"
+              className="object-contain"
             />
           ) : (
             <ProjectPlate
@@ -186,6 +201,27 @@ export function ProjectDetailContent({ slug }: ProjectDetailContentProps) {
             />
           )}
         </figure>
+        <p className="text-sm text-mute">{summary.visual}</p>
+
+        {metadata.slug === 'codescribe-ai' && (
+          <figure className="overflow-hidden rounded-[20px] border border-line bg-surface">
+            <Image
+              src="/images/codescribe-demo.webp"
+              alt={locale === 'en'
+                ? 'CodeScribe local demo in Spanish: file tree on the left and generated sample documentation on the right.'
+                : 'Demo local de CodeScribe: árbol de archivos a la izquierda y documentación de ejemplo a la derecha.'}
+              width={1200}
+              height={760}
+              loading="lazy"
+              className="w-full"
+            />
+            <figcaption className="px-5 py-4 text-sm text-mute">
+              {locale === 'en'
+                ? 'Actual screenshot from the local demo. It shows a curated example and does not call the AI service.'
+                : 'Captura real de la demo local. Muestra un ejemplo preparado, sin llamadas al servicio de IA.'}
+            </figcaption>
+          </figure>
+        )}
 
         {/* 1. Contexto y Problema */}
         <section aria-labelledby="sec-context" className="space-y-3">
