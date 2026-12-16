@@ -848,7 +848,7 @@ export const projectsData: ProjectData[] = [
         },
       ],
       learningsAndNextSteps:
-        'Migrar incrementalmente la SPA hacia Next.js y NestJS validó el valor de una capa de mappers y pruebas E2E de concurrencia con mongodb-memory-server. Antes de producción real corresponde cerrar hallazgos de auditoría técnica: validar el JWT en KioskOrAdminGuard en lugar de confiar en la cookie gogym_session en route.js, hacer atómico el claim previo en IdempotencyInterceptor, restringir el fallback no-transaccional en pagos, migrar el throttler a Redis, completar las pantallas admin de cobros/auditoría y construir el servicio GYMY AI.',
+        'La migración incremental a Next.js y NestJS permitió desacoplar la interfaz del backend y probar concurrencia. Los próximos pasos son reforzar la autorización del lado del servidor, la consistencia transaccional y las pruebas de integridad.',
     },
     pendingChecklist: {
       urlsAndMetrics: [
@@ -859,7 +859,7 @@ export const projectsData: ProjectData[] = [
         'Capturas o GIF del escáner QR en vivo (CheckInPage) y carnet QR exportado a PDF.',
       ],
       securityGitAndDocs: [
-        'Corregir bypass en route.js (no confiar en cookie gogym_session === "admin"), eliminar fallbacks hardcodeados de KIOSK_API_KEY / GYMY_SERVICE_KEY y mover Formspree de Contact.jsx a env.',
+        'Antes de ampliar el despliegue: reforzar la autorización del lado del servidor y administrar las credenciales fuera del código.',
         'Implementar claim atómico in_progress en IdempotencyInterceptor, restringir fallback no-transaccional en payments.service.ts y migrar @nestjs/throttler a Redis.',
         'Corregir CameraUploader.jsx (import.meta.env.VITE_* → process.env.NEXT_PUBLIC_*) y unificar Dockerfile (dist/src/main vs dist/main).',
         'Commitear/limpiar 3 modificados en GoGYM-API, mergear feat/initial-api y feat/api-integration a main, aclarar typo GoGYM-langing.git, sincronizar ambos READMEs (puerto 4000, TanStack Query, Vitest) y añadir CI en GitHub Actions.',
@@ -915,7 +915,7 @@ export const projectsData: ProjectData[] = [
         'El usuario se autentica con OAuth 2.0 de GitHub (scopes mínimos de perfil), protección CSRF double-submit y canje atómico de código de un solo uso vía Redis (GETDEL).',
         'Al enviar una URL pública de GitHub, NestJS valida kill-switch, idempotencia de jobs activos y cuotas diarias/mensuales en Redis (fail-closed), persiste el job en MongoDB y lo encola en BullMQ.',
         'El frontend abre un stream Server-Sent Events (SSE) autenticado por cabecera Authorization: Bearer (@microsoft/fetch-event-source) para seguir el avance por etapas.',
-        'El worker de BullMQ descifra el token con AES-256-GCM e invoca internamente al motor FastAPI (X-Internal-Secret validado en tiempo constante).',
+        'El worker de BullMQ llama al motor FastAPI mediante un canal autenticado entre servicios.',
         'LangGraph ingesta el árbol mediante GitHub API (Git Trees), filtra secretos/binarios, elige síntesis directa o Map-Reduce paralelo con Send() sobre Google Gemini, sanitiza y autovalida la estructura.',
         'NestJS guarda el documento en MongoDB y emite el evento terminal por SSE hacia el visor modular del navegador, que renderiza Markdown y SVG sanitizados con DOMPurify.',
       ],
@@ -1074,7 +1074,7 @@ export const projectsData: ProjectData[] = [
         'El médico agenda un turno en Next.js; NestJS lo guarda en MongoDB y despacha en segundo plano un correo vía Resend con adjunto RFC 5545 (.ics, doble alarma 24h y 2h) etiquetado con appointment_id.',
         'Los eventos de entrega, apertura o rebote ingresan por Webhooks (Svix); si ocurre email.bounced, NestJS dispara alerta Web Push (VAPID) al médico, reenvía por WhatsApp vía Evolution API y emite un evento SSE (RxJS) para invalidar la caché de TanStack Query.',
         'Para digitalizar estudios desde el móvil, la app solicita una Presigned PUT URL (300s) a NestJS, sube el binario directo a Cloudflare R2 / AWS S3 y persiste solo los metadatos en MongoDB.',
-        'Para consultas clínicas o notas SOAP, NestJS reenvía la petición autenticada por JWT (HttpOnly) a cora-service (X-Internal-Service-Key + X-Doctor-Id), donde CORA consulta MongoDB en vivo, inyecta contexto en Google Gemini (gemini-3.8-flash) y el frontend renderiza tarjetas copiables en un clic al formulario de evolución.',
+        'Para consultas clínicas o borradores de notas, NestJS autentica al profesional y delega la solicitud a CORA. El copiloto usa el contexto autorizado en solo lectura y devuelve un borrador que el profesional puede revisar.',
       ],
       stackDecisions: [
         {
@@ -1179,7 +1179,7 @@ export const projectsData: ProjectData[] = [
         'Screenshot o GIF de la agenda diaria reactiva (SSE), CoraSheet y modal de captura con cámara para public/images/.',
       ],
       securityGitAndDocs: [
-        'Eliminar secretos fallback hardcodeados (INTERNAL_SERVICE_KEY, JWT_SECRET, "password123"), desactivar auto-seed en producción y corregir CORS allow_origins=["*"] + allow_credentials=True en cora-service.',
+        'Antes de ampliar el despliegue: revisar la configuración de producción y gestionar credenciales mediante un almacén de secretos, sin valores predeterminados.',
         'Corregir WebhooksController para validar req.rawBody en Svix (fail-closed), persistir whatsappFallback con idempotencia por svix-id, fallar si falla el PUT a R2/S3 y filtrar rutas clínicas por doctorId.',
         'Alinear whatsappStatus?.state en settings/page.tsx, añadir /public/icon.png y /public/apple-icon.png, alinear AppointmentStatus y seed, y quitar langchain sin uso en requirements.txt.',
         'Limpiar/commitear 9 modificados + 2 untracked del repo raíz, corregir links file:/// en README.md, alinear puertos (27017 vs 27018, 8005 vs 8000), aclarar estado de Service Worker y licencia, reemplazar tests scaffold ("Hello World!") y añadir CI en GitHub Actions.',
