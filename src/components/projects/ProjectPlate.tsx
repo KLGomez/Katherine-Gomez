@@ -1,12 +1,17 @@
 import type { ProjectSlug } from '@/data/portfolio.data';
+import type { Locale } from '@/lib/locale';
 
 interface ProjectPlateProps {
   slug: ProjectSlug;
   title: string;
+  locale?: Locale;
 }
 
-export function ProjectPlate({ slug, title }: ProjectPlateProps) {
-  const ariaLabel = `${title} — diagrama de arquitectura del sistema`;
+export function ProjectPlate({ slug, title, locale = 'es' }: ProjectPlateProps) {
+  const isEn = locale === 'en';
+  const ariaLabel = isEn
+    ? `${title} — system architecture diagram`
+    : `${title} — diagrama de arquitectura del sistema`;
 
   if (slug === 'codescribe-ai') {
     return (
@@ -69,10 +74,10 @@ export function ProjectPlate({ slug, title }: ProjectPlateProps) {
           NestJS + BullMQ
         </text>
         <text x="64" y="158" fontSize="12.5" fill="#171918" fillOpacity="0.8">
-          OAuth GETDEL · Cuotas Redis
+          {isEn ? 'OAuth GETDEL · Redis Quotas' : 'OAuth GETDEL · Cuotas Redis'}
         </text>
         <text x="64" y="178" fontSize="12" fontWeight="600" fill="#bd431f">
-          Streaming SSE autenticado
+          {isEn ? 'Bearer-auth SSE Streaming' : 'Streaming SSE autenticado'}
         </text>
 
         <rect x="356" y="106" width="238" height="96" rx="14" fill="#e46f48" />
@@ -80,10 +85,10 @@ export function ProjectPlate({ slug, title }: ProjectPlateProps) {
           LangGraph Map-Reduce
         </text>
         <text x="374" y="158" fontSize="12.5" fill="#171918">
-          Git Trees API · Filtro secretos
+          {isEn ? 'Git Trees API · Secret Filter' : 'Git Trees API · Filtro secretos'}
         </text>
         <text x="374" y="178" fontSize="12" fontWeight="700" fill="#171918">
-          Paralelo vía Send()
+          {isEn ? 'Parallel via Send()' : 'Paralelo vía Send()'}
         </text>
 
         <rect x="356" y="248" width="238" height="98" rx="14" fill="#f0eedf" />
@@ -91,10 +96,10 @@ export function ProjectPlate({ slug, title }: ProjectPlateProps) {
           FastAPI + Google Gemini
         </text>
         <text x="374" y="299" fontSize="13.5" fontWeight="700" fill="#bd431f">
-          Autovalidación + Sanitizador
+          {isEn ? 'Self-validation + Sanitizer' : 'Autovalidación + Sanitizador'}
         </text>
         <text x="374" y="322" fontSize="12" fill="#171918" fillOpacity="0.8">
-          Defensa anti-XSS en 4 capas
+          {isEn ? '4-layer Anti-XSS Defense' : 'Defensa anti-XSS en 4 capas'}
         </text>
 
         <rect x="46" y="248" width="238" height="98" rx="14" fill="#dfee97" />
@@ -102,10 +107,10 @@ export function ProjectPlate({ slug, title }: ProjectPlateProps) {
           Mermaid + Notion API
         </text>
         <text x="64" y="300" fontSize="12.5" fill="#171918">
-          DOMPurify · CSP estricta
+          {isEn ? 'DOMPurify · Strict CSP' : 'DOMPurify · CSP estricta'}
         </text>
         <text x="64" y="322" fontSize="12" fontWeight="700" fill="#9a3416">
-          235+ Tests automatizados
+          {isEn ? '235+ Automated Tests' : '235+ Tests automatizados'}
         </text>
 
         <path
@@ -194,7 +199,7 @@ export function ProjectPlate({ slug, title }: ProjectPlateProps) {
         fontWeight="700"
         fill="#171918"
       >
-        MEDORA · ARQUITECTURA CLÍNICA
+        {isEn ? 'MEDORA · CLINICAL ARCHITECTURE' : 'MEDORA · ARQUITECTURA CLÍNICA'}
       </text>
 
       <rect
@@ -212,10 +217,10 @@ export function ProjectPlate({ slug, title }: ProjectPlateProps) {
         Next.js PWA
       </text>
       <text x="64" y="200" fontSize="12" fill="#171918" fillOpacity="0.78">
-        Agenda SSE en vivo
+        {isEn ? 'Live SSE schedule' : 'Agenda SSE en vivo'}
       </text>
       <text x="64" y="218" fontSize="12" fill="#171918" fillOpacity="0.78">
-        Cámara móvil · SOAP
+        {isEn ? 'Mobile camera · SOAP' : 'Cámara móvil · SOAP'}
       </text>
 
       <rect x="234" y="146" width="150" height="108" rx="14" fill="#171918" />
@@ -237,7 +242,7 @@ export function ProjectPlate({ slug, title }: ProjectPlateProps) {
         Presigned PUT URLs
       </text>
       <text x="440" y="158" fontSize="11.5" fill="#f7f5ea" fillOpacity="0.92">
-        Estudios sin proxy
+        {isEn ? 'Zero-proxy uploads' : 'Estudios sin proxy'}
       </text>
 
       <rect
@@ -259,7 +264,7 @@ export function ProjectPlate({ slug, title }: ProjectPlateProps) {
         fontWeight="700"
         fill="#171918"
       >
-        SOLO LECTURA DB
+        {isEn ? 'READ-ONLY DB' : 'SOLO LECTURA DB'}
       </text>
       <text x="440" y="278" fontSize="15" fontWeight="700" fill="#f0eedf">
         CORA AI

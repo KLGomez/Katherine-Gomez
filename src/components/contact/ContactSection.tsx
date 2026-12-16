@@ -3,15 +3,17 @@
 import { useState, type FormEvent } from 'react';
 import { Check, Copy, Download, MessageSquare, Send } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '@/components/icons/BrandIcons';
+import { UI_COPY } from '@/data/i18n';
 import { profileData } from '@/data/portfolio.data';
+import { useLocale } from '@/lib/locale';
 
 export function ContactSection() {
+  const { locale } = useLocale();
+  const t = UI_COPY[locale].contact;
   const [copied, setCopied] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [formStatus, setFormStatus] = useState<{
-    type: 'idle' | 'success' | 'error';
-    message: string;
-  }>({ type: 'idle', message: '' });
+  const [formState, setFormState] = useState<'idle' | 'submitting' | 'success' | 'error'>(
+    'idle',
+  );
 
   const handleCopyEmail = async () => {
     try {
@@ -39,8 +41,7 @@ export function ContactSection() {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    setSubmitting(true);
-    setFormStatus({ type: 'idle', message: 'Enviando mensaje…' });
+    setFormState('submitting');
 
     try {
       const response = await fetch(profileData.contact.formspree, {
@@ -50,26 +51,24 @@ export function ContactSection() {
       });
 
       if (response.ok) {
-        setFormStatus({
-          type: 'success',
-          message: '¡Gracias! Recibí tu mensaje y respondo a la brevedad.',
-        });
+        setFormState('success');
         form.reset();
       } else {
-        setFormStatus({
-          type: 'error',
-          message: `No se pudo enviar. Escribime a ${profileData.contact.email}`,
-        });
+        setFormState('error');
       }
     } catch {
-      setFormStatus({
-        type: 'error',
-        message: `No se pudo enviar. Escribime a ${profileData.contact.email}`,
-      });
-    } finally {
-      setSubmitting(false);
+      setFormState('error');
     }
   };
+
+  const statusMessage =
+    formState === 'submitting'
+      ? t.formSubmitting
+      : formState === 'success'
+        ? t.formSuccess
+        : formState === 'error'
+          ? t.formError(profileData.contact.email)
+          : '';
 
   return (
     <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
@@ -78,12 +77,9 @@ export function ContactSection() {
           id="contactTitle"
           className="font-display text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.08] tracking-[-0.04em] text-ink"
         >
-          Hablemos
+          {t.title}
         </h2>
-        <p className="mt-3 max-w-[54ch] text-[1.0625rem] text-mute">
-          Disponible para posiciones Full-Stack &amp; Applied AI Engineer en Buenos Aires
-          (CABA/AMBA) y remoto LATAM.
-        </p>
+        <p className="mt-3 max-w-[54ch] text-[1.0625rem] text-mute">{t.subtitle}</p>
 
         <p className="mt-6 break-all font-display text-[clamp(1.4rem,2.8vw,2.25rem)] font-medium leading-tight tracking-[-0.03em] text-ink">
           <a
@@ -105,7 +101,7 @@ export function ContactSection() {
             ) : (
               <Copy className="h-4 w-4" aria-hidden="true" />
             )}
-            <span>{copied ? '¡Correo copiado!' : 'Copiar correo'}</span>
+            <span>{copied ? t.copiedEmail : t.copyEmail}</span>
           </button>
 
           <a
@@ -141,19 +137,27 @@ export function ContactSection() {
           <a
             href={profileData.contact.cvEsUrl}
             download="CV_Katherine_Gomez.pdf"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-copper-ink/40 bg-bg px-4 text-sm font-medium text-copper-ink transition-colors hover:border-copper hover:bg-copper hover:text-[#f7f5ea]"
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors ${
+              locale === 'es'
+                ? 'border border-copper-ink/40 bg-bg text-copper-ink hover:border-copper hover:bg-copper hover:text-[#f7f5ea]'
+                : 'border border-line-strong bg-surface text-ink hover:border-btn-bg hover:bg-btn-bg hover:text-btn-ink'
+            }`}
           >
             <Download className="h-4 w-4" aria-hidden="true" />
-            <span>CV Español</span>
+            <span>{t.cvEs}</span>
           </a>
 
           <a
             href={profileData.contact.cvEnUrl}
             download="CV_Katherine_Gomez_en.pdf"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-btn-bg hover:bg-btn-bg hover:text-btn-ink"
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors ${
+              locale === 'en'
+                ? 'border border-copper-ink/40 bg-bg text-copper-ink hover:border-copper hover:bg-copper hover:text-[#f7f5ea]'
+                : 'border border-line-strong bg-surface text-ink hover:border-btn-bg hover:bg-btn-bg hover:text-btn-ink'
+            }`}
           >
             <Download className="h-4 w-4" aria-hidden="true" />
-            <span>CV English</span>
+            <span>{t.cvEn}</span>
           </a>
         </div>
 
@@ -162,7 +166,7 @@ export function ContactSection() {
           aria-live="polite"
           className="mt-3 min-h-[1.5em] text-sm font-medium text-copper-ink"
         >
-          {copied ? 'Dirección copiada al portapapeles.' : ''}
+          {copied ? t.copiedStatus : ''}
         </p>
       </div>
 
@@ -171,7 +175,7 @@ export function ContactSection() {
         className="grid gap-4 rounded-[20px] border border-line bg-surface p-6 sm:p-8"
       >
         <label className="grid gap-1.5">
-          <span className="text-sm font-medium text-ink">Nombre</span>
+          <span className="text-sm font-medium text-ink">{t.formName}</span>
           <input
             name="name"
             type="text"
@@ -182,7 +186,7 @@ export function ContactSection() {
         </label>
 
         <label className="grid gap-1.5">
-          <span className="text-sm font-medium text-ink">Correo</span>
+          <span className="text-sm font-medium text-ink">{t.formEmail}</span>
           <input
             name="email"
             type="email"
@@ -193,7 +197,7 @@ export function ContactSection() {
         </label>
 
         <label className="grid gap-1.5">
-          <span className="text-sm font-medium text-ink">Mensaje</span>
+          <span className="text-sm font-medium text-ink">{t.formMessage}</span>
           <textarea
             name="message"
             rows={4}
@@ -213,11 +217,11 @@ export function ContactSection() {
 
         <button
           type="submit"
-          disabled={submitting}
+          disabled={formState === 'submitting'}
           className="mt-1 inline-flex h-[54px] w-full items-center justify-center gap-2 rounded-full bg-btn-bg px-6 text-base font-medium text-btn-ink transition-colors hover:bg-copper-hover hover:text-[#f7f5ea] disabled:cursor-wait disabled:opacity-65 cursor-pointer"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
-          <span>{submitting ? 'Enviando…' : 'Enviar mensaje'}</span>
+          <span>{formState === 'submitting' ? t.formSubmitting : t.formSubmit}</span>
         </button>
 
         <p
@@ -225,7 +229,7 @@ export function ContactSection() {
           aria-live="polite"
           className="min-h-[1.5em] text-sm font-medium text-copper-ink"
         >
-          {formStatus.message}
+          {statusMessage}
         </p>
       </form>
     </div>

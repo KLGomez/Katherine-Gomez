@@ -109,8 +109,8 @@ export default function RootLayout({
       className={`${manrope.variable} ${dmSans.variable}`}
     >
       <body>
-        <Script id="theme-init" strategy="beforeInteractive">
-          {`(function(){try{var t=localStorage.getItem('kg-theme');if(t==='dark'){document.documentElement.dataset.theme='dark';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#141513');}}catch(e){}})();`}
+        <Script id="theme-lang-init" strategy="beforeInteractive">
+          {`(function(){try{var t=localStorage.getItem('kg-theme');if(t==='dark'){document.documentElement.dataset.theme='dark';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#141513');}var sl=localStorage.getItem('kg-lang');var l=(sl==='es'||sl==='en')?sl:((navigator.language||'').toLowerCase().startsWith('en')?'en':'es');document.documentElement.lang=l;}catch(e){}})();`}
         </Script>
         <script
           type="application/ld+json"

@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from 'react';
 import { Moon, Sun } from 'lucide-react';
+import { UI_COPY } from '@/data/i18n';
+import { useLocale } from '@/lib/locale';
 
 type ThemeMode = 'light' | 'dark';
 
@@ -27,6 +29,8 @@ function getServerSnapshot(): ThemeMode {
 }
 
 export function ThemeToggle() {
+  const { locale } = useLocale();
+  const t = UI_COPY[locale];
   const theme = useSyncExternalStore(
     subscribeTheme,
     getThemeSnapshot,
@@ -62,7 +66,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-pressed={isDark}
-      aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+      aria-label={isDark ? t.themeToLight : t.themeToDark}
       className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-line-strong hover:bg-surface-alt cursor-pointer"
     >
       {isDark ? (

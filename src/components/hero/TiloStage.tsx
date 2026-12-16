@@ -2,12 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type * as ThreeTypes from 'three';
+import { UI_COPY } from '@/data/i18n';
+import { useLocale } from '@/lib/locale';
 
 export function TiloStage() {
+  const { locale } = useLocale();
+  const t = UI_COPY[locale].hero;
   const hostRef = useRef<HTMLDivElement | null>(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [webglReady, setWebglReady] = useState(false);
-  const [greeting, setGreeting] = useState('');
+  const [greeted, setGreeted] = useState(false);
   const sayHiTriggerRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
@@ -393,7 +397,7 @@ export function TiloStage() {
   }, []);
 
   const handleSayHi = () => {
-    setGreeting('Hola. Ya tienes toda mi atención.');
+    setGreeted(true);
     sayHiTriggerRef.current?.();
   };
 
@@ -403,7 +407,7 @@ export function TiloStage() {
         ref={hostRef}
         tabIndex={0}
         role="region"
-        aria-label="Escena interactiva 3D de Tilo. Usa el cursor o las flechas del teclado para mover la mirada y la tecla Inicio para centrar."
+        aria-label={t.tiloStageAria}
         className="relative grid h-[360px] w-full cursor-grab touch-pan-y place-items-center rounded-[28px] active:cursor-grabbing sm:h-[440px] lg:h-[clamp(480px,62svh,640px)]"
       >
         <div
@@ -419,7 +423,7 @@ export function TiloStage() {
           width="440"
           height="440"
           role="img"
-          aria-label="Ilustración estática de Tilo en cerámica crema y cobre"
+          aria-label={t.tiloSvgAlt}
         >
           <defs>
             <radialGradient id="tiloShadow" cx="50%" cy="50%" r="50%">
@@ -508,14 +512,14 @@ export function TiloStage() {
           onClick={handleSayHi}
           className="inline-flex min-h-11 items-center justify-center rounded-full border border-line-strong bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-btn-bg hover:bg-btn-bg hover:text-btn-ink cursor-pointer"
         >
-          Saludar a Tilo
+          {t.tiloButton}
         </button>
         <p
           role="status"
           aria-live="polite"
           className="min-h-[1.5em] text-sm font-medium text-copper-ink"
         >
-          {greeting}
+          {greeted ? t.tiloGreeting : ''}
         </p>
       </div>
     </div>
