@@ -65,13 +65,13 @@ flowchart TD
 Separa por completo el contenido editorial de la lógica de interfaz mediante cuatro constantes exportadas:
 - `PROFILE`: URLs canónicas (`email`, `linkedin`, `github`, `whatsapp`, `formspree`, `credly`).
 - `COPY`: diccionario simétrico `{ es, en }` con `pageTitle`, `pageDescription`, etiquetas de navegación y accesibilidad, hero (`heroEyebrow`, `heroAvailability`, CTAs), `proofStats` (4 métricas), `projectFilters` (`all`, `ai`, `data`, `clients`), etiquetas del modal de Case Study, `stackTierLabels` (`core` y `ecosystem`), 3 certificaciones (`certAws*`, `certDp*`, `certGoogle*`), experiencia, educación y rutas de CV (`./cv/CV_Katherine_Gomez.pdf` vs `./cv/CV_Katherine_Gomez_en.pdf`).
-- `PROJECTS`: arreglo de 6 proyectos curados con `categories`, `impact`, `description`, `key`, `stack`, enlaces (`demo`, `repo`, `marketplace`, `openVsx`, `accessNote`), y opcionalmente `plate` + `caseStudy`:
+- `PROJECTS`: arreglo de 6 proyectos curados con `categories`, `impact`, `description`, `key`, `stack`, enlaces (`demo`, `repo`, `marketplace`, `openVsx`, `accessNote`), placa de arquitectura SVG (`plate`) y opcionalmente `caseStudy`:
   1. `medora` (**Medora & CORA AI** — `['ai', 'clients']`, placa `'medora'`, `caseStudy`).
   2. `fabric-adventureworks` (**Data Pipeline en Microsoft Fabric — AdventureWorks2022** — `['data']`, placa `'fabric'`, `caseStudy`).
   3. `codescribe` (**CodeScribe AI** — `['ai']`, placa `'codescribe'`, `caseStudy`).
-  4. `evengo` (**EvenGo** — `['ai', 'data']`, captura `./images/evengo.jpg`).
-  5. `gitsos` (**GitSOS** — `['ai']`, captura `./images/gitsos.jpg`, enlaces a `VS Code Marketplace` y `Open VSX`).
-  6. `gogym` (**GoGYM** — `['clients', 'data']`, captura `./images/gogym.jpg`).
+  4. `evengo` (**EvenGo** — `['ai', 'data']`, placa `'evengo'`).
+  5. `gitsos` (**GitSOS** — `['ai']`, placa `'gitsos'`, enlaces a `VS Code Marketplace` y `Open VSX`).
+  6. `gogym` (**GoGYM** — `['clients', 'data']`, placa `'gogym'`).
 - `STACK`: 4 categorías visibles simultáneamente:
   - `tier: 'core'`: `ai-llms`, `data-cloud`, `engineering`.
   - `tier: 'ecosystem'`: `ecosystem`.
@@ -82,7 +82,7 @@ Al cargarse el módulo, importa las fuentes locales (`@fontsource/manrope` y `@f
 2. `renderPage()`:
    - Actualiza `document.documentElement.lang`, `document.title` (`t.pageTitle`) y `meta[name="description"]` (`t.pageDescription`).
    - Hidrata navegación, enlaces `[data-cv-link]`, Hero (`#heroEyebrow`, `#heroTitle`, `#heroBio`, `#heroAvailability`, `#heroPrimary`, `#heroSecondary`, `#action`, `#response` si estaba activo), `#proofGrid`, `#about`, `#valueList`, `#timeline`, `#certsGrid` (3 tarjetas) y `#eduList`.
-   - Llama a `renderProjectFilters()`, `renderProjectsList()` (eligiendo `<img>` con `loading="lazy"` o `renderProjectPlate(proj.plate, proj.name, t.plateAlt)` para `medora`, `fabric` y `codescribe`) y `renderStack()` (renderizando los 4 bloques de `STACK` en `#stackGrid` con su badge de `tier`).
+   - Llama a `renderProjectFilters()`, `renderProjectsList()` (renderizando las placas de arquitectura SVG mediante `renderProjectPlate(proj.plate, proj.name, t.plateAlt)` para los 6 proyectos, o `<img>` si algún proyecto define `image`) y `renderStack()` (renderizando los 4 bloques de `STACK` en `#stackGrid` con su badge de `tier`).
    - Si `#caseModal` está abierto (`caseModal.open && activeCaseStudyId`), vuelve a invocar `openCaseStudy(activeCaseStudyId, false)` para traducir el Case Study sin cerrar ni reabrir el diálogo.
 3. `bindEvents()`:
    - **Scroll del header:** listener `passive: true` que alterna `.is-scrolled` en `#siteHeader`.
