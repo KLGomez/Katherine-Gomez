@@ -65,3 +65,7 @@ npm run lint       # ESLint (Core Web Vitals + TypeScript)
 npm run build      # Compilación de producción y generación estática
 npm run start      # Servidor de producción local
 ```
+
+## Despliegue estático en Amplify
+
+La app usa hosting estático. `npm run build` exporta `out/`; el archivo `amplify.yml` prueba y publica esa carpeta. Para validar localmente, ejecutá `node tests/check-static-export.mjs` después del build. No apuntar Amplify a `dist/` (salida de la versión anterior en Vite).
