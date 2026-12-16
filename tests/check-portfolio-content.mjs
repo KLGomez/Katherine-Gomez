@@ -17,3 +17,16 @@ for (const file of ['CV_Katherine_Gomez.pdf','CV_Katherine_Gomez_en.pdf']) {
   assert.equal(readFileSync(`out/cv/${file}`).subarray(0,4).toString(), '%PDF');
 }
 console.log('Portfolio content: featured order, social image, case summaries, public links and both CVs.');
+
+const seenFlows = [...homeVisible.matchAll(/data-project-flow="([^"]+)"/g)].map((match) => match[1]);
+assert.deepEqual(seenFlows, ['codescribe-ai','evengo','gitsos','medora','gogym'],
+  'Exactly one flow diagram is required on each project card');
+for (const slug of seenFlows) {
+  const detail = readFileSync(`out/projects/${slug}/index.html`, 'utf8')
+    .replace(/<script[\s\S]*?<\/script>/g, '');
+  assert.deepEqual([...detail.matchAll(/data-project-flow="([^"]+)"/g)].map((match) => match[1]), [slug],
+    'The same project flow must appear exactly once on the case page');
+  assert.doesNotMatch(detail, /<img\b/, 'Cases must use flow diagrams, not screenshots');
+}
+assert.doesNotMatch(homeVisible, /\/(?:gitsos\.jpg|evengo\.jpg|gogym\.jpg|codescribe-demo\.webp)/);
+console.log('Uniform flow diagrams on five cards and five case pages; no project screenshots.');

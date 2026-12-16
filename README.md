@@ -31,7 +31,7 @@ c:\proyectos\Portfolio\
 ├── public/
 │   ├── favicon.svg
 │   ├── cv/                         # CVs descargables ES y EN
-│   └── images/                     # gitsos.jpg, evengo.jpg, gogym.jpg, og-cover.png
+│   └── images/                     # og-cover.png (portada al compartir)
 └── src/
     ├── lib/
     │   └── locale.ts               # Store bilingüe ES/EN con useSyncExternalStore
@@ -69,3 +69,5 @@ npm run start      # Servidor de producción local
 ## Despliegue estático en Amplify
 
 La app usa hosting estático. `npm run build` exporta `out/`; el archivo `amplify.yml` prueba y publica esa carpeta. Para validar localmente, ejecutá `node tests/check-static-export.mjs` después del build. No apuntar Amplify a `dist/` (salida de la versión anterior en Vite).
+
+Los cinco casos usan el mismo componente de diagrama de flujo (`src/components/projects/ProjectPlate.tsx`). Sus nodos y descripciones cambian con ES/EN; no se usan capturas de demo en las tarjetas ni en los casos.
