@@ -5,20 +5,21 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, ExternalLink, Layers, Package, RotateCcw } from 'lucide-react';
 import { GithubIcon } from '@/components/icons/BrandIcons';
+import { getLocalizedProjects, UI_COPY } from '@/data/i18n';
 import {
   ALL_PROJECT_TAGS,
   PROJECT_CATEGORIES,
   isValidExternalUrl,
   type ProjectCategory,
-  type ProjectData,
 } from '@/data/portfolio.data';
+import { useLocale } from '@/lib/locale';
 import { ProjectPlate } from './ProjectPlate';
 
-interface ProjectsExplorerProps {
-  projects: readonly ProjectData[];
-}
+export function ProjectsExplorer() {
+  const { locale } = useLocale();
+  const projects = getLocalizedProjects(locale);
+  const t = UI_COPY[locale].projects;
 
-export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
   const [selectedCategory, setSelectedCategory] = useState<'all' | ProjectCategory>('all');
   const [selectedTag, setSelectedTag] = useState<string>('all');
 
@@ -39,7 +40,11 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
       {/* Controles de filtrado */}
       <div className="space-y-4 rounded-[20px] border border-line bg-surface p-5 sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por categoría">
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label={t.filterCategoryAria}
+          >
             <button
               type="button"
               onClick={() => setSelectedCategory('all')}
@@ -50,7 +55,7 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
                   : 'border-line-strong bg-bg text-ink hover:bg-surface-alt'
               }`}
             >
-              Todos ({projects.length})
+              {t.allCategories} ({projects.length})
             </button>
 
             {PROJECT_CATEGORIES.map((category) => {
@@ -67,7 +72,7 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
                       : 'border-line-strong bg-bg text-ink hover:bg-surface-alt'
                   }`}
                 >
-                  {category}
+                  {t.categoryLabels[category]}
                 </button>
               );
             })}
@@ -83,16 +88,20 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
               className="inline-flex min-h-10 items-center gap-1.5 self-start rounded-full border border-line-strong bg-bg px-3.5 text-xs font-medium text-copper-ink transition-colors hover:bg-surface-alt cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Limpiar filtros</span>
+              <span>{t.clearFilters}</span>
             </button>
           )}
         </div>
 
         <div className="border-t border-line pt-4">
           <p className="mb-2.5 text-xs font-semibold tracking-wide text-mute uppercase">
-            Filtrar por tecnología clave
+            {t.filterTechLabel}
           </p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por tecnología">
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label={t.filterTechAria}
+          >
             <button
               type="button"
               onClick={() => setSelectedTag('all')}
@@ -103,7 +112,7 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
                   : 'border-line bg-bg text-mute hover:border-line-strong hover:text-ink'
               }`}
             >
-              Todas
+              {t.allTechs}
             </button>
             {ALL_PROJECT_TAGS.map((tag) => {
               const active = selectedTag === tag;
@@ -129,15 +138,13 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
 
       {/* Estado de resultados */}
       <p className="text-sm font-medium text-mute" aria-live="polite">
-        Mostrando {filteredProjects.length} de {projects.length} proyectos unificados
+        {t.showingCount(filteredProjects.length, projects.length)}
       </p>
 
       {/* Grilla de tarjetas de altura uniforme */}
       {filteredProjects.length === 0 ? (
         <div className="rounded-[20px] border border-dashed border-line-strong bg-surface p-10 text-center">
-          <p className="font-display text-lg font-medium text-ink">
-            No hay proyectos que coincidan con la combinación seleccionada.
-          </p>
+          <p className="font-display text-lg font-medium text-ink">{t.emptyTitle}</p>
           <button
             type="button"
             onClick={() => {
@@ -146,7 +153,7 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
             }}
             className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-btn-bg px-5 text-sm font-medium text-btn-ink cursor-pointer"
           >
-            Ver todos los proyectos
+            {t.emptyCta}
           </button>
         </div>
       ) : (
@@ -159,8 +166,8 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
                 ? metadata.links.demoUrl
                 : undefined;
             const liveLabel = isValidExternalUrl(metadata.links.liveUrl)
-              ? 'Ver en vivo'
-              : 'Demo en vivo';
+              ? t.liveBtn
+              : t.demoBtn;
             const marketplaceHref = isValidExternalUrl(metadata.links.marketplaceUrl)
               ? metadata.links.marketplaceUrl
               : undefined;
@@ -186,14 +193,18 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                   ) : (
-                    <ProjectPlate slug={metadata.slug} title={project.name} />
+                    <ProjectPlate
+                      slug={metadata.slug}
+                      title={project.name}
+                      locale={locale}
+                    />
                   )}
                 </Link>
 
                 <div className="flex flex-1 flex-col gap-3.5 p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-semibold tracking-wide text-copper-ink uppercase">
-                      {metadata.category}
+                      {t.categoryLabels[metadata.category]}
                     </span>
                     <span className="inline-flex items-center rounded-full border border-line bg-bg px-3 py-1 text-xs font-medium text-ink">
                       {metadata.statusBadge}
@@ -232,7 +243,7 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
                       className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-btn-bg px-4 text-xs font-medium text-btn-ink transition-colors hover:bg-copper-hover hover:text-[#f7f5ea]"
                     >
                       <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Caso de estudio</span>
+                      <span>{t.caseStudyBtn}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
 
@@ -256,7 +267,7 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
                         className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line-strong bg-bg px-3.5 text-xs font-medium text-ink transition-colors hover:bg-surface-alt"
                       >
                         <Package className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>VS Code Marketplace</span>
+                        <span>{t.marketplaceBtn}</span>
                       </a>
                     )}
 
@@ -268,7 +279,7 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
                         className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line-strong bg-bg px-3.5 text-xs font-medium text-ink transition-colors hover:bg-surface-alt"
                       >
                         <GithubIcon className="h-3.5 w-3.5" />
-                        <span>GitHub</span>
+                        <span>{t.githubBtn}</span>
                       </a>
                     )}
                   </div>
