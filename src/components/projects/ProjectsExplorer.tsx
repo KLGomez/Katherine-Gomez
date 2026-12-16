@@ -1,7 +1,6 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, ExternalLink, Layers, Package, RotateCcw } from 'lucide-react';
 import { GithubIcon } from '@/components/icons/BrandIcons';
@@ -182,23 +181,9 @@ export function ProjectsExplorer() {
               >
                 <Link
                   href={`/projects/${metadata.slug}`}
-                  className="group relative block aspect-[16/10] w-full overflow-hidden border-b border-line bg-surface-alt"
+                  className="block w-full overflow-hidden border-b border-line bg-surface-alt"
                 >
-                  {cardPreview.imageUrl ? (
-                    <Image
-                      src={cardPreview.imageUrl}
-                      alt={cardPreview.imageAlt ?? cardPreview.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
-                  ) : (
-                    <ProjectPlate
-                      slug={metadata.slug}
-                      title={project.name}
-                      locale={locale}
-                    />
-                  )}
+                  <ProjectPlate slug={metadata.slug} title={project.name} locale={locale} />
                 </Link>
 
                 <div className="flex flex-1 flex-col gap-3.5 p-6">

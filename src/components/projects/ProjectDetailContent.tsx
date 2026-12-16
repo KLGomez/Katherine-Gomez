@@ -2,7 +2,6 @@
 
 import { useEffect } from 'react';
 import { caseOverviews } from '@/data/case-overviews';
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -182,46 +181,10 @@ export function ProjectDetailContent({ slug }: ProjectDetailContentProps) {
           </div>
         </header>
 
-        {/* Media principal */}
-        <figure className="relative aspect-[16/10] w-full overflow-hidden rounded-[24px] border border-line bg-surface-alt">
-          {cardPreview.imageUrl ? (
-            <Image
-              src={cardPreview.imageUrl}
-              alt={cardPreview.imageAlt ?? cardPreview.title}
-              fill
-              priority
-              sizes="(max-width: 1040px) 100vw, 1040px"
-              className="object-contain"
-            />
-          ) : (
-            <ProjectPlate
-              slug={metadata.slug}
-              title={project.name}
-              locale={locale}
-            />
-          )}
+        <figure className="overflow-hidden rounded-[24px] border border-line bg-surface">
+          <ProjectPlate slug={metadata.slug} title={project.name} locale={locale} />
+          <figcaption className="px-5 py-4 text-sm text-mute">{summary.visual}</figcaption>
         </figure>
-        <p className="text-sm text-mute">{summary.visual}</p>
-
-        {metadata.slug === 'codescribe-ai' && (
-          <figure className="overflow-hidden rounded-[20px] border border-line bg-surface">
-            <Image
-              src="/images/codescribe-demo.webp"
-              alt={locale === 'en'
-                ? 'CodeScribe local demo in Spanish: file tree on the left and generated sample documentation on the right.'
-                : 'Demo local de CodeScribe: árbol de archivos a la izquierda y documentación de ejemplo a la derecha.'}
-              width={1200}
-              height={760}
-              loading="lazy"
-              className="w-full"
-            />
-            <figcaption className="px-5 py-4 text-sm text-mute">
-              {locale === 'en'
-                ? 'Actual screenshot from the local demo. It shows a curated example and does not call the AI service.'
-                : 'Captura real de la demo local. Muestra un ejemplo preparado, sin llamadas al servicio de IA.'}
-            </figcaption>
-          </figure>
-        )}
 
         {/* 1. Contexto y Problema */}
         <section aria-labelledby="sec-context" className="space-y-3">

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import type { ProjectSlug } from '@/data/portfolio.data';
 import type { Locale } from '@/lib/locale';
 
@@ -7,293 +8,179 @@ interface ProjectPlateProps {
   locale?: Locale;
 }
 
+type Stage = readonly [title: string, detail: string];
+type Flow = {
+  kind: 'sequence' | 'parallel';
+  stages: readonly [Stage, Stage, Stage, Stage];
+  description: string;
+};
+
+const FLOWS: Record<Locale, Record<ProjectSlug, Flow>> = {
+  es: {
+    'codescribe-ai': {
+      kind: 'sequence',
+      stages: [
+        ['Repositorio', 'Entrada desde GitHub'],
+        ['Cola de análisis', 'NestJS · BullMQ'],
+        ['Motor de IA', 'FastAPI · LangGraph'],
+        ['Guía técnica', 'Markdown · Mermaid'],
+      ],
+      description: 'Se solicita analizar un repositorio de GitHub. NestJS encola el trabajo en BullMQ; el motor FastAPI con LangGraph genera la guía. La interfaz muestra el avance y el resultado con diagramas Mermaid.',
+    },
+    evengo: {
+      kind: 'sequence',
+      stages: [
+        ['Datos públicos', 'Eventos y clima'],
+        ['Agente con herramientas', 'Busca y filtra opciones'],
+        ['Respuesta', 'Gemini · Groq si falla'],
+        ['Plan de salida', 'Agenda e itinerario'],
+      ],
+      description: 'EvenGo normaliza los eventos y consulta el clima. El agente usa herramientas para buscar opciones; Gemini responde y Groq es una alternativa si falla. La persona puede guardar su itinerario.',
+    },
+    gitsos: {
+      kind: 'parallel',
+      stages: [
+        ['Duda de Git en la web', 'Guía interactiva'],
+        ['Asistente web', 'Gemini · pasos sugeridos'],
+        ['Duda desde VS Code', 'Extensión local'],
+        ['Ayuda sin conexión', 'Guía de comandos'],
+      ],
+      description: 'Hay dos recorridos independientes: en la web, la guía y el asistente Gemini explican pasos; en VS Code, la extensión ofrece una guía de comandos sin conexión.',
+    },
+    medora: {
+      kind: 'parallel',
+      stages: [
+        ['Reserva de turno', 'Agenda del consultorio'],
+        ['Confirmación', 'Avisos y recordatorios'],
+        ['Consulta clínica', 'Solicitud del profesional'],
+        ['Copiloto CORA', 'FastAPI · solo lectura'],
+      ],
+      description: 'Dos recorridos independientes. Cuando se reserva un turno, la plataforma gestiona los avisos. Durante una consulta, el profesional accede a CORA, que reúne contexto en solo lectura y no modifica registros.',
+    },
+    gogym: {
+      kind: 'sequence',
+      stages: [
+        ['Socio o recepción', 'Acción en el portal'],
+        ['Controles de acceso', 'Rol y membresía'],
+        ['Operación', 'Reserva o ingreso por QR'],
+        ['Registro', 'Asistencia y seguimiento'],
+      ],
+      description: 'Un socio o recepción inicia una acción. GoGYM comprueba el rol y la membresía; después registra una reserva de clase o un ingreso por QR según corresponda.',
+    },
+  },
+  en: {
+    'codescribe-ai': {
+      kind: 'sequence',
+      stages: [
+        ['Repository', 'GitHub input'],
+        ['Analysis queue', 'NestJS · BullMQ'],
+        ['AI service', 'FastAPI · LangGraph'],
+        ['Technical guide', 'Markdown · Mermaid'],
+      ],
+      description: 'A GitHub repository is submitted for analysis. NestJS queues the job in BullMQ. FastAPI and LangGraph produce the guide, and the interface shows progress and the result with Mermaid diagrams.',
+    },
+    evengo: {
+      kind: 'sequence',
+      stages: [
+        ['Public data', 'Events and weather'],
+        ['Agent with tools', 'Searches and filters'],
+        ['Response', 'Gemini · Groq fallback'],
+        ['Outing plan', 'Agenda and itinerary'],
+      ],
+      description: 'EvenGo normalizes event data and checks the weather. The agent searches using tools; Gemini generates a response and Groq is a fallback. The user can save an itinerary.',
+    },
+    gitsos: {
+      kind: 'parallel',
+      stages: [
+        ['Git question on the web', 'Interactive guide'],
+        ['Web assistant', 'Gemini · suggested steps'],
+        ['Git question in VS Code', 'Local extension'],
+        ['Offline help', 'Command guide'],
+      ],
+      description: 'Two independent paths: on the web, the guide and Gemini assistant explain possible steps; in VS Code, the extension offers an offline command guide.',
+    },
+    medora: {
+      kind: 'parallel',
+      stages: [
+        ['Appointment booking', 'Practice calendar'],
+        ['Confirmation', 'Notifications and reminders'],
+        ['Clinical consultation', 'Clinician request'],
+        ['CORA copilot', 'FastAPI · read-only'],
+      ],
+      description: 'Two independent paths. An appointment booking triggers notifications. During a consultation, the clinician can use CORA to gather read-only context without changing records.',
+    },
+    gogym: {
+      kind: 'sequence',
+      stages: [
+        ['Member or front desk', 'Action in the portal'],
+        ['Access checks', 'Role and membership'],
+        ['Gym operation', 'Booking or QR check-in'],
+        ['Record', 'Attendance and follow-up'],
+      ],
+      description: 'A member or front-desk worker starts an action. GoGYM checks the role and membership, then records a class booking or QR check-in as appropriate.',
+    },
+  },
+};
+
+const TOP_LEFT = [32, 94] as const;
+const TOP_RIGHT = [356, 94] as const;
+const BOTTOM_LEFT = [32, 234] as const;
+const BOTTOM_RIGHT = [356, 234] as const;
+const WIDTH = 252;
+const HEIGHT = 92;
+
 export function ProjectPlate({ slug, title, locale = 'es' }: ProjectPlateProps) {
-  const isEn = locale === 'en';
-  const ariaLabel = isEn
-    ? `${title} — system architecture diagram`
-    : `${title} — diagrama de arquitectura del sistema`;
-
-  if (slug === 'codescribe-ai') {
-    return (
-      <svg
-        viewBox="0 0 640 400"
-        role="img"
-        aria-label={ariaLabel}
-        className="h-full w-full object-cover"
-      >
-        <defs>
-          <marker
-            id="arrow-cs-light"
-            viewBox="0 0 10 10"
-            refX="8"
-            refY="5"
-            markerWidth="6"
-            markerHeight="6"
-            orient="auto-start-reverse"
-          >
-            <path d="M 1 1 L 9 5 L 1 9 z" fill="#f0eedf" />
-          </marker>
-          <marker
-            id="arrow-cs-copper"
-            viewBox="0 0 10 10"
-            refX="8"
-            refY="5"
-            markerWidth="6"
-            markerHeight="6"
-            orient="auto-start-reverse"
-          >
-            <path d="M 1 1 L 9 5 L 1 9 z" fill="#e46f48" />
-          </marker>
-        </defs>
-        <rect width="640" height="400" fill="#171918" />
-        <rect
-          x="24"
-          y="24"
-          width="592"
-          height="352"
-          rx="20"
-          fill="#171918"
-          stroke="#f0eedf"
-          strokeOpacity="0.22"
-          strokeWidth="1.5"
-        />
-        <rect x="46" y="44" width="276" height="28" rx="14" fill="#dfee97" />
-        <text
-          x="184"
-          y="62"
-          textAnchor="middle"
-          fontSize="12"
-          fontWeight="700"
-          fill="#171918"
-        >
-          CODESCRIBE AI · LANGGRAPH &amp; BULLMQ
-        </text>
-
-        <rect x="46" y="106" width="238" height="96" rx="14" fill="#f7f5ea" />
-        <text x="64" y="136" fontSize="15" fontWeight="700" fill="#171918">
-          NestJS + BullMQ
-        </text>
-        <text x="64" y="158" fontSize="12.5" fill="#171918" fillOpacity="0.8">
-          {isEn ? 'OAuth GETDEL · Redis Quotas' : 'OAuth GETDEL · Cuotas Redis'}
-        </text>
-        <text x="64" y="178" fontSize="12" fontWeight="600" fill="#bd431f">
-          {isEn ? 'Bearer-auth SSE Streaming' : 'Streaming SSE autenticado'}
-        </text>
-
-        <rect x="356" y="106" width="238" height="96" rx="14" fill="#e46f48" />
-        <text x="374" y="136" fontSize="15" fontWeight="700" fill="#171918">
-          LangGraph Map-Reduce
-        </text>
-        <text x="374" y="158" fontSize="12.5" fill="#171918">
-          {isEn ? 'Git Trees API · Secret Filter' : 'Git Trees API · Filtro secretos'}
-        </text>
-        <text x="374" y="178" fontSize="12" fontWeight="700" fill="#171918">
-          {isEn ? 'Parallel via Send()' : 'Paralelo vía Send()'}
-        </text>
-
-        <rect x="356" y="248" width="238" height="98" rx="14" fill="#f0eedf" />
-        <text x="374" y="278" fontSize="14.5" fontWeight="700" fill="#171918">
-          FastAPI + Google Gemini
-        </text>
-        <text x="374" y="299" fontSize="13.5" fontWeight="700" fill="#bd431f">
-          {isEn ? 'Self-validation + Sanitizer' : 'Autovalidación + Sanitizador'}
-        </text>
-        <text x="374" y="322" fontSize="12" fill="#171918" fillOpacity="0.8">
-          {isEn ? '4-layer Anti-XSS Defense' : 'Defensa anti-XSS en 4 capas'}
-        </text>
-
-        <rect x="46" y="248" width="238" height="98" rx="14" fill="#dfee97" />
-        <text x="64" y="278" fontSize="15" fontWeight="700" fill="#171918">
-          Mermaid + Notion API
-        </text>
-        <text x="64" y="300" fontSize="12.5" fill="#171918">
-          {isEn ? 'DOMPurify · Strict CSP' : 'DOMPurify · CSP estricta'}
-        </text>
-        <text x="64" y="322" fontSize="12" fontWeight="700" fill="#9a3416">
-          {isEn ? 'Public code' : 'Código público'}
-        </text>
-
-        <path
-          d="M 284 154 L 350 154"
-          fill="none"
-          stroke="#f0eedf"
-          strokeWidth="2.4"
-          markerEnd="url(#arrow-cs-light)"
-        />
-        <path
-          d="M 475 202 L 475 242"
-          fill="none"
-          stroke="#e46f48"
-          strokeWidth="2.4"
-          markerEnd="url(#arrow-cs-copper)"
-        />
-        <path
-          d="M 356 297 L 290 297"
-          fill="none"
-          stroke="#f0eedf"
-          strokeWidth="2.4"
-          markerEnd="url(#arrow-cs-light)"
-        />
-      </svg>
-    );
-  }
+  const id = useId();
+  const flow = FLOWS[locale][slug];
+  const parallel = flow.kind === 'parallel';
+  const positions = parallel
+    ? [TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT]
+    : [TOP_LEFT, TOP_RIGHT, BOTTOM_RIGHT, BOTTOM_LEFT];
+  const arrows = parallel
+    ? ['M 284 140 H 347', 'M 284 280 H 347']
+    : ['M 284 140 H 347', 'M 482 186 V 225', 'M 356 280 H 293'];
 
   return (
     <svg
-      viewBox="0 0 640 400"
+      data-project-flow={slug}
+      data-flow-layout={flow.kind}
+      viewBox="0 0 640 360"
       role="img"
-      aria-label={ariaLabel}
-      className="h-full w-full object-cover"
+      aria-labelledby={`${id}-title ${id}-desc`}
+      className="block h-auto w-full font-sans"
     >
+      <title id={`${id}-title`}>{`${locale === 'en' ? 'Flow diagram' : 'Diagrama de flujo'}: ${title}`}</title>
+      <desc id={`${id}-desc`}>{flow.description}</desc>
       <defs>
-        <marker
-          id="arrow-md-dark"
-          viewBox="0 0 10 10"
-          refX="8"
-          refY="5"
-          markerWidth="6"
-          markerHeight="6"
-          orient="auto-start-reverse"
-        >
-          <path d="M 1 1 L 9 5 L 1 9 z" fill="#171918" />
-        </marker>
-        <marker
-          id="arrow-md-copper"
-          viewBox="0 0 10 10"
-          refX="8"
-          refY="5"
-          markerWidth="6"
-          markerHeight="6"
-          orient="auto-start-reverse"
-        >
-          <path d="M 1 1 L 9 5 L 1 9 z" fill="#bd431f" />
+        <marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#dce99d" />
         </marker>
       </defs>
-      <rect width="640" height="400" fill="#f0eedf" />
-      <rect
-        x="24"
-        y="24"
-        width="592"
-        height="352"
-        rx="20"
-        fill="#f7f5ea"
-        stroke="#171918"
-        strokeOpacity="0.16"
-        strokeWidth="1.5"
-      />
-      <rect
-        x="48"
-        y="44"
-        width="256"
-        height="28"
-        rx="14"
-        fill="#dfee97"
-        stroke="#171918"
-        strokeOpacity="0.2"
-      />
-      <text
-        x="176"
-        y="62"
-        textAnchor="middle"
-        fontSize="12"
-        fontWeight="700"
-        fill="#171918"
-      >
-        {isEn ? 'MEDORA · CLINICAL ARCHITECTURE' : 'MEDORA · ARQUITECTURA CLÍNICA'}
+      <rect width="640" height="360" fill="#193229" />
+      <path d="M 32 72 H 608" stroke="#687d6e" />
+      <text x="32" y="47" fontSize="20" fontWeight="700" fill="#f6f2e5">{title}</text>
+      <text x="608" y="47" textAnchor="end" fontSize="15" fontWeight="700" letterSpacing="1" fill="#dce99d">
+        {parallel
+          ? (locale === 'en' ? 'TWO PATHS' : 'DOS RECORRIDOS')
+          : (locale === 'en' ? 'WORKFLOW' : 'FLUJO')}
       </text>
-
-      <rect
-        x="48"
-        y="146"
-        width="148"
-        height="108"
-        rx="14"
-        fill="#f0eedf"
-        stroke="#171918"
-        strokeWidth="1.5"
-      />
-      <circle cx="68" cy="172" r="5" fill="#bd431f" />
-      <text x="80" y="176" fontSize="14" fontWeight="700" fill="#171918">
-        Next.js PWA
-      </text>
-      <text x="64" y="200" fontSize="12" fill="#171918" fillOpacity="0.78">
-        {isEn ? 'Live SSE schedule' : 'Agenda SSE en vivo'}
-      </text>
-      <text x="64" y="218" fontSize="12" fill="#171918" fillOpacity="0.78">
-        {isEn ? 'Mobile camera · SOAP' : 'Cámara móvil · SOAP'}
-      </text>
-
-      <rect x="234" y="146" width="150" height="108" rx="14" fill="#171918" />
-      <text x="250" y="176" fontSize="14" fontWeight="700" fill="#f0eedf">
-        NestJS Gateway
-      </text>
-      <text x="250" y="200" fontSize="12" fill="#dfee97">
-        .ics · Svix Webhooks
-      </text>
-      <text x="250" y="220" fontSize="12" fill="#f0eedf" fillOpacity="0.82">
-        WhatsApp + Web Push
-      </text>
-
-      <rect x="424" y="88" width="168" height="90" rx="14" fill="#bd431f" />
-      <text x="440" y="118" fontSize="14" fontWeight="700" fill="#f7f5ea">
-        Cloudflare R2 / S3
-      </text>
-      <text x="440" y="138" fontSize="12.5" fontWeight="500" fill="#f7f5ea">
-        Presigned PUT URLs
-      </text>
-      <text x="440" y="158" fontSize="11.5" fill="#f7f5ea" fillOpacity="0.92">
-        {isEn ? 'Zero-proxy uploads' : 'Estudios sin proxy'}
-      </text>
-
-      <rect
-        x="424"
-        y="222"
-        width="168"
-        height="106"
-        rx="14"
-        fill="#171918"
-        stroke="#bd431f"
-        strokeWidth="2"
-      />
-      <rect x="440" y="236" width="110" height="20" rx="10" fill="#dfee97" />
-      <text
-        x="495"
-        y="250"
-        textAnchor="middle"
-        fontSize="10.5"
-        fontWeight="700"
-        fill="#171918"
-      >
-        {isEn ? 'READ-ONLY DB' : 'SOLO LECTURA DB'}
-      </text>
-      <text x="440" y="278" fontSize="15" fontWeight="700" fill="#f0eedf">
-        CORA AI
-      </text>
-      <text x="440" y="299" fontSize="12" fontWeight="500" fill="#e46f48">
-        FastAPI + Gemini
-      </text>
-
-      <path
-        d="M 196 200 L 228 200"
-        fill="none"
-        stroke="#171918"
-        strokeWidth="2.2"
-        markerEnd="url(#arrow-md-dark)"
-      />
-      <path
-        d="M 384 182 L 404 182 L 404 132 L 418 132"
-        fill="none"
-        stroke="#bd431f"
-        strokeWidth="2.2"
-        markerEnd="url(#arrow-md-copper)"
-      />
-      <path
-        d="M 384 218 L 404 218 L 404 275 L 418 275"
-        fill="none"
-        stroke="#171918"
-        strokeWidth="2.2"
-        markerEnd="url(#arrow-md-dark)"
-      />
+      {arrows.map((arrow) => (
+        <path key={arrow} data-flow-arrow="" d={arrow} fill="none" stroke="#dce99d" strokeWidth="2.5" markerEnd={`url(#${id}-arrow)`} />
+      ))}
+      {flow.stages.map(([label, detail], index) => {
+        const [x, y] = positions[index] ?? TOP_LEFT;
+        const highlighted = parallel ? index % 2 === 1 : index === 3;
+        return (
+          <g key={label} data-flow-stage="">
+            <rect x={x} y={y} width={WIDTH} height={HEIGHT} rx="17" fill={highlighted ? '#dce99d' : '#f6f2e5'} />
+            <text x={x + 16} y={y + 24} fontSize="13" fontWeight="700" letterSpacing="1" fill="#536348">
+              {parallel ? (index < 2 ? 'A' : 'B') : `0${index + 1}`}
+            </text>
+            <text x={x + 16} y={y + 52} fontSize="18" fontWeight="700" fill="#193229">{label}</text>
+            <text x={x + 16} y={y + 75} fontSize="15" fill="#374f40">{detail}</text>
+          </g>
+        );
+      })}
     </svg>
   );
 }

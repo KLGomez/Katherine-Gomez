@@ -32,10 +32,10 @@ export async function generateMetadata({
       description: project.cardPreview.executiveSummary,
       images: [
         {
-          url: project.cardPreview.imageUrl ?? '/images/og-cover.png',
+          url: '/images/og-cover.png',
           width: 1200,
           height: 630,
-          alt: project.cardPreview.imageAlt ?? project.cardPreview.title,
+          alt: 'Katherine Lujan Gomez — Portfolio ES / EN',
         },
       ],
     },

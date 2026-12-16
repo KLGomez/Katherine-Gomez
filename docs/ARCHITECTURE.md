@@ -13,7 +13,7 @@ Presenta el posicionamiento profesional (**Full-Stack & Applied AI Engineer · T
 - **Fuente única de verdad (`src/data/portfolio.data.ts`) e i18n (`src/data/i18n.ts`, `src/lib/locale.ts`):** centralizan `profileData`/`profileDataEn`, `projectsData`/`projectsDataEn`, `UI_COPY` (`ES`/`EN`), `PROJECT_CATEGORIES`, `ALL_PROJECT_TAGS` y los helpers `getProjectBySlug` e `isValidExternalUrl`.
 - **Capa Server Components / SSG (`src/app/`):** `RootLayout`, `HomePage`, `ProjectDetailPage` (pre-renderizado en build time con `generateStaticParams` y `generateMetadata`).
 - **Capa Client Components (`'use client'`):** encapsula estado interactivo, idioma (`LanguageSwitch`, `HomeContent`, `ProjectDetailContent`, `NotFoundPage`), tema (`ThemeToggle`), Three.js (`TiloStage`), filtros (`ProjectsExplorer`) y contacto (`ContactSection`).
-- **Estáticos (`public/`):** `favicon.svg`, `images/og-cover.png`, capturas en `images/*.jpg` y CVs (`cv/CV_Katherine_Gomez.pdf` y `cv/CV_Katherine_Gomez_en.pdf`).
+- **Estáticos (`public/`):** `favicon.svg`, `images/og-cover.png`, diagramas SVG localizados renderizados por `ProjectPlate` y CVs (`cv/CV_Katherine_Gomez.pdf` y `cv/CV_Katherine_Gomez_en.pdf`).
 - **Salidas externas:** envío `POST` a **Formspree** (`profileData.contact.formspree`) con campo honeypot `_gotcha` y enlaces verificados (GitHub, LinkedIn, Credly, WhatsApp, demos y VS Code Marketplace).
 
 ### Diagrama 1 — Arquitectura General y Flujo de Datos

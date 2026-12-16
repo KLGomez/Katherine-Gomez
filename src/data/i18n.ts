@@ -536,7 +536,7 @@ export const projectsDataEn: ProjectData[] = [
         'Visual Git/GitHub guide with streaming Gemini rescue chat and offline VS Code extension.',
       executiveSummary:
         'Production open-source ecosystem to learn Git without friction. Combines a hybrid Astro and React web app with GitMedic (streaming Google Gemini assistant) and an offline extension published on VS Code Marketplace.',
-      imageAlt: 'Screenshot of the GitSOS web learning platform and AI assistant',
+
     },
     caseStudy: {
       contextAndProblem:
@@ -620,7 +620,7 @@ export const projectsDataEn: ProjectData[] = [
         'Cultural PWA with multi-LLM AI agent (Gemini/Groq), FinOps optimization and live weather.',
       executiveSummary:
         'Vercel Serverless PWA integrating live GCBA open data with a streaming SSE Concierge AI (Gemini-to-Groq failover), 5-layer FinOps optimization, Open-Meteo weather radar analytics and CSV/PDF export.',
-      imageAlt: 'Screenshot of EvenGo showing the smart cultural agenda',
+
     },
     caseStudy: {
       contextAndProblem:
@@ -711,7 +711,7 @@ export const projectsDataEn: ProjectData[] = [
         'Gym operations platform: atomic class capacity, idempotent cash ledger and QR check-in.',
       executiveSummary:
         'Next.js and NestJS platform on MongoDB Replica Set for gym operations, classes and billing. Implements atomic class booking without overbooking, refresh token rotation, Idempotency-Key payments and QR check-in with PDF passes.',
-      imageAlt: 'Screenshot of the GoGYM gym management interface',
+
     },
     caseStudy: {
       contextAndProblem:
@@ -981,7 +981,7 @@ export function getLocalizedProjects(locale: Locale): ProjectData[] {
           title: overview.title,
           tagline: overview.subtitle,
           executiveSummary: overview.evidence,
-          imageAlt: overview.visual,
+
         },
       };
     }),
