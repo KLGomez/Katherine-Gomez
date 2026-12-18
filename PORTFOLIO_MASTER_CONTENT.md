@@ -16,7 +16,7 @@
 * **Descarga de CV:** Español (`/cv/CV_Katherine_Gomez.pdf`) · Inglés (`/cv/CV_Katherine_Gomez_en.pdf`)
 
 ### Propuesta de valor / Headline
-**Construyo aplicaciones Full-Stack y copilotos de IA listos para producción, con foco en seguridad, concurrencia y experiencia de usuario.**
+**Construyo aplicaciones Full-Stack y copilotos de IA listos para producción, con foco en seguridad, concurrencia y experiencia de usuario**
 
 ### Subtítulo del Hero
 Full-Stack & Applied AI Engineer (**TypeScript · React / Next.js · NestJS · Python / FastAPI**).

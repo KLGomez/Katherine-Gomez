@@ -364,7 +364,7 @@ export const profileDataEn: ProfileData = {
   availability: 'Buenos Aires (CABA / AMBA) · On-site / Hybrid · Remote LATAM',
   eyebrow: 'Full-Stack & Applied AI Engineer · TypeScript · Python · AWS CLF-C02',
   headline:
-    'I build production-ready Full-Stack applications and AI copilots, focused on security, concurrency and user experience.',
+    'I build production-ready Full-Stack applications and AI copilots, focused on security, concurrency and user experience',
   heroSubtitle: [
     'Full-Stack & Applied AI Engineer (TypeScript · React / Next.js · NestJS · Python / FastAPI).',
     'Modular architecture, resilient APIs on MongoDB/Redis and LLM systems engineered with real cost control (FinOps).',
