@@ -365,7 +365,7 @@ export const profileDataEn: ProfileData = {
   availability: 'Buenos Aires (CABA / AMBA) · On-site / Hybrid · Remote LATAM',
   eyebrow: 'Software & Applied AI Developer',
   headline:
-    'I build AI agents and web applications that automate real workflows.',
+    'I build AI agents and web applications that automate real workflows',
   heroSubtitle: [
     'I develop Python and FastAPI services, connect them to existing systems, and bring the results into React interfaces.',
     'My case studies show what I built, the decisions behind it, and how I tested it.',

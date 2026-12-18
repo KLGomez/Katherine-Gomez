@@ -200,7 +200,7 @@ export const profileData: ProfileData = {
   availability: 'Buenos Aires (CABA / AMBA) · Presencial / Híbrido · Remoto LATAM',
   eyebrow: 'Desarrolladora de software e IA aplicada',
   headline:
-    'Construyo agentes de IA y aplicaciones que automatizan procesos reales.',
+    'Construyo agentes de IA y aplicaciones que automatizan procesos reales',
   heroSubtitle: [
     'Desarrollo APIs con Python y FastAPI, integro sistemas y llevo el resultado a interfaces en React.',
     'En cada caso te muestro qué construí, qué decisiones tomé y cómo lo probé.',
