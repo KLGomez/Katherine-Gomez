@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import Image from 'next/image';
+import { caseOverviews } from '@/data/case-overviews';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -13,7 +13,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { GithubIcon } from '@/components/icons/BrandIcons';
-import { ProjectPlate } from '@/components/projects/ProjectPlate';
+import { ProjectArchitecture } from './ProjectArchitecture';
+import { CodeScribeArchitecture } from './CodeScribeArchitecture';
 import { getLocalizedProjectBySlug, getLocalizedProjects, UI_COPY } from '@/data/i18n';
 import { isValidExternalUrl, profileData, type ProjectSlug } from '@/data/portfolio.data';
 import { useLocale } from '@/lib/locale';
@@ -44,6 +45,7 @@ export function ProjectDetailContent({ slug }: ProjectDetailContentProps) {
 
   const { metadata, cardPreview, caseStudy } = project;
   const { links } = metadata;
+  const summary = caseOverviews[locale][metadata.slug];
 
   const liveHref = isValidExternalUrl(links.liveUrl) ? links.liveUrl : undefined;
   const demoHref = isValidExternalUrl(links.demoUrl) ? links.demoUrl : undefined;
@@ -88,7 +90,20 @@ export function ProjectDetailContent({ slug }: ProjectDetailContentProps) {
             {cardPreview.tagline}
           </p>
 
-          <dl className="grid grid-cols-1 gap-4 rounded-[18px] border border-line bg-surface p-5 sm:grid-cols-2">
+          <dl data-case-overview className="grid grid-cols-1 gap-5 rounded-[18px] border border-line bg-surface p-5 sm:grid-cols-3">
+            {[
+              [locale === 'en' ? 'Problem' : 'Problema', summary.problem],
+              [locale === 'en' ? 'My contribution' : 'Mi aporte', summary.contribution],
+              [locale === 'en' ? 'What you can verify' : 'Qué podés verificar', summary.evidence],
+            ].map(([label, copy]) => (
+              <div key={label}>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-mute">{label}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-ink">{copy}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <dt className="text-xs font-semibold tracking-wide text-mute uppercase">
                 {t.roleLabel}
@@ -167,24 +182,10 @@ export function ProjectDetailContent({ slug }: ProjectDetailContentProps) {
           </div>
         </header>
 
-        {/* Media principal */}
-        <figure className="relative aspect-[16/10] w-full overflow-hidden rounded-[24px] border border-line bg-surface-alt">
-          {cardPreview.imageUrl ? (
-            <Image
-              src={cardPreview.imageUrl}
-              alt={cardPreview.imageAlt ?? cardPreview.title}
-              fill
-              priority
-              sizes="(max-width: 1040px) 100vw, 1040px"
-              className="object-cover"
-            />
-          ) : (
-            <ProjectPlate
-              slug={metadata.slug}
-              title={project.name}
-              locale={locale}
-            />
-          )}
+        <figure className="overflow-hidden rounded-[24px] border border-line bg-surface">
+          {metadata.slug === 'codescribe-ai' ? <CodeScribeArchitecture locale={locale} /> :
+            <ProjectArchitecture slug={metadata.slug} locale={locale} />}
+          <figcaption className="px-5 py-4 text-sm text-mute">{summary.visual}</figcaption>
         </figure>
 
         {/* 1. Contexto y Problema */}

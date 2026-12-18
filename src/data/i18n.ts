@@ -1,3 +1,4 @@
+import { caseOverviews } from './case-overviews';
 import {
   profileData,
   projectsData,
@@ -118,7 +119,7 @@ export interface UiCopy {
 
 export const UI_COPY: Record<Locale, UiCopy> = {
   es: {
-    pageTitle: 'Katherine Lujan Gomez · Full-Stack & Applied AI Engineer',
+    pageTitle: 'Katherine Lujan Gomez · Software & Applied AI Developer',
     skipToContent: 'Saltar al contenido principal',
     navAria: 'Navegación principal',
     mobileNavAria: 'Navegación móvil',
@@ -148,7 +149,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     projects: {
       title: 'Proyectos y Casos de Estudio',
       subtitle:
-        'Ecosistemas Full-Stack, herramientas para desarrolladores y sistemas con IA aplicada ordenados por evidencia productiva y madurez de entrega.',
+        'Casos de software e IA aplicada. Cada uno muestra mi aporte y qué podés verificar.',
       filterCategoryAria: 'Filtrar por categoría',
       filterTechLabel: 'Filtrar por tecnología clave',
       filterTechAria: 'Filtrar por tecnología',
@@ -238,7 +239,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
   },
   en: {
-    pageTitle: 'Katherine Lujan Gomez · Full-Stack & Applied AI Engineer',
+    pageTitle: 'Katherine Lujan Gomez · Software & Applied AI Developer',
     skipToContent: 'Skip to main content',
     navAria: 'Main navigation',
     mobileNavAria: 'Mobile navigation',
@@ -268,7 +269,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     projects: {
       title: 'Projects & Case Studies',
       subtitle:
-        'Full-Stack ecosystems, developer tools and applied AI systems ordered by live production proof and delivery maturity.',
+        'Software and applied AI case studies. Each one shows my contribution and what you can verify.',
       filterCategoryAria: 'Filter by category',
       filterTechLabel: 'Filter by key technology',
       filterTechAria: 'Filter by technology',
@@ -362,12 +363,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
 export const profileDataEn: ProfileData = {
   ...profileData,
   availability: 'Buenos Aires (CABA / AMBA) · On-site / Hybrid · Remote LATAM',
-  eyebrow: 'Full-Stack & Applied AI Engineer · TypeScript · Python · AWS CLF-C02',
+  eyebrow: 'Software & Applied AI Developer',
   headline:
-    'I build production-ready Full-Stack applications and AI copilots, focused on security, concurrency and user experience',
+    'I build AI agents and web applications that automate real workflows',
   heroSubtitle: [
-    'Full-Stack & Applied AI Engineer (TypeScript · React / Next.js · NestJS · Python / FastAPI).',
-    'Modular architecture, resilient APIs on MongoDB/Redis and LLM systems engineered with real cost control (FinOps).',
+    'I develop Python and FastAPI services, connect them to existing systems, and bring the results into React interfaces.',
+    'My case studies show what I built, the decisions behind it, and how I tested it.',
   ],
   specializations: [
     'Full-Stack Engineering',
@@ -375,8 +376,8 @@ export const profileDataEn: ProfileData = {
     'AWS Cloud (CLF-C02)',
   ],
   cta: {
-    primaryLabel: 'Let’s talk',
-    primaryHref: '#contact',
+    primaryLabel: 'View case studies',
+    primaryHref: '#projects',
     secondaryLabel: 'Download Resume',
     secondaryHref: profileData.contact.cvEnUrl,
   },
@@ -386,16 +387,16 @@ export const profileDataEn: ProfileData = {
       label: 'GitSOS extension published on Marketplace + web app on Vercel',
     },
     {
-      value: '235+ & 140',
-      label: 'automated CI tests (CodeScribe AI & EvenGo)',
+      value: 'CodeScribe AI',
+      label: 'orchestration with FastAPI and LangGraph',
     },
     {
       value: 'AWS CLF-C02',
       label: 'officially certified (Credly) · preparing DP-700',
     },
     {
-      value: '5 Ecosystems',
-      label: 'Full-Stack + Applied AI with security and LLM FinOps',
+      value: 'EvenGo',
+      label: 'public agent demo with tools and provider fallback',
     },
   ],
   bio: [
@@ -482,19 +483,13 @@ export const profileDataEn: ProfileData = {
     },
   ],
   education: [
+    { period: 'December 2026 · In progress', title: 'Python for AI Agent Development', institution: 'EducaciónIT', details: 'Applied training in building AI agents with Python.', tag: 'In progress' },
     {
       period: '2023 – Present',
       title: 'University Technical Degree in Programming',
       institution: 'Universidad Nacional Guillermo Brown (UNaB)',
-      details: '19 of 24 courses completed.',
+      details: 'Degree in progress.',
       tag: 'In progress',
-    },
-    {
-      period: 'Starting 2027',
-      title: 'B.S. in Data Science',
-      institution: 'Universidad Nacional Guillermo Brown (UNaB)',
-      details: '6 of 30 courses credited by equivalency.',
-      tag: 'Next step',
     },
     {
       period: 'Feb – Nov 2025 · 395 hrs',
@@ -517,7 +512,7 @@ export const profileDataEn: ProfileData = {
     { name: 'Spanish', level: 'Native' },
     {
       name: 'English',
-      level: 'B1+ (fluent technical reading; active conversational practice)',
+      level: 'B1+ (strong technical reading; conversation practice ongoing)',
     },
   ],
 };
@@ -541,7 +536,7 @@ export const projectsDataEn: ProjectData[] = [
         'Visual Git/GitHub guide with streaming Gemini rescue chat and offline VS Code extension.',
       executiveSummary:
         'Production open-source ecosystem to learn Git without friction. Combines a hybrid Astro and React web app with GitMedic (streaming Google Gemini assistant) and an offline extension published on VS Code Marketplace.',
-      imageAlt: 'Screenshot of the GitSOS web learning platform and AI assistant',
+
     },
     caseStudy: {
       contextAndProblem:
@@ -615,8 +610,8 @@ export const projectsDataEn: ProjectData[] = [
       ...projectsData[1]!.metadata,
       role: 'Serverless Architecture, LLM/FinOps Engineering, React/PWA Frontend, API/ETL Integration & QA Testing',
       status:
-        'Live on Vercel (125 commits on develop, 140 tests across 9 suites, 0 Oxlint errors, GitHub Actions CI; main merge pending)',
-      statusBadge: 'Live · 140 CI Tests',
+        'Public app on Vercel. Source code and automated tests can be reviewed separately.',
+      statusBadge: 'Public app',
     },
     cardPreview: {
       ...projectsData[1]!.cardPreview,
@@ -625,7 +620,7 @@ export const projectsDataEn: ProjectData[] = [
         'Cultural PWA with multi-LLM AI agent (Gemini/Groq), FinOps optimization and live weather.',
       executiveSummary:
         'Vercel Serverless PWA integrating live GCBA open data with a streaming SSE Concierge AI (Gemini-to-Groq failover), 5-layer FinOps optimization, Open-Meteo weather radar analytics and CSV/PDF export.',
-      imageAlt: 'Screenshot of EvenGo showing the smart cultural agenda',
+
     },
     caseStudy: {
       contextAndProblem:
@@ -706,8 +701,8 @@ export const projectsDataEn: ProjectData[] = [
       ...projectsData[2]!.metadata,
       role: 'Full-Stack Architecture, NestJS/MongoDB Backend Engineering, Next.js App Router Migration, Session Security & Transactional Integrity',
       status:
-        'Public SPA demo live on Netlify; NestJS API & Next.js App in Release Candidate (feature branches pending merge to main)',
-      statusBadge: 'Live Demo · Release Candidate',
+        'The project was deployed on premises at two gyms. The public link opens a separate SPA demo with simulated data.',
+      statusBadge: 'Public demo · Simulated data',
     },
     cardPreview: {
       ...projectsData[2]!.cardPreview,
@@ -716,7 +711,7 @@ export const projectsDataEn: ProjectData[] = [
         'Gym operations platform: atomic class capacity, idempotent cash ledger and QR check-in.',
       executiveSummary:
         'Next.js and NestJS platform on MongoDB Replica Set for gym operations, classes and billing. Implements atomic class booking without overbooking, refresh token rotation, Idempotency-Key payments and QR check-in with PDF passes.',
-      imageAlt: 'Screenshot of the GoGYM gym management interface',
+
     },
     caseStudy: {
       contextAndProblem:
@@ -785,7 +780,7 @@ export const projectsDataEn: ProjectData[] = [
         },
       ],
       learningsAndNextSteps:
-        'Migrating incrementally from a client SPA to Next.js and NestJS proved the value of adapter mappers and concurrent mongodb-memory-server E2E testing. Before production launch of the full-stack app, key audit items remain: validating JWTs inside KioskOrAdminGuard instead of trusting the gogym_session cookie in route.js, making IdempotencyInterceptor’s lock claim atomic prior to handler execution, restricting non-transactional payment fallbacks, moving rate-limiter storage to Redis, and building admin billing/audit screens.',
+        'Migrating incrementally to Next.js and NestJS separated the interface from the backend and made it possible to test concurrent workflows. The next priorities are stronger server-side authorization, transactional consistency and integrity tests.',
     },
   },
   {
@@ -796,8 +791,8 @@ export const projectsDataEn: ProjectData[] = [
       ...projectsData[3]!.metadata,
       role: 'Microservices Architecture, Full-Stack TypeScript/Python Engineering, LangGraph AI Workflows & DevSecOps',
       status:
-        'Release Candidate / Pre-Staging (release/ola-0-1 branch across 3 repos; 40 frontend + 117 unit & 6 E2E backend + 72+ AI tests passing in CI)',
-      statusBadge: 'Release Candidate · 235+ CI Tests',
+        'Release candidate with public source code. The demo mode runs locally; no hosted demo is linked.',
+      statusBadge: 'Release candidate · Public code',
     },
     cardPreview: {
       ...projectsData[3]!.cardPreview,
@@ -816,7 +811,7 @@ export const projectsDataEn: ProjectData[] = [
         'Users sign in with GitHub OAuth 2.0 (minimal read-only profile scopes), double-submit CSRF protection and single-use Redis code exchange (GETDEL).',
         'Upon submitting a public GitHub URL, NestJS checks the global kill-switch, active job idempotency and atomic daily/monthly quotas in Redis (fail-closed), persists the Job in MongoDB and enqueues it in BullMQ.',
         'The frontend opens a Bearer-authenticated Server-Sent Events (SSE) stream (@microsoft/fetch-event-source) for live stage updates.',
-        'The BullMQ worker decrypts the user’s token using AES-256-GCM and invokes the internal FastAPI service (constant-time X-Internal-Secret check).',
+        'The BullMQ worker calls the FastAPI analysis service over an authenticated service-to-service connection.',
         'LangGraph fetches the repo tree in one GitHub Git Trees API call, strips secrets/binaries, routes between direct synthesis or parallel Send() Map-Reduce on Google Gemini, sanitizes and self-validates structure.',
         'NestJS persists the Markdown in MongoDB and pushes the terminal SSE event to the browser viewer, rendered safely with DOMPurify.',
       ],
@@ -887,8 +882,8 @@ export const projectsDataEn: ProjectData[] = [
       ...projectsData[4]!.metadata,
       role: 'Polyglot Full-Stack Architecture, NestJS/FastAPI Backend Engineering, Mobile-First Frontend & Clinical Copilot Design',
       status:
-        'Advanced MVP · Hardening in progress (Vercel serverless adapter ready; security fixes, test replacement and production deploy pending)',
-      statusBadge: 'Advanced MVP · Hardening',
+        'A version was deployed at a clinic. This case also describes a later iteration still under technical review; there is no public demo.',
+      statusBadge: 'Client case · Technical review',
     },
     cardPreview: {
       ...projectsData[4]!.cardPreview,
@@ -907,7 +902,7 @@ export const projectsDataEn: ProjectData[] = [
         'Physicians book appointments in Next.js; NestJS persists the record in MongoDB and asynchronously sends a Resend email with an RFC 5545 (.ics) invite (24h and 2h alarms) tagged with appointment_id.',
         'Delivery, open and bounce events arrive via verified Svix webhooks; on email.bounced, NestJS fires a VAPID Web Push alert to the doctor, sends a WhatsApp fallback via Evolution API and emits an RxJS SSE event to invalidate TanStack Query caches.',
         'To digitize lab results or imaging on mobile, the app requests a 300s Presigned PUT URL from NestJS, uploads directly to Cloudflare R2 / AWS S3 and stores metadata in MongoDB.',
-        'For clinical queries or SOAP drafts, NestJS proxies authenticated requests (HttpOnly JWT → X-Internal-Service-Key + X-Doctor-Id) to cora-service, which queries MongoDB live, calls Google Gemini (gemini-3.8-flash, temp=0.2) and renders interactive cards with 1-click copy into the evolution note modal.',
+        'For clinical questions or draft notes, NestJS authenticates the clinician and forwards the request to CORA. The copilot reads only authorized context and returns a draft for the clinician to review.',
       ],
       stackDecisions: [
         {
@@ -965,7 +960,7 @@ export const projectsDataEn: ProjectData[] = [
         },
       ],
       learningsAndNextSteps:
-        'Decoupling the NestJS core from the FastAPI AI service isolated Python dependencies cleanly and highlighted concrete hardening items before handling live patient data: enabling end-to-end SSE pass-through in NestJS (removing response.text() buffering), validating Svix signatures via req.rawBody fail-closed, removing dev fallback secrets, enforcing multi-tenant doctorId ownership checks, moving the SSE bus to Redis Pub/Sub and replacing scaffold tests.',
+        'Separating NestJS from the FastAPI service isolates Python dependencies. Before expanding the deployment, the priorities are strengthening access controls, reviewing production configuration and adding tests for data isolation.',
     },
   },
 ];
@@ -975,7 +970,22 @@ export function getLocalizedProfile(locale: Locale): ProfileData {
 }
 
 export function getLocalizedProjects(locale: Locale): ProjectData[] {
-  return locale === 'en' ? projectsDataEn : projectsData;
+  const projects = locale === 'en' ? projectsDataEn : projectsData;
+  return ['codescribe-ai', 'evengo', 'gitsos', 'medora', 'gogym'].flatMap((slug) =>
+    projects.filter((project) => project.metadata.slug === slug).map((project) => {
+      const overview = caseOverviews[locale][project.metadata.slug];
+      return {
+        ...project,
+        cardPreview: {
+          ...project.cardPreview,
+          title: overview.title,
+          tagline: overview.subtitle,
+          executiveSummary: overview.evidence,
+
+        },
+      };
+    }),
+  );
 }
 
 export function getLocalizedProjectBySlug(

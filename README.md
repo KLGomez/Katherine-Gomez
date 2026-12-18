@@ -31,7 +31,7 @@ c:\proyectos\Portfolio\
 ├── public/
 │   ├── favicon.svg
 │   ├── cv/                         # CVs descargables ES y EN
-│   └── images/                     # gitsos.jpg, evengo.jpg, gogym.jpg, og-cover.png
+│   └── images/                     # og-cover.png (portada al compartir)
 └── src/
     ├── lib/
     │   └── locale.ts               # Store bilingüe ES/EN con useSyncExternalStore
@@ -42,7 +42,7 @@ c:\proyectos\Portfolio\
     │   ├── layout/                 # Navbar, LanguageSwitch, ThemeToggle, Footer
     │   ├── home/                   # HomeContent (cliente bilingüe)
     │   ├── hero/                   # TiloStage (Three.js + fallback SVG)
-    │   ├── projects/               # ProjectsExplorer, ProjectDetailContent, ProjectPlate
+    │   ├── projects/               # ProjectsExplorer, ProjectDetailContent y diagramas interactivos
     │   ├── contact/                # ContactSection (copia rápida + Formspree)
     │   └── icons/                  # BrandIcons (GitHub, LinkedIn)
     └── app/
@@ -65,3 +65,9 @@ npm run lint       # ESLint (Core Web Vitals + TypeScript)
 npm run build      # Compilación de producción y generación estática
 npm run start      # Servidor de producción local
 ```
+
+## Despliegue estático en Amplify
+
+La app usa hosting estático. `npm run build` exporta `out/`; el archivo `amplify.yml` prueba y publica esa carpeta. Para validar localmente, ejecutá `node tests/check-static-export.mjs` después del build. No apuntar Amplify a `dist/` (salida de la versión anterior en Vite).
+
+Los cinco casos muestran diagramas ES/EN sin capturas de demo. CodeScribe usa su recorrido original y los demás usan `ProjectArchitecture` con datos de `src/data/project-architecture.ts`. Todos usan la misma paleta, controles opcionales y una vista vertical en pantallas chicas.

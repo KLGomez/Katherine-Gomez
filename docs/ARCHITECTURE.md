@@ -13,7 +13,7 @@ Presenta el posicionamiento profesional (**Full-Stack & Applied AI Engineer · T
 - **Fuente única de verdad (`src/data/portfolio.data.ts`) e i18n (`src/data/i18n.ts`, `src/lib/locale.ts`):** centralizan `profileData`/`profileDataEn`, `projectsData`/`projectsDataEn`, `UI_COPY` (`ES`/`EN`), `PROJECT_CATEGORIES`, `ALL_PROJECT_TAGS` y los helpers `getProjectBySlug` e `isValidExternalUrl`.
 - **Capa Server Components / SSG (`src/app/`):** `RootLayout`, `HomePage`, `ProjectDetailPage` (pre-renderizado en build time con `generateStaticParams` y `generateMetadata`).
 - **Capa Client Components (`'use client'`):** encapsula estado interactivo, idioma (`LanguageSwitch`, `HomeContent`, `ProjectDetailContent`, `NotFoundPage`), tema (`ThemeToggle`), Three.js (`TiloStage`), filtros (`ProjectsExplorer`) y contacto (`ContactSection`).
-- **Estáticos (`public/`):** `favicon.svg`, `images/og-cover.png`, capturas en `images/*.jpg` y CVs (`cv/CV_Katherine_Gomez.pdf` y `cv/CV_Katherine_Gomez_en.pdf`).
+- **Estáticos (`public/`):** `favicon.svg`, `images/og-cover.png`, diagramas editorialmente localizados, renderizados en el código y CVs (`cv/CV_Katherine_Gomez.pdf` y `cv/CV_Katherine_Gomez_en.pdf`).
 - **Salidas externas:** envío `POST` a **Formspree** (`profileData.contact.formspree`) con campo honeypot `_gotcha` y enlaces verificados (GitHub, LinkedIn, Credly, WhatsApp, demos y VS Code Marketplace).
 
 ### Diagrama 1 — Arquitectura General y Flujo de Datos
@@ -28,7 +28,7 @@ flowchart TD
         SLUG["src/app/projects/[slug]/page.tsx\n(generateStaticParams + generateMetadata\n+ Caso de Estudio completo)"]
         NF["src/app/not-found.tsx\n(404 personalizado)"]
         FOOTER["src/components/layout/Footer.tsx\n(Enlaces, CVs ES/EN)"]
-        PLATE["src/components/projects/ProjectPlate.tsx\n(Placas SVG: codescribe-ai, medora)"]
+        PLATE["CodeScribeArchitecture y ProjectArchitecture\n(Recorridos bilingües)"]
     end
 
     subgraph CLIENT["Capa Client Components ('use client')"]
@@ -102,7 +102,7 @@ flowchart TD
 - **`src/app/projects/[slug]/page.tsx` (`ProjectDetailPage`):**
   - `generateStaticParams()` pre-genera en build time las 5 rutas `/projects/[slug]`.
   - `generateMetadata()` construye título, descripción y Open Graph dinámicos por proyecto.
-  - Valida enlaces con `isValidExternalUrl()`, muestra `next/image` si existe `cardPreview.imageUrl` o `<ProjectPlate />` como diagrama editorial, y renderiza las 5 secciones del caso de estudio más navegación anterior/siguiente. Si el `slug` no existe, invoca `notFound()` hacia **`src/app/not-found.tsx`**.
+  - Valida enlaces con `isValidExternalUrl()`, muestra el recorrido de arquitectura del proyecto en ES/EN, y renderiza las 5 secciones del caso de estudio más navegación anterior/siguiente. Si el `slug` no existe, invoca `notFound()` hacia **`src/app/not-found.tsx`**.
 
 ### Capa 5: Client Components Interactivos
 - **`src/components/layout/Navbar.tsx`:** barra sticky con `menuOpen` para navegación móvil y descarga directa del CV.
@@ -197,5 +197,5 @@ npm run build       # Build de producción + SSG de / y /projects/[slug]
 ## 6. Chequeo de Aprendizaje (Opcional)
 
 1. En `src/components/layout/ThemeToggle.tsx`, ¿por qué `getServerSnapshot()` devuelve siempre `'light'` en lugar de leer `localStorage`, y qué papel cumple el script `beforeInteractive` de `src/app/layout.tsx` para que el usuario no vea un flash claro al recargar en modo oscuro?
-2. Si agregás un sexto proyecto en `src/data/portfolio.data.ts` sin definir `cardPreview.imageUrl`, ¿qué componente se renderiza en su lugar y qué deberías agregar en `src/components/projects/ProjectPlate.tsx` para que no muestre el diagrama de Medora?
+2. Si agregás un proyecto nuevo, ¿cómo describirías su decisión principal y su recorrido bilingüe en `src/data/project-architecture.ts`?
 3. ¿Qué ocurre en producción si dejás `liveUrl: '[COMPLETAR MANUALMENTE]'` en `projectsData` y por qué `isValidExternalUrl()` evita enlaces rotos?

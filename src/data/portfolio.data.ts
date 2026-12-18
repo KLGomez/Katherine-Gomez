@@ -198,12 +198,12 @@ export const profileData: ProfileData = {
   brandLabel: 'Katherine.',
   location: 'Buenos Aires, AR',
   availability: 'Buenos Aires (CABA / AMBA) · Presencial / Híbrido · Remoto LATAM',
-  eyebrow: 'Full-Stack & Applied AI Engineer · TypeScript · Python · AWS CLF-C02',
+  eyebrow: 'Desarrolladora de software e IA aplicada',
   headline:
-    'Construyo aplicaciones Full-Stack y copilotos de IA listos para producción, con foco en seguridad, concurrencia y experiencia de usuario',
+    'Construyo agentes de IA y aplicaciones que automatizan procesos reales',
   heroSubtitle: [
-    'Full-Stack & Applied AI Engineer (TypeScript · React / Next.js · NestJS · Python / FastAPI).',
-    'Arquitectura modular, APIs resilientes en MongoDB/Redis y sistemas con LLMs diseñados con control real de costos (FinOps).',
+    'Desarrollo APIs con Python y FastAPI, integro sistemas y llevo el resultado a interfaces en React.',
+    'En cada caso te muestro qué construí, qué decisiones tomé y cómo lo probé.',
   ],
   specializations: [
     'Full-Stack Engineering',
@@ -211,8 +211,8 @@ export const profileData: ProfileData = {
     'AWS Cloud (CLF-C02)',
   ],
   cta: {
-    primaryLabel: 'Hablemos',
-    primaryHref: '#contact',
+    primaryLabel: 'Ver casos de estudio',
+    primaryHref: '#projects',
     secondaryLabel: 'Descargar CV',
     secondaryHref: '/cv/CV_Katherine_Gomez.pdf',
   },
@@ -232,16 +232,16 @@ export const profileData: ProfileData = {
       label: 'extensión GitSOS publicada en Marketplace + web en Vercel',
     },
     {
-      value: '235+ & 140',
-      label: 'tests automatizados en CI (CodeScribe AI & EvenGo)',
+      value: 'CodeScribe AI',
+      label: 'orquestación con FastAPI y LangGraph',
     },
     {
       value: 'AWS CLF-C02',
       label: 'certificada oficialmente (Credly) · preparando DP-700',
     },
     {
-      value: '5 Ecosistemas',
-      label: 'Full-Stack + IA aplicada con seguridad y LLM FinOps',
+      value: 'EvenGo',
+      label: 'demo pública de un agente con herramientas y proveedores alternativos',
     },
   ],
   bio: [
@@ -414,19 +414,13 @@ export const profileData: ProfileData = {
     },
   ],
   education: [
+    { period: 'Diciembre 2026 · En curso', title: 'Python para Desarrollo de Agentes con IA', institution: 'EducaciónIT', details: 'Formación aplicada al desarrollo de agentes con Python.', tag: 'En curso' },
     {
       period: '2023 – Actualidad',
       title: 'Tecnicatura Universitaria en Programación',
       institution: 'Universidad Nacional Guillermo Brown (UNaB)',
-      details: '19 de 24 materias aprobadas.',
+      details: 'Tecnicatura en curso.',
       tag: 'Carrera en curso',
-    },
-    {
-      period: 'Inicio 2027',
-      title: 'Licenciatura en Ciencia de Datos',
-      institution: 'Universidad Nacional Guillermo Brown (UNaB)',
-      details: '6 de 30 materias aprobadas por equivalencia.',
-      tag: 'Próximo paso',
     },
     {
       period: 'Feb – Nov 2025 · 395 hs',
@@ -449,7 +443,7 @@ export const profileData: ProfileData = {
     { name: 'Español', level: 'Nativo' },
     {
       name: 'Inglés',
-      level: 'B1+ (lectura técnica fluida; práctica conversacional en curso)',
+      level: 'B1+ (buena lectura técnica; práctica conversacional en curso)',
     },
   ],
 };
@@ -598,8 +592,8 @@ export const projectsData: ProjectData[] = [
       category: 'Full-Stack & IA Aplicada',
       role: 'Arquitectura Serverless, Ingeniería LLM/FinOps, Desarrollo Frontend React/PWA, Integración de APIs/ETL y QA/Testing',
       status:
-        'En vivo en Vercel (125 commits en develop, 140 tests en 9 suites, 0 errores en Oxlint, CI en GitHub Actions; main pendiente de merge)',
-      statusBadge: 'En Vivo · 140 Tests CI',
+        'Aplicación pública en Vercel. El código y la automatización de pruebas se pueden consultar por separado.',
+      statusBadge: 'Aplicación pública',
       links: {
         repoUrl: 'https://github.com/KLGomez/EvenGo',
         liveUrl: 'https://even-go.vercel.app/',
@@ -738,24 +732,10 @@ export const projectsData: ProjectData[] = [
       category: 'Full-Stack & Operaciones',
       role: 'Arquitectura Full-Stack, Desarrollo Backend NestJS/MongoDB, Migración a Next.js App Router, Seguridad de Sesiones e Integridad Transaccional',
       status:
-        'Demo SPA pública operativa en Netlify; API NestJS y App Next.js en Release Candidate (ramas feat/* pendientes de merge a main)',
-      statusBadge: 'Demo en Vivo · Release Candidate',
+        'El proyecto tuvo implementaciones locales en dos gimnasios. El enlace público abre una demo SPA con datos simulados, distinta de esas instalaciones.',
+      statusBadge: 'Demo pública · Datos simulados',
       links: {
-        repoUrl: 'https://github.com/KLGomez/GoGYM-back',
-        additionalRepos: [
-          {
-            label: 'Frontend App (Next.js)',
-            url: 'https://github.com/KLGomez/GoGYM-front',
-          },
-          {
-            label: 'Landing Page',
-            url: 'https://github.com/KLGomez/GoGYM-langing',
-          },
-          {
-            label: 'Demo SPA (Vite)',
-            url: 'https://github.com/KLGomez/GoGYM-Demo',
-          },
-        ],
+        repoUrl: 'https://github.com/KLGomez/GoGYM-Demo',
         liveUrl: '[COMPLETAR MANUALMENTE]',
         demoUrl: 'https://somosgogym.netlify.app/login',
       },
@@ -868,7 +848,7 @@ export const projectsData: ProjectData[] = [
         },
       ],
       learningsAndNextSteps:
-        'Migrar incrementalmente la SPA hacia Next.js y NestJS validó el valor de una capa de mappers y pruebas E2E de concurrencia con mongodb-memory-server. Antes de producción real corresponde cerrar hallazgos de auditoría técnica: validar el JWT en KioskOrAdminGuard en lugar de confiar en la cookie gogym_session en route.js, hacer atómico el claim previo en IdempotencyInterceptor, restringir el fallback no-transaccional en pagos, migrar el throttler a Redis, completar las pantallas admin de cobros/auditoría y construir el servicio GYMY AI.',
+        'La migración incremental a Next.js y NestJS permitió desacoplar la interfaz del backend y probar concurrencia. Los próximos pasos son reforzar la autorización del lado del servidor, la consistencia transaccional y las pruebas de integridad.',
     },
     pendingChecklist: {
       urlsAndMetrics: [
@@ -879,7 +859,7 @@ export const projectsData: ProjectData[] = [
         'Capturas o GIF del escáner QR en vivo (CheckInPage) y carnet QR exportado a PDF.',
       ],
       securityGitAndDocs: [
-        'Corregir bypass en route.js (no confiar en cookie gogym_session === "admin"), eliminar fallbacks hardcodeados de KIOSK_API_KEY / GYMY_SERVICE_KEY y mover Formspree de Contact.jsx a env.',
+        'Antes de ampliar el despliegue: reforzar la autorización del lado del servidor y administrar las credenciales fuera del código.',
         'Implementar claim atómico in_progress en IdempotencyInterceptor, restringir fallback no-transaccional en payments.service.ts y migrar @nestjs/throttler a Redis.',
         'Corregir CameraUploader.jsx (import.meta.env.VITE_* → process.env.NEXT_PUBLIC_*) y unificar Dockerfile (dist/src/main vs dist/main).',
         'Commitear/limpiar 3 modificados en GoGYM-API, mergear feat/initial-api y feat/api-integration a main, aclarar typo GoGYM-langing.git, sincronizar ambos READMEs (puerto 4000, TanStack Query, Vitest) y añadir CI en GitHub Actions.',
@@ -897,8 +877,8 @@ export const projectsData: ProjectData[] = [
       category: 'IA & Sistemas Distribuidos',
       role: 'Arquitectura de Microservicios, Desarrollo Full-Stack TypeScript/Python, Ingeniería de IA/LangGraph y DevSecOps',
       status:
-        'Release Candidate / Pre-Staging (rama release/ola-0-1 en los 3 repositorios; 235+ tests pasando en CI)',
-      statusBadge: 'Release Candidate · 235+ Tests CI',
+        'Versión de prueba con código público. El modo de demostración es local; no hay una URL pública enlazada.',
+      statusBadge: 'Versión de prueba · Código público',
       links: {
         repoUrl: 'https://github.com/KLGomez/CodeScribeAI-back',
         additionalRepos: [
@@ -935,7 +915,7 @@ export const projectsData: ProjectData[] = [
         'El usuario se autentica con OAuth 2.0 de GitHub (scopes mínimos de perfil), protección CSRF double-submit y canje atómico de código de un solo uso vía Redis (GETDEL).',
         'Al enviar una URL pública de GitHub, NestJS valida kill-switch, idempotencia de jobs activos y cuotas diarias/mensuales en Redis (fail-closed), persiste el job en MongoDB y lo encola en BullMQ.',
         'El frontend abre un stream Server-Sent Events (SSE) autenticado por cabecera Authorization: Bearer (@microsoft/fetch-event-source) para seguir el avance por etapas.',
-        'El worker de BullMQ descifra el token con AES-256-GCM e invoca internamente al motor FastAPI (X-Internal-Secret validado en tiempo constante).',
+        'El worker de BullMQ llama al motor FastAPI mediante un canal autenticado entre servicios.',
         'LangGraph ingesta el árbol mediante GitHub API (Git Trees), filtra secretos/binarios, elige síntesis directa o Map-Reduce paralelo con Send() sobre Google Gemini, sanitiza y autovalida la estructura.',
         'NestJS guarda el documento en MongoDB y emite el evento terminal por SSE hacia el visor modular del navegador, que renderiza Markdown y SVG sanitizados con DOMPurify.',
       ],
@@ -1070,20 +1050,10 @@ export const projectsData: ProjectData[] = [
       category: 'Full-Stack & IA Aplicada',
       role: 'Arquitectura Full-Stack Políglota, Desarrollo Backend NestJS/FastAPI, Frontend Mobile-First y Diseño de Copiloto IA',
       status:
-        'MVP Avanzado · En Endurecimiento (adaptación serverless para Vercel lista; pendiente de remediación de seguridad, tests y deploy)',
-      statusBadge: 'MVP Avanzado · En Endurecimiento',
+        'Una versión se implementó en un consultorio. La arquitectura de este caso incluye una iteración posterior que sigue en revisión técnica; no hay demo pública.',
+      statusBadge: 'Caso de cliente · Revisión técnica',
       links: {
-        repoUrl: 'https://github.com/KLGomez/Medora-back',
-        additionalRepos: [
-          {
-            label: 'Frontend (Mobile-First PWA)',
-            url: 'https://github.com/KLGomez/Medora-front',
-          },
-          {
-            label: 'Servicio CORA AI (FastAPI)',
-            url: 'https://github.com/KLGomez/CORA-AI-service',
-          },
-        ],
+        repoUrl: 'https://github.com/KLGomez/Medora-front',
         liveUrl: '[COMPLETAR MANUALMENTE]',
       },
     },
@@ -1104,7 +1074,7 @@ export const projectsData: ProjectData[] = [
         'El médico agenda un turno en Next.js; NestJS lo guarda en MongoDB y despacha en segundo plano un correo vía Resend con adjunto RFC 5545 (.ics, doble alarma 24h y 2h) etiquetado con appointment_id.',
         'Los eventos de entrega, apertura o rebote ingresan por Webhooks (Svix); si ocurre email.bounced, NestJS dispara alerta Web Push (VAPID) al médico, reenvía por WhatsApp vía Evolution API y emite un evento SSE (RxJS) para invalidar la caché de TanStack Query.',
         'Para digitalizar estudios desde el móvil, la app solicita una Presigned PUT URL (300s) a NestJS, sube el binario directo a Cloudflare R2 / AWS S3 y persiste solo los metadatos en MongoDB.',
-        'Para consultas clínicas o notas SOAP, NestJS reenvía la petición autenticada por JWT (HttpOnly) a cora-service (X-Internal-Service-Key + X-Doctor-Id), donde CORA consulta MongoDB en vivo, inyecta contexto en Google Gemini (gemini-3.8-flash) y el frontend renderiza tarjetas copiables en un clic al formulario de evolución.',
+        'Para consultas clínicas o borradores de notas, NestJS autentica al profesional y delega la solicitud a CORA. El copiloto usa el contexto autorizado en solo lectura y devuelve un borrador que el profesional puede revisar.',
       ],
       stackDecisions: [
         {
@@ -1209,7 +1179,7 @@ export const projectsData: ProjectData[] = [
         'Screenshot o GIF de la agenda diaria reactiva (SSE), CoraSheet y modal de captura con cámara para public/images/.',
       ],
       securityGitAndDocs: [
-        'Eliminar secretos fallback hardcodeados (INTERNAL_SERVICE_KEY, JWT_SECRET, "password123"), desactivar auto-seed en producción y corregir CORS allow_origins=["*"] + allow_credentials=True en cora-service.',
+        'Antes de ampliar el despliegue: revisar la configuración de producción y gestionar credenciales mediante un almacén de secretos, sin valores predeterminados.',
         'Corregir WebhooksController para validar req.rawBody en Svix (fail-closed), persistir whatsappFallback con idempotencia por svix-id, fallar si falla el PUT a R2/S3 y filtrar rutas clínicas por doctorId.',
         'Alinear whatsappStatus?.state en settings/page.tsx, añadir /public/icon.png y /public/apple-icon.png, alinear AppointmentStatus y seed, y quitar langchain sin uso en requirements.txt.',
         'Limpiar/commitear 9 modificados + 2 untracked del repo raíz, corregir links file:/// en README.md, alinear puertos (27017 vs 27018, 8005 vs 8000), aclarar estado de Service Worker y licencia, reemplazar tests scaffold ("Hello World!") y añadir CI en GitHub Actions.',

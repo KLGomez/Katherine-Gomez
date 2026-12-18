@@ -247,7 +247,7 @@ Los gimnasios independientes y boxes de entrenamiento suelen gestionar altas de 
    * **Impacto:** Trazabilidad contable y operativa sin acoplamiento en controladores ni fugas de datos sensibles en logs.
 
 ##### 5. Aprendizajes y Próximos Pasos
-La migración incremental desde una SPA client-side hacia `Next.js` + `NestJS` demostró el valor de aislar contratos mediante mappers y validar invariantes de concurrencia con `mongodb-memory-server`. Antes de habilitar tráfico productivo real de la versión full-stack, es prioritario cerrar hallazgos detectados en auditoría: validar la sesión criptográficamente en `KioskOrAdminGuard` (eliminando la confianza en la cookie `gogym_session` en `route.js`), hacer atómico el *claim* de `IdempotencyInterceptor` previo al handler para cerrar la ventana de carrera en milisegundos, eliminar el fallback no-transaccional en pagos y migrar el almacenamiento de `@nestjs/throttler` a `Redis`, además de completar la UI administrativa para cobros/auditoría.
+La migración incremental a Next.js y NestJS permitió desacoplar la interfaz del backend y validar condiciones de concurrencia. Antes de ampliar el despliegue, corresponde revisar la autorización, la consistencia transaccional y la cobertura de pruebas.
 
 ---
 
@@ -283,7 +283,7 @@ Los equipos de ingeniería suelen carecer de documentación arquitectónica actu
 1. El usuario inicia sesión mediante `OAuth 2.0` de GitHub (scopes mínimos de solo lectura de perfil) con protección CSRF y canje atómico de código de un solo uso vía `Redis` (`GETDEL`).
 2. Al enviar una URL válida de GitHub, `NestJS` verifica el kill-switch global, aplica idempotencia sobre jobs activos, valida cuotas diarias/mensuales atómicas en `Redis` (*fail-closed*), registra el trabajo en `MongoDB` y lo encola en `BullMQ`.
 3. El frontend abre un stream `Server-Sent Events (SSE)` autenticado por cabecera `Authorization: Bearer` (`@microsoft/fetch-event-source`) para recibir el progreso por etapas en vivo.
-4. El worker de `BullMQ` descifra el token con `AES-256-GCM` y llama internamente a `FastAPI` (`X-Internal-Secret` validado en tiempo constante).
+4. El worker de BullMQ se conecta al motor FastAPI mediante autenticación entre servicios.
 5. El grafo en `LangGraph` ingesta el árbol del repositorio en una llamada (`GitHub API` Git Trees), filtra secretos/binarios, decide entre síntesis directa o **Map-Reduce paralelo** con `Send()` sobre `Google Gemini` (`gemini-3.8-flash` con fallbacks automáticos), sanitiza y autovalida la estructura antes de devolver el Markdown final.
 6. `NestJS` persiste el documento en `MongoDB` y emite el evento terminal por `SSE` hacia el visor modular del navegador, donde se renderiza sanitizado con `DOMPurify`.
 
@@ -343,7 +343,7 @@ Los consultorios médicos independientes suelen operar con agendas desconectadas
 1. El médico agenda un turno desde el frontend (`Next.js`); `NestJS` persiste el turno en `MongoDB`, responde inmediatamente y despacha en segundo plano un correo vía `Resend` con un archivo de calendario **RFC 5545 (`.ics`)** y doble alarma (`24h` y `2h`), etiquetado con `appointment_id`.
 2. Los eventos de entrega, apertura o rebote regresan vía `Webhooks (Svix)`; ante un rebote (`email.bounced`), `NestJS` dispara una alerta táctil `Web Push (VAPID)` al médico y reenvía la confirmación por WhatsApp mediante `Evolution API`, emitiendo el cambio por `Server-Sent Events (SSE)` (`RxJS`) para invalidar la caché de `TanStack Query` en la agenda abierta.
 3. Para digitalizar estudios en consulta, el móvil solicita una **Presigned PUT URL** (`300s`) a `NestJS`, sube el binario directamente a `Cloudflare R2` / `AWS S3` sin pasar por el servidor de aplicación y registra únicamente los metadatos en `MongoDB`.
-4. Para consultas clínicas o redacción de notas SOAP, `NestJS` reenvía la petición autenticada por `JWT` (`HttpOnly`) hacia `cora-service` (`X-Internal-Service-Key` + `X-Doctor-Id`), donde `CORA` consulta `MongoDB` en vivo, inyecta el contexto verificado en `Google Gemini` (`gemini-3.8-flash`, `temperature=0.2`) y el frontend renderiza tarjetas clínicas estructuradas copiables en un clic al formulario de evolución.
+4. NestJS autentica al profesional y delega la solicitud a CORA. El copiloto usa el contexto autorizado en solo lectura y devuelve un borrador para revisión humana.
 
 ##### 3. Stack Tecnológico y Decisiones Clave
 * **Frontend Mobile-First (`TypeScript`, `Next.js` 16, `React` 19, `TanStack Query`, `Tailwind CSS` 4):** Manifiesto PWA instalable, captura nativa HTML5 con cámara trasera (`capture="environment"`), suscripción `EventSource` con cookies `HttpOnly` y parser dedicado (`CoraMessageRenderer`) que convierte salidas del copiloto en tarjetas interactivas y borradores SOAP accionables.
@@ -394,7 +394,7 @@ Separar el núcleo transaccional (`NestJS`) del servicio cognitivo (`FastAPI`) s
   * Completar `liveUrl` de la app full-stack (`GoGYM-Project`) y API (`GoGYM-API`): `[COMPLETAR MANUALMENTE]`.
   * Completar métricas reales de adopción (la demo pública ya opera en `https://somosgogym.netlify.app/login`): `[COMPLETAR MANUALMENTE]`.
 * **Seguridad, concurrencia y documentación:**
-  * Corregir bypass en `route.js` (no confiar en cookie `gogym_session === 'admin'`), eliminar fallbacks de `KIOSK_API_KEY` y `GYMY_SERVICE_KEY`, y mover Formspree de `Contact.jsx` a variables de entorno.
+  * Reforzar la autorización del lado del servidor y administrar la configuración de producción fuera del código.
   * Implementar *claim* atómico `in_progress` en `IdempotencyInterceptor`, restringir fallback no-transaccional en `payments.service.ts` y migrar `ThrottlerModule` a `Redis`.
   * Corregir `CameraUploader.jsx` (`process.env.NEXT_PUBLIC_*`), unificar `Dockerfile` (`dist/src/main` vs `dist/main`), commitear cambios locales en `GoGYM-API`, mergear `feat/initial-api` y `feat/api-integration` → `main`, documentar typo `GoGYM-langing.git`, sincronizar READMEs (puerto `4000`) y añadir CI en GitHub Actions.
 
@@ -413,4 +413,4 @@ Separar el núcleo transaccional (`NestJS`) del servicio cognitivo (`FastAPI`) s
   * Completar métricas reales si aplica: `[COMPLETAR MANUALMENTE]`.
 * **Capturas y remediación pre-producción:**
   * Grabar captura o GIF de la agenda `SSE` y del copiloto `CORA` para sumar a `public/images/`.
-  * Eliminar secretos fallback (`INTERNAL_SERVICE_KEY`, `JWT_SECRET`, `'password123'`), desactivar auto-seed en producción, corregir `CORS` en `cora-service`, validar `req.rawBody` en `Svix`, persistir `whatsappFallback` con idempotencia, filtrar rutas por `doctorId`, quitar `langchain` sin uso en `requirements.txt`, reemplazar tests scaffold `"Hello World!"`, limpiar repo integrador, corregir links `file:///` en `README.md` y añadir CI con GitHub Actions.
+  * Revisar la configuración de producción, el almacenamiento de credenciales, la autorización por profesional y la cobertura de pruebas antes de ampliar la publicación.
