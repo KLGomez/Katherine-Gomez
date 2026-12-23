@@ -565,7 +565,7 @@ export const projectsData: ProjectData[] = [
         },
       ],
       learningsAndNextSteps:
-        'Mantener ambas superficies bajo un mismo producto subrayó la importancia del diseño defensivo frente a shells heterogéneas y de igualar el estándar de calidad entre web y extensión. Los próximos pasos incluyen publicar en Open VSX Registry, endurecer /api/chat con rate-limiting, Zod y errores 500 sanitizados, reemplazar el selector DOM en index.astro por CustomEvent, sumar tests y CI para la parte web, e implementar la Fase 5 (vscode.git y vscode.lm).',
+        'Unificar la experiencia web y del editor permite acompañar al desarrollador en su flujo de trabajo. La evolución prioriza mayor integración con Git, compatibilidad y protección del asistente.',
     },
     pendingChecklist: {
       urlsAndMetrics: [
@@ -591,9 +591,9 @@ export const projectsData: ProjectData[] = [
     metadata: {
       slug: 'evengo',
       category: 'Full-Stack & IA Aplicada',
-      role: 'Arquitectura Serverless, Ingeniería LLM/FinOps, Desarrollo Frontend React/PWA, Integración de APIs/ETL y QA/Testing',
+      role: 'Arquitectura Serverless, Ingeniería LLM/FinOps, Desarrollo Frontend React/PWA, Integración de APIs/ETL',
       status:
-        'Aplicación pública en Vercel. El código y la automatización de pruebas se pueden consultar por separado.',
+        'Aplicación pública en Vercel que integra la agenda cultural y la planificación asistida por IA.',
       statusBadge: 'Aplicación pública',
       links: {
         repoUrl: 'https://github.com/KLGomez/EvenGo',
@@ -706,7 +706,7 @@ export const projectsData: ProjectData[] = [
         },
       ],
       learningsAndNextSteps:
-        'Diseñar un agente bajo restricciones FinOps confirmó que sacar reglas deterministas del LLM y desacoplar el payload de UI del payload de inferencia mejora costo, latencia y testabilidad a la vez. Antes de exponer tráfico público sostenido corresponde restringir Access-Control-Allow-Origin y añadir rate-limiting en /api/chat, mover el caché in-memory a Redis con sincronización periódica GCBA, corregir el bug de isFree en useEventAnalytics.js (que omite "gratuito") y mergear develop hacia main.',
+        'Separar las reglas deterministas de la inferencia permite optimizar costos y latencia. La evolución prioriza el control de tráfico y una caché compartida para sostener el crecimiento.',
     },
     pendingChecklist: {
       urlsAndMetrics: [
@@ -849,7 +849,7 @@ export const projectsData: ProjectData[] = [
         },
       ],
       learningsAndNextSteps:
-        'La migración incremental a Next.js y NestJS permitió desacoplar la interfaz del backend y probar concurrencia. Los próximos pasos son reforzar la autorización del lado del servidor, la consistencia transaccional y las pruebas de integridad.',
+        'Separar la interfaz del backend facilita la evolución independiente de ambos servicios. Las próximas mejoras priorizan la autorización y la consistencia de las operaciones concurrentes.',
     },
     pendingChecklist: {
       urlsAndMetrics: [
@@ -1170,7 +1170,7 @@ export const projectsData: ProjectData[] = [
         },
       ],
       learningsAndNextSteps:
-        'Separar el núcleo transaccional en NestJS del servicio de IA en FastAPI facilitó aislar dependencias Python y diseñar fallbacks independientes, dejando claros los pasos previos a admitir datos clínicos reales: habilitar streaming SSE real pass-through en el gateway NestJS (evitando el buffering con response.text()), verificar Svix con req.rawBody en modo fail-closed, eliminar secretos fallback de desarrollo, aplicar aislamiento multi-tenant por doctorId (prevención de IDOR), migrar el bus SSE a Redis Pub/Sub y reemplazar los tests scaffold iniciales por cobertura unitaria/E2E real.',
+        'Separar el núcleo transaccional del servicio de IA permite evolucionar ambos de forma independiente. Antes de incorporar datos clínicos reales en esta iteración, se priorizan el aislamiento por profesional, la seguridad y la configuración de producción.',
     },
     pendingChecklist: {
       urlsAndMetrics: [
