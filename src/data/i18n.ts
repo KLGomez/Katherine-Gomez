@@ -599,7 +599,7 @@ export const projectsDataEn: ProjectData[] = [
         },
       ],
       learningsAndNextSteps:
-        'Shipping both surfaces under one product highlighted the importance of defensive design across heterogeneous shells and matching quality standards between the extension and web app. Next milestones include completing the Open VSX Registry release, adding rate-limiting, Zod validation and sanitized 500 errors to /api/chat, replacing the DOM selector in index.astro with a CustomEvent, adding web unit tests + GitHub Actions CI, and implementing Phase 5 (vscode.git and vscode.lm).',
+        'Unifying the web and editor experience supports developers throughout their workflow. Future improvements prioritize deeper Git integration, compatibility and assistant security.',
     },
   },
   {
@@ -608,9 +608,9 @@ export const projectsDataEn: ProjectData[] = [
       'Vercel Serverless PWA with multi-LLM AI Concierge (Gemini → Groq → static failover), 5-layer LLM FinOps, live GCBA ETL and weather analytics.',
     metadata: {
       ...projectsData[1]!.metadata,
-      role: 'Serverless Architecture, LLM/FinOps Engineering, React/PWA Frontend, API/ETL Integration & QA Testing',
+      role: 'Serverless Architecture, LLM/FinOps Engineering, React/PWA Frontend, API/ETL Integration',
       status:
-        'Public app on Vercel. Source code and automated tests can be reviewed separately.',
+        'Public app on Vercel combining cultural events and AI-assisted planning.',
       statusBadge: 'Public app',
     },
     cardPreview: {
@@ -780,7 +780,7 @@ export const projectsDataEn: ProjectData[] = [
         },
       ],
       learningsAndNextSteps:
-        'Migrating incrementally to Next.js and NestJS separated the interface from the backend and made it possible to test concurrent workflows. The next priorities are stronger server-side authorization, transactional consistency and integrity tests.',
+        'Separating the interface from the backend enables independent evolution. Future improvements prioritize authorization and consistency across concurrent operations.',
     },
   },
   {
@@ -960,7 +960,7 @@ export const projectsDataEn: ProjectData[] = [
         },
       ],
       learningsAndNextSteps:
-        'Separating NestJS from the FastAPI service isolates Python dependencies. Before expanding the deployment, the priorities are strengthening access controls, reviewing production configuration and adding tests for data isolation.',
+        'Separating the transactional core from the AI service enables independent evolution. Before introducing real clinical data into this iteration, priorities include practitioner-level isolation, security and production configuration.',
     },
   },
   {
