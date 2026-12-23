@@ -12,6 +12,14 @@ type CaseOverview = {
 
 export const caseOverviews: Record<Locale, Record<ProjectSlug, CaseOverview>> = {
   es: {
+    presupuestapp: {
+      title: 'PresupuestApp — Presupuestos personales y familiares',
+      subtitle: 'Registrá gastos sin conexión y compartí el presupuesto del mes con tu familia.',
+      problem: 'Cuando dos personas cargan compras desde distintos dispositivos, una edición puede reemplazar a la otra.',
+      contribution: 'Integré el cálculo de saldos con almacenamiento local y sincronización en Supabase. Gemini interpreta gastos que la persona revisa antes de guardarlos.',
+      evidence: 'El repositorio incluye pruebas de sincronización y simulaciones de gastos que se calculan en el navegador.',
+      visual: 'Cómo se guarda un gasto en el dispositivo o se sincroniza con el espacio familiar.',
+    },
     'codescribe-ai': {
       title: 'CodeScribe AI — Documentación de arquitectura con IA',
       subtitle: 'Convierte un repositorio en una guía técnica y diagramas, con seguimiento del análisis en tiempo real.',
@@ -54,6 +62,14 @@ export const caseOverviews: Record<Locale, Record<ProjectSlug, CaseOverview>> = 
     },
   },
   en: {
+    presupuestapp: {
+      title: 'PresupuestApp — Personal and household budgeting',
+      subtitle: 'Track expenses offline and share a monthly budget with your household.',
+      problem: 'When two people log purchases on separate devices, one edit can overwrite another.',
+      contribution: 'I connected balance calculations to local storage and Supabase sync. Gemini parses expenses for users to review before saving.',
+      evidence: 'The repository includes sync tests and spending simulations that run in the browser.',
+      visual: 'How a purchase is saved on the device or synced to a household workspace.',
+    },
     'codescribe-ai': {
       title: 'CodeScribe AI — AI-assisted architecture documentation',
       subtitle: 'Turns a repository into a technical guide and diagrams, with analysis progress visible in real time.',

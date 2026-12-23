@@ -103,7 +103,8 @@ export type ProjectSlug =
   | 'evengo'
   | 'gogym'
   | 'codescribe-ai'
-  | 'medora';
+  | 'medora'
+  | 'presupuestapp';
 
 export type ProjectCategory =
   | 'DevTools & IA Aplicada'
@@ -261,7 +262,7 @@ export const profileData: ProfileData = {
       title: 'Backend Modular, Concurrencia & Integridad',
       description:
         'APIs en NestJS y FastAPI con procesamiento asíncrono en BullMQ/Redis, control atómico anti-overbooking en MongoDB, pagos idempotentes en centavos, webhooks verificados (Svix) y auditoría inmutable.',
-      backedBySlugs: ['gogym', 'codescribe-ai', 'medora'],
+      backedBySlugs: ['gogym', 'codescribe-ai', 'medora', 'presupuestapp'],
     },
     {
       id: 'security-by-design',
@@ -449,7 +450,7 @@ export const profileData: ProfileData = {
 };
 
 // ============================================================================
-// Datos Exportados — Casos de Estudio Unificados (Orden #1 a #5)
+// Datos Exportados — Casos de Estudio Unificados (Orden #1 a #6)
 // ============================================================================
 
 export const projectsData: ProjectData[] = [
@@ -1184,6 +1185,86 @@ export const projectsData: ProjectData[] = [
         'Alinear whatsappStatus?.state en settings/page.tsx, añadir /public/icon.png y /public/apple-icon.png, alinear AppointmentStatus y seed, y quitar langchain sin uso en requirements.txt.',
         'Limpiar/commitear 9 modificados + 2 untracked del repo raíz, corregir links file:/// en README.md, alinear puertos (27017 vs 27018, 8005 vs 8000), aclarar estado de Service Worker y licencia, reemplazar tests scaffold ("Hello World!") y añadir CI en GitHub Actions.',
       ],
+    },
+  },
+  {
+    order: 6,
+    name: 'PresupuestApp',
+    featured: false,
+    homeDifferential: 'Un mismo motor financiero para presupuestos personales sin conexión y espacios familiares compartidos.',
+    metadata: {
+      slug: 'presupuestapp',
+      category: 'Full-Stack & IA Aplicada',
+      role: 'Desarrollo full-stack, sincronización de datos e integración de IA',
+      status: 'PWA con modo local y espacios compartidos en la nube',
+      statusBadge: 'PWA · Local y nube',
+      links: {
+        repoUrl: 'https://github.com/KLGomez/presupuest-app',
+        liveUrl: '',
+      },
+    },
+    cardPreview: {
+      title: 'PresupuestApp — Presupuestos personales y familiares',
+      tagline: 'Registrá gastos sin conexión y compartí el presupuesto del mes con tu familia.',
+      executiveSummary:
+        'La app reúne saldos, vencimientos y límites por categoría. Permite cargar gastos en lenguaje natural con Gemini y simular cómo una compra afectaría el saldo sin modificar los movimientos reales.',
+      tags: ['React', 'Supabase', 'PostgreSQL', 'Python', 'Google Gemini'],
+    },
+    caseStudy: {
+      contextAndProblem:
+        '¿Cuánto queda para gastar después de pagar los vencimientos del mes? En una familia, la respuesta cambia cada vez que alguien registra una compra, incluso si lo hace sin conexión.',
+      solutionSummary:
+        'Desarrollé una PWA que permite empezar con un presupuesto local y trabajar en un espacio familiar con Supabase. Ambos modos usan las mismas reglas para calcular saldos, distribuir gastos por categoría y proyectar escenarios.',
+      endToEndFlow: [
+        'La persona carga un gasto a mano o escribe «Gasté $35.000 en el supermercado con Visa en tres cuotas».',
+        'Si usa el asistente, una función de Python valida la sesión y la cuota de uso. Gemini interpreta el texto y Pydantic valida los campos que la persona revisa antes de guardar.',
+        'Al confirmar la compra, el motor financiero actualiza el saldo y los totales por categoría en el navegador.',
+        'En un espacio compartido, la app sincroniza los cambios con PostgreSQL y avisa si otra persona editó el mismo documento mensual.',
+      ],
+      stackDecisions: [
+        {
+          layer: 'Interfaz y cálculo',
+          technologies: ['React 19', 'Context API', 'Vite', 'Workbox'],
+          rationale: 'La PWA mantiene disponible la interfaz sin conexión y calcula los escenarios en el dispositivo.',
+        },
+        {
+          layer: 'Datos compartidos',
+          technologies: ['localStorage', 'Supabase', 'PostgreSQL'],
+          rationale: 'Un adaptador separa el motor financiero del almacenamiento. Las políticas de acceso por fila limitan los datos visibles según la pertenencia al espacio.',
+        },
+        {
+          layer: 'Asistente y recordatorios',
+          technologies: ['Vercel', 'Python', 'LangChain', 'Gemini', 'Node.js', 'Brevo'],
+          rationale: 'Las funciones de servidor controlan el consumo de IA y envían recordatorios de vencimientos por correo.',
+        },
+      ],
+      engineeringHighlights: [
+        {
+          title: 'El mismo cálculo en ambos modos',
+          problem: 'Mantener dos versiones del cálculo de saldos podría dar resultados distintos para los mismos gastos.',
+          solution: 'El motor recibe un adaptador de almacenamiento que expone las mismas operaciones en modo local y compartido.',
+          impact: 'Las reglas financieras se prueban y mantienen en un solo lugar.',
+        },
+        {
+          title: 'Ediciones simultáneas sin sobrescrituras silenciosas',
+          problem: 'Un dispositivo que recupera la conexión puede tener una versión anterior del presupuesto.',
+          solution: 'La sincronización compara versiones, combina cambios en claves distintas y señala los conflictos en una misma clave.',
+          impact: 'La familia puede revisar las ediciones incompatibles antes de perder un cambio.',
+        },
+        {
+          title: 'Simulaciones independientes de la IA',
+          problem: 'Probar varias compras hipotéticas exige resultados reproducibles sin consumir la cuota del asistente.',
+          solution: 'La función simulateWhatIf() calcula las proyecciones en JavaScript. Gemini interpreta gastos y genera recomendaciones.',
+          impact: 'Cada escenario se puede recalcular sin consultar un modelo ni alterar el presupuesto guardado.',
+        },
+      ],
+      learningsAndNextSteps:
+        'Guardar un documento por mes simplifica la lectura del presupuesto, pero dos gastos distintos del mismo mes pueden entrar en conflicto. El próximo paso es sincronizar cada movimiento por separado.',
+    },
+    pendingChecklist: {
+      urlsAndMetrics: ['Confirmar la URL pública de Vercel.'],
+      visualAssets: [],
+      securityGitAndDocs: [],
     },
   },
 ];
