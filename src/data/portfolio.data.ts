@@ -1191,13 +1191,13 @@ export const projectsData: ProjectData[] = [
     order: 6,
     name: 'PresupuestApp',
     featured: false,
-    homeDifferential: 'Un mismo motor financiero para presupuestos personales sin conexión y espacios familiares compartidos.',
+    homeDifferential: 'Dos personas pueden registrar compras distintas del mismo mes y conservar ambas al recuperar la conexión.',
     metadata: {
       slug: 'presupuestapp',
       category: 'Full-Stack & IA Aplicada',
       role: 'Desarrollo full-stack, sincronización de datos e integración de IA',
-      status: 'PWA con modo local y espacios compartidos en la nube',
-      statusBadge: 'PWA · Local y nube',
+      status: 'PWA de presupuesto familiar con borradores locales y fusión automática de cambios',
+      statusBadge: '68 pruebas superadas',
       links: {
         repoUrl: 'https://github.com/KLGomez/presupuest-app',
         liveUrl: 'https://planner-presupuestapp.vercel.app/',
@@ -1205,32 +1205,32 @@ export const projectsData: ProjectData[] = [
     },
     cardPreview: {
       title: 'PresupuestApp — Presupuestos personales y familiares',
-      tagline: 'Registrá gastos sin conexión y compartí el presupuesto del mes con tu familia.',
+      tagline: 'Registrá gastos sin conexión y reuní las compras de varios dispositivos en un presupuesto familiar.',
       executiveSummary:
-        'La app reúne saldos, vencimientos y límites por categoría. Permite cargar gastos en lenguaje natural con Gemini y simular cómo una compra afectaría el saldo sin modificar los movimientos reales.',
-      tags: ['React', 'Supabase', 'PostgreSQL', 'Python', 'Google Gemini'],
+        'La app combina gastos independientes, señala ediciones incompatibles y sincroniza solo las entradas modificadas cuando el espacio de Supabase admite Delta Sync.',
+      tags: ['React', 'Supabase', 'PostgreSQL', 'TypeScript', 'Google Gemini'],
     },
     caseStudy: {
       contextAndProblem:
-        '¿Cuánto queda para gastar después de pagar los vencimientos del mes? En una familia, la respuesta cambia cada vez que alguien registra una compra, incluso si lo hace sin conexión.',
+        'Una persona anota la compra del supermercado sin conexión y otra registra el pago de la luz. Como ambos gastos pertenecen al mismo mes, antes la familia tenía que resolver manualmente un conflicto entre dos compras independientes.',
       solutionSummary:
-        'Desarrollé una PWA que permite empezar con un presupuesto local y trabajar en un espacio familiar con Supabase. Ambos modos usan las mismas reglas para calcular saldos, distribuir gastos por categoría y proyectar escenarios.',
+        'Implementé en TypeScript una fusión de tres vías que compara la última versión compartida con los cambios locales y remotos. Conserva ambas compras y pide una revisión si dos personas asignan importes distintos al mismo gasto.',
       endToEndFlow: [
         'La persona carga un gasto a mano o escribe «Gasté $35.000 en el supermercado con Visa en tres cuotas».',
         'Si usa el asistente, una función de Python valida la sesión y la cuota de uso. Gemini interpreta el texto y Pydantic valida los campos que la persona revisa antes de guardar.',
         'Al confirmar la compra, el motor financiero actualiza el saldo y los totales por categoría en el navegador.',
-        'En un espacio compartido, la app sincroniza los cambios con PostgreSQL y avisa si otra persona editó el mismo documento mensual.',
+        'El dispositivo guarda un borrador. Al recuperar la conexión, la app compara las versiones y combina los cambios compatibles antes de enviarlos a Supabase.',
       ],
       stackDecisions: [
         {
           layer: 'Interfaz y cálculo',
-          technologies: ['React 19', 'Context API', 'Vite', 'Workbox'],
-          rationale: 'La PWA mantiene disponible la interfaz sin conexión y calcula los escenarios en el dispositivo.',
+          technologies: ['React 19', 'TypeScript', 'Context API', 'Vite', 'Workbox'],
+          rationale: 'Separé el estado, las acciones y las preferencias de interfaz en tres contextos de React. Organicé la sesión, los espacios, las invitaciones y la sincronización en hooks independientes.',
         },
         {
           layer: 'Datos compartidos',
           technologies: ['localStorage', 'Supabase', 'PostgreSQL'],
-          rationale: 'Un adaptador separa el motor financiero del almacenamiento. Las políticas de acceso por fila limitan los datos visibles según la pertenencia al espacio.',
+          rationale: 'Supabase Realtime avisa cuando cambia la revisión si está habilitado. Una consulta cada 30 segundos sirve de respaldo. Las políticas de PostgreSQL restringen el acceso por espacio.',
         },
         {
           layer: 'Asistente y recordatorios',
@@ -1240,26 +1240,26 @@ export const projectsData: ProjectData[] = [
       ],
       engineeringHighlights: [
         {
-          title: 'El mismo cálculo en ambos modos',
-          problem: 'Mantener dos versiones del cálculo de saldos podría dar resultados distintos para los mismos gastos.',
-          solution: 'El motor recibe un adaptador de almacenamiento que expone las mismas operaciones en modo local y compartido.',
-          impact: 'Las reglas financieras se prueban y mantienen en un solo lugar.',
+          title: 'Cómo se combinan dos compras independientes',
+          problem: 'Dos dispositivos pueden partir del mismo presupuesto y guardar cambios distintos.',
+          solution: 'La fusión de tres vías identifica cada gasto por su ID y verifica los vínculos entre pagos y vencimientos.',
+          impact: 'Las dos compras se conservan. Si alguien elimina un gasto mientras otra persona lo edita, la app pide una revisión.',
         },
         {
-          title: 'Ediciones simultáneas sin sobrescrituras silenciosas',
-          problem: 'Un dispositivo que recupera la conexión puede tener una versión anterior del presupuesto.',
-          solution: 'La sincronización compara versiones, combina cambios en claves distintas y señala los conflictos en una misma clave.',
-          impact: 'La familia puede revisar las ediciones incompatibles antes de perder un cambio.',
+          title: 'Delta Sync por clave de almacenamiento',
+          problem: 'Antes, editar un solo mes implicaba enviar todo el historial.',
+          solution: 'La migración de PostgreSQL guarda cada clave en planner_space_entries. El cliente usa read_space_delta y sync_space_entries cuando están disponibles y recurre a la API anterior si faltan.',
+          impact: 'Una prueba con más de 4 MB de historial verifica el límite de 500 KB por entrada. Otra comprueba que solo se envíe el mes editado.',
         },
         {
-          title: 'Simulaciones independientes de la IA',
-          problem: 'Probar varias compras hipotéticas exige resultados reproducibles sin consumir la cuota del asistente.',
-          solution: 'La función simulateWhatIf() calcula las proyecciones en JavaScript. Gemini interpreta gastos y genera recomendaciones.',
-          impact: 'Cada escenario se puede recalcular sin consultar un modelo ni alterar el presupuesto guardado.',
+          title: 'Pruebas de las reglas financieras',
+          problem: 'Una actualización fallida de categorías o tarjetas puede dejar varios meses con datos inconsistentes.',
+          solution: 'Extraje las reglas a funciones tipadas, validé la versión antes de escribir y añadí una reversión si falla la actualización.',
+          impact: 'Las 68 pruebas pasaron en local, incluidas las de permisos, historial de versiones y vencimientos en PGlite.',
         },
       ],
       learningsAndNextSteps:
-        'Guardar un documento por mes simplifica la lectura del presupuesto, pero dos gastos distintos del mismo mes pueden entrar en conflicto. El próximo paso es sincronizar cada movimiento por separado.',
+        'La app combina los cambios gasto por gasto y transfiere los datos por clave, que puede representar un mes completo. El próximo paso es medir el volumen transferido y la frecuencia de revisiones manuales en espacios compartidos.',
     },
     pendingChecklist: {
       urlsAndMetrics: [],

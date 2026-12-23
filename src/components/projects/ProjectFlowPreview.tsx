@@ -44,8 +44,8 @@ const previews: Record<Slug, Preview> = {
   presupuestapp: {
     layout: 'branch',
     nodes: [
-      [5, 47, 64, ['Gasto', 'Expense']], [89, 47, 89, ['Adaptador', 'Adapter'], 'decision'],
-      [211, 20, 98, ['localStorage', 'localStorage'], 'output'], [211, 76, 98, ['Supabase', 'Supabase'], 'output'],
+      [5, 47, 64, ['Gastos', 'Expenses']], [89, 47, 89, ['Comparar', 'Compare'], 'decision'],
+      [211, 20, 98, ['Combinar', 'Merge'], 'output'], [211, 76, 98, ['Revisar', 'Review']],
     ],
     paths: ['M69 59 H89 M178 59 H194 V32 H211', 'M194 59 V88 H211'],
   },

@@ -965,41 +965,41 @@ export const projectsDataEn: ProjectData[] = [
   },
   {
     ...projectsData[5]!,
-    homeDifferential: 'One financial engine for offline personal budgets and shared household workspaces.',
+    homeDifferential: 'Two people can record separate purchases in the same month and keep both when they reconnect.',
     metadata: {
       ...projectsData[5]!.metadata,
       role: 'Full-stack development, data synchronization and AI integration',
-      status: 'PWA with local storage and shared cloud workspaces',
-      statusBadge: 'PWA · Local and cloud',
+      status: 'Household budgeting PWA with offline drafts and automatic merging',
+      statusBadge: '68 tests passed',
     },
     cardPreview: {
       ...projectsData[5]!.cardPreview,
       title: 'PresupuestApp — Personal and household budgeting',
-      tagline: 'Track expenses offline and share a monthly budget with your household.',
+      tagline: 'Track expenses offline and combine purchases from several devices in one household budget.',
       executiveSummary:
-        'See balances, upcoming bills and category limits in one place. Enter expenses in plain language with Gemini and preview how a purchase would affect your balance without changing actual transactions.',
+        'The app merges independent expenses, flags conflicting edits and syncs only changed entries when the Supabase workspace supports Delta Sync.',
     },
     caseStudy: {
       contextAndProblem:
-        'How much can we spend after covering this month’s bills? In a shared household, the answer changes whenever someone logs a purchase, even while offline.',
+        'One person records groceries offline while another pays an electricity bill. Both purchases belong to the same month. Treating the month as a single edit forced the household to reconcile unrelated changes.',
       solutionSummary:
-        'I built a PWA that supports both personal budgets on a single device and shared workspaces on Supabase. Both modes use the same rules to calculate balances, group expenses and forecast spending.',
+        'I built a TypeScript merge routine that compares the last shared version with local and remote edits. It keeps both purchases and asks for a review if two people give the same expense different amounts.',
       endToEndFlow: [
         'A user enters a purchase manually or types “I spent $35,000 on groceries with Visa in three installments.”',
         'For assisted entry, a Python function checks the session and usage quota. Gemini parses the text and Pydantic validates the fields for the user to review.',
         'Once confirmed, the browser recalculates the balance and category totals.',
-        'In a shared workspace, the app syncs changes to PostgreSQL and flags concurrent edits to the same monthly document.',
+        'The device saves a draft. On reconnect, the app compares versions and merges compatible changes before sending them to Supabase.',
       ],
       stackDecisions: [
         {
           layer: 'Interface and calculations',
           technologies: projectsData[5]!.caseStudy.stackDecisions[0]!.technologies,
-          rationale: 'The PWA keeps the interface available offline and runs simulations on the device.',
+          rationale: 'I separated React state, actions and UI preferences. Dedicated hooks handle sessions, household invitations, workspaces and sync.',
         },
         {
           layer: 'Shared data',
           technologies: projectsData[5]!.caseStudy.stackDecisions[1]!.technologies,
-          rationale: 'An adapter separates financial rules from storage. Row-level security limits access based on workspace membership.',
+          rationale: 'Supabase Realtime signals new revisions when enabled. A 30-second polling fallback checks for updates. PostgreSQL row-level security restricts access by workspace.',
         },
         {
           layer: 'Assistant and reminders',
@@ -1009,26 +1009,26 @@ export const projectsDataEn: ProjectData[] = [
       ],
       engineeringHighlights: [
         {
-          title: 'Consistent balances across modes',
-          problem: 'Separate implementations could produce different totals for identical expenses.',
-          solution: 'The financial engine receives a storage adapter with the same operations for local and shared budgets.',
-          impact: 'A single set of financial rules can be tested and maintained in one place.',
+          title: 'Merging independent purchases',
+          problem: 'Two devices can start from the same budget and save different changes.',
+          solution: 'The three-way merge matches expenses by ID and checks links between payments and due dates.',
+          impact: 'Separate purchases survive a sync. Editing a purchase while someone else deletes it triggers a review.',
         },
         {
-          title: 'Detecting concurrent edits',
-          problem: 'A device coming back online may hold an older budget.',
-          solution: 'The sync engine compares versions, merges changes to separate keys and flags conflicts on the same key.',
-          impact: 'Households can review conflicting edits before one overwrites the other.',
+          title: 'Delta Sync by storage key',
+          problem: 'Changing a single month used to require sending the entire history.',
+          solution: 'The PostgreSQL migration stores each key in planner_space_entries. The client uses read_space_delta and sync_space_entries when available and falls back to the original API otherwise.',
+          impact: 'A test with over 4 MB of history verifies the 500 KB per-entry limit. A separate test verifies that only the edited month is sent.',
         },
         {
-          title: 'What-if scenarios without AI calls',
-          problem: 'Comparing potential purchases requires repeatable results without using the assistant’s quota.',
-          solution: 'JavaScript runs simulateWhatIf() locally. Gemini handles expense parsing and recommendations.',
-          impact: 'Users can recalculate scenarios without contacting a model or changing saved transactions.',
+          title: 'Testing the financial rules separately',
+          problem: 'A failed category or card update can leave several months inconsistent.',
+          solution: 'I moved the rules into typed functions, checked versions before writes and added rollback for failed updates.',
+          impact: 'All 68 tests passed locally, including PGlite checks for access policies, revision history and due dates.',
         },
       ],
       learningsAndNextSteps:
-        'Storing one document per month makes budgets easy to read, but separate purchases in the same month can still conflict. The next step is to sync individual transactions.',
+        'Merge logic works at the expense level. Transfers work at the storage-key level, which can represent a full month. The next step is to measure data transfer and review frequency in shared workspaces.',
     },
   },
 ];

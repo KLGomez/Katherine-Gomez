@@ -11,6 +11,13 @@ for (const slug of ['codescribe-ai','evengo','gitsos','medora','gogym', 'presupu
   const page = readFileSync(`out/projects/${slug}/index.html`, 'utf8');
   assert.match(page, /data-case-overview/);
   assert.match(page, /Mi aporte/);
+  if (slug === 'presupuestapp') {
+    const visible = page.replace(/<script[\s\S]*?<\/script>/g, '');
+    assert.match(visible, /68 pruebas/);
+    assert.match(visible, /Delta Sync/);
+    assert.ok(visible.includes('https://planner-presupuestapp.vercel.app/'));
+    assert.doesNotMatch(visible, /El próximo paso es sincronizar cada movimiento/);
+  }
   assert.doesNotMatch(page, /https:\/\/github\.com\/KLGomez\/(?:Medora-back|CORA-AI-service|GoGYM-back|GoGYM-front)/);
 }
 for (const file of ['CV_Katherine_Gomez.pdf','CV_Katherine_Gomez_en.pdf']) {
