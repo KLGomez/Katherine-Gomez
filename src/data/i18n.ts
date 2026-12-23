@@ -563,10 +563,10 @@ export const projectsDataEn: ProjectData[] = [
             'Dual esbuild bundle (Node CJS + Webview IIFE) with zero runtime dependencies for instant 100% offline startup and Phase 5 ports ready for vscode.lm and vscode.git.',
         },
         {
-          layer: 'Security & Testing',
+          layer: 'Security and compatibility',
           technologies: projectsData[0]!.caseStudy.stackDecisions[2]!.technologies,
           rationale:
-            'Dual strict tsconfig (noUncheckedIndexedAccess), no-explicit-any rule in extension, nonce-based CSP, XSS escaping and 32 Vitest unit tests verifying security, multi-shell behavior and --vscode-* tokens.',
+            'Dual strict tsconfig (noUncheckedIndexedAccess), no-explicit-any rule in extension, nonce-based CSP, XSS escaping and compatibility across shells and VS Code themes.',
         },
       ],
       engineeringHighlights: [
@@ -605,7 +605,7 @@ export const projectsDataEn: ProjectData[] = [
   {
     ...projectsData[1]!,
     homeDifferential:
-      'Vercel Serverless PWA with multi-LLM AI Concierge (Gemini → Groq → static failover), 5-layer LLM FinOps, live GCBA ETL and weather analytics (140 CI tests).',
+      'Vercel Serverless PWA with multi-LLM AI Concierge (Gemini → Groq → static failover), 5-layer LLM FinOps, live GCBA ETL and weather analytics.',
     metadata: {
       ...projectsData[1]!.metadata,
       role: 'Serverless Architecture, LLM/FinOps Engineering, React/PWA Frontend, API/ETL Integration & QA Testing',
@@ -657,7 +657,7 @@ export const projectsDataEn: ProjectData[] = [
           layer: 'Quality & CI',
           technologies: projectsData[1]!.caseStudy.stackDecisions[3]!.technologies,
           rationale:
-            'Dual node + jsdom Vitest setup with 140 unit tests across 9 suites (59 SSE/FinOps, 20 GCBA ETL), 0 Oxlint warnings across 43 files and automated GitHub Actions CI.',
+            'Continuous integration supports reliable agent behavior, event ingestion and resource optimization.',
         },
       ],
       engineeringHighlights: [
@@ -668,7 +668,7 @@ export const projectsDataEn: ProjectData[] = [
           solution:
             'trimForLLM() strips private keys (_fullEvents, _calendarInvite) before returning tool responses to the model; evaluateBuenosAiresRules() offloads weather/clothing rules to Node.js; initial greetings short-circuit at 0 tokens; sliding window preserves user/model alternation and the final turn skips redundant streaming inference.',
           impact:
-            'Substantially lowers per-conversation token spend with deterministic behavior backed by 59 unit tests.',
+            'Reduces per-conversation token consumption with predictable behavior.',
         },
         {
           title: 'Resilient SSE streaming with 3-tier multi-LLM high availability',
@@ -744,7 +744,7 @@ export const projectsDataEn: ProjectData[] = [
             'Replica Set rs0 for multi-document transactions, hook-enforced immutable/append-only collections (405 on payment PATCH/DELETE and 6 anti-mutation hooks on audit_log), virtuals and TTL/compound indexes.',
         },
         {
-          layer: 'Infrastructure & Testing',
+          layer: 'Infrastructure and consistency',
           technologies: projectsData[2]!.caseStudy.stackDecisions[3]!.technologies,
           rationale:
             'Non-root multi-stage Dockerfile, docker-compose with automatic Replica Set init, idempotent seeding, 19 backend unit specs + E2E suite with mongodb-memory-server and 3 frontend Vitest suites.',
@@ -756,7 +756,7 @@ export const projectsDataEn: ProjectData[] = [
           problem:
             'Classic read-then-write checks allow concurrent booking requests to exceed room capacity or create duplicate enrollments.',
           solution:
-            'EnrollmentsService.create() pairs a conditional atomic findOneAndUpdate with $inc: { enrolled: 1 }, a unique { userId: 1, classId: 1 } index and atomic rollback on E11000 errors, verified via parallel Promise.all E2E tests.',
+            'EnrollmentsService.create() pairs a conditional atomic findOneAndUpdate with $inc: { enrolled: 1 }, a unique { userId: 1, classId: 1 } index and atomic rollback on E11000 errors.',
           impact:
             'Guarantees strict capacity consistency under concurrent load without external distributed locks.',
         },
@@ -786,7 +786,7 @@ export const projectsDataEn: ProjectData[] = [
   {
     ...projectsData[3]!,
     homeDifferential:
-      'Asynchronous NestJS + BullMQ/Redis fail-closed pipeline and adaptive LangGraph Map-Reduce workflow on Google Gemini with 4-layer anti-prompt-injection/XSS defense and 235+ CI tests.',
+      'Asynchronous NestJS + BullMQ/Redis fail-closed pipeline and adaptive LangGraph Map-Reduce workflow on Google Gemini with 4-layer anti-prompt-injection/XSS defense.',
     metadata: {
       ...projectsData[3]!.metadata,
       role: 'Microservices Architecture, Full-Stack TypeScript/Python Engineering, LangGraph AI Workflows & DevSecOps',
@@ -835,10 +835,10 @@ export const projectsDataEn: ProjectData[] = [
             'Stateful LangGraph workflow bounded by asyncio.Semaphore, automatic Gemini model fallback cascade (3.8-flash → 3.6-flash → 3.5-flash-lite) and preemptive exclusion of .env, *.pem and *.key files.',
         },
         {
-          layer: 'Cloud, Security & Testing',
+          layer: 'Cloud and security',
           technologies: projectsData[3]!.caseStudy.stackDecisions[3]!.technologies,
           rationale:
-            'Isolated non-root containers, $0.00/month deployment blueprints, blocking CI dependency audits and 235+ automated tests (40 frontend, 117 unit + 6 E2E backend, 72+ AI service).',
+            'Isolated non-root containers, $0.00/month deployment blueprints, blocking CI dependency audits.',
         },
       ],
       engineeringHighlights: [
@@ -970,7 +970,7 @@ export const projectsDataEn: ProjectData[] = [
       ...projectsData[5]!.metadata,
       role: 'Full-stack development, data synchronization and AI integration',
       status: 'Household budgeting PWA with offline drafts and automatic merging',
-      statusBadge: '68 tests passed',
+      statusBadge: 'Collaborative finance',
     },
     cardPreview: {
       ...projectsData[5]!.cardPreview,
@@ -1018,13 +1018,13 @@ export const projectsDataEn: ProjectData[] = [
           title: 'Delta Sync by storage key',
           problem: 'Changing a single month used to require sending the entire history.',
           solution: 'The PostgreSQL migration stores each key in planner_space_entries. The client uses read_space_delta and sync_space_entries when available and falls back to the original API otherwise.',
-          impact: 'A test with over 4 MB of history verifies the 500 KB per-entry limit. A separate test verifies that only the edited month is sent.',
+          impact: 'Delta Sync transfers only the modified month or catalog and supports growing histories beyond the previous global limit.',
         },
         {
-          title: 'Testing the financial rules separately',
+          title: 'Financial transaction integrity',
           problem: 'A failed category or card update can leave several months inconsistent.',
           solution: 'I moved the rules into typed functions, checked versions before writes and added rollback for failed updates.',
-          impact: 'All 68 tests passed locally, including PGlite checks for access policies, revision history and due dates.',
+          impact: 'Operations preserve consistency across months, payments and due dates, with workspace-level access controls.',
         },
       ],
       learningsAndNextSteps:
