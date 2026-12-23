@@ -526,10 +526,10 @@ export const projectsData: ProjectData[] = [
             'Compilación dual (Node CJS + Webview IIFE) sin dependencias externas de runtime ni frameworks en Webview para arranque instantáneo offline, con puertos preparados para futura Fase 5 (vscode.lm / vscode.git).',
         },
         {
-          layer: 'Seguridad & Testing',
+          layer: 'Seguridad y compatibilidad',
           technologies: ['CSP', 'Vitest', 'ESLint'],
           rationale:
-            'Doble tsconfig estricto, no-explicit-any en extensión, CSP con nonce criptográfico, escape anti-XSS y 32 tests unitarios en Vitest verificando seguridad, multi-shell y tokens --vscode-*.',
+            'Doble tsconfig estricto, no-explicit-any en extensión, CSP con nonce criptográfico, escape anti-XSS y compatibilidad con distintos shells y temas de VS Code.',
         },
       ],
       engineeringHighlights: [
@@ -587,7 +587,7 @@ export const projectsData: ProjectData[] = [
     name: 'EvenGo',
     featured: true,
     homeDifferential:
-      'PWA desplegada en Vercel Serverless con Concierge IA multi-LLM (failover Gemini → Groq → estático), capa LLM FinOps en 5 niveles, ETL en vivo del GCBA y analítica climática (140 tests en CI).',
+      'PWA desplegada en Vercel Serverless con Concierge IA multi-LLM (failover Gemini → Groq → estático), capa LLM FinOps en 5 niveles, ETL en vivo del GCBA y analítica climática.',
     metadata: {
       slug: 'evengo',
       category: 'Full-Stack & IA Aplicada',
@@ -671,7 +671,7 @@ export const projectsData: ProjectData[] = [
           layer: 'Calidad & CI',
           technologies: ['Vitest', 'Oxlint', 'GitHub Actions', 'CI/CD'],
           rationale:
-            'Configuración dual node + jsdom con 140 tests unitarios en 9 suites (59 de SSE/FinOps, 20 de ETL GCBA), 0 warnings en Oxlint sobre 43 archivos y pipeline CI en cada push/PR.',
+            'Integración continua para proteger la estabilidad del asistente, la ingesta de eventos y la optimización de recursos.',
         },
       ],
       engineeringHighlights: [
@@ -682,7 +682,7 @@ export const projectsData: ProjectData[] = [
           solution:
             'trimForLLM() separa claves privadas (_fullEvents, _calendarInvite) enviadas al cliente del payload reducido al LLM; evaluateBuenosAiresRules() resuelve clima/vestimenta en Node.js; saludos iniciales hacen short-circuit a 0 tokens; el historial aplica sliding window preservando alternancia user/model y el último turno evita doble inferencia.',
           impact:
-            'Menor consumo de tokens por conversación y comportamiento predecible verificado por 59 tests.',
+            'Menor consumo de tokens por conversación y respuestas más predecibles.',
         },
         {
           title:
@@ -803,7 +803,7 @@ export const projectsData: ProjectData[] = [
             'Replica Set rs0 para transacciones multi-documento, colecciones inmutables/append-only forzadas por hooks (payments con 405 en PATCH/DELETE y audit_log protegido), virtuals e índices compuestos y TTL.',
         },
         {
-          layer: 'Infraestructura & Testing',
+          layer: 'Infraestructura y consistencia',
           technologies: [
             'Docker',
             'Docker Compose',
@@ -814,7 +814,7 @@ export const projectsData: ProjectData[] = [
             'ESLint',
           ],
           rationale:
-            'Dockerfile multi-stage no-root, docker-compose con auto-inicialización de Replica Set, seed idempotente, 19 archivos de tests unitarios + E2E con mongodb-memory-server en API y 3 suites Vitest en frontend.',
+            'Dockerfile multi-stage no-root, docker-compose con auto-inicialización de Replica Set, seed idempotente.',
         },
       ],
       engineeringHighlights: [
@@ -872,7 +872,7 @@ export const projectsData: ProjectData[] = [
     name: 'CodeScribe AI',
     featured: true,
     homeDifferential:
-      'Pipeline asíncrono NestJS + BullMQ/Redis fail-closed y grafo adaptativo Map-Reduce en LangGraph + Google Gemini con defensa en 4 capas anti-prompt-injection/XSS y 235+ tests en CI.',
+      'Pipeline asíncrono NestJS + BullMQ/Redis fail-closed y grafo adaptativo Map-Reduce en LangGraph + Google Gemini con defensa en 4 capas anti-prompt-injection/XSS.',
     metadata: {
       slug: 'codescribe-ai',
       category: 'IA & Sistemas Distribuidos',
@@ -968,7 +968,7 @@ export const projectsData: ProjectData[] = [
             'StateGraph con control por asyncio.Semaphore, cascada de modelos (gemini-3.8-flash → 3.6-flash → 3.5-flash-lite) y filtrado preventivo de archivos sensibles (.env, *.pem, *.key).',
         },
         {
-          layer: 'Cloud, Seguridad & Testing',
+          layer: 'Cloud y seguridad',
           technologies: [
             'Docker',
             'Docker Compose',
@@ -988,7 +988,7 @@ export const projectsData: ProjectData[] = [
             'Ruff',
           ],
           rationale:
-            'Imágenes no-root aisladas, blueprints para stack $0.00/mes, auditoría bloqueante de dependencias en CI y 235+ pruebas automatizadas (40 frontend, 117 unit + 6 E2E backend, 72+ motor IA).',
+            'Imágenes no-root aisladas, blueprints para stack $0.00/mes, auditoría bloqueante de dependencias en CI.',
         },
       ],
       engineeringHighlights: [
@@ -1197,7 +1197,7 @@ export const projectsData: ProjectData[] = [
       category: 'Full-Stack & IA Aplicada',
       role: 'Desarrollo full-stack, sincronización de datos e integración de IA',
       status: 'PWA de presupuesto familiar con borradores locales y fusión automática de cambios',
-      statusBadge: '68 pruebas superadas',
+      statusBadge: 'Finanzas colaborativas',
       links: {
         repoUrl: 'https://github.com/KLGomez/presupuest-app',
         liveUrl: 'https://planner-presupuestapp.vercel.app/',
@@ -1249,13 +1249,13 @@ export const projectsData: ProjectData[] = [
           title: 'Delta Sync por clave de almacenamiento',
           problem: 'Antes, editar un solo mes implicaba enviar todo el historial.',
           solution: 'La migración de PostgreSQL guarda cada clave en planner_space_entries. El cliente usa read_space_delta y sync_space_entries cuando están disponibles y recurre a la API anterior si faltan.',
-          impact: 'Una prueba con más de 4 MB de historial verifica el límite de 500 KB por entrada. Otra comprueba que solo se envíe el mes editado.',
+          impact: 'Delta Sync reduce la transferencia al mes o catálogo modificado y permite ampliar el historial sin el límite global anterior.',
         },
         {
-          title: 'Pruebas de las reglas financieras',
+          title: 'Integridad de las operaciones financieras',
           problem: 'Una actualización fallida de categorías o tarjetas puede dejar varios meses con datos inconsistentes.',
           solution: 'Extraje las reglas a funciones tipadas, validé la versión antes de escribir y añadí una reversión si falla la actualización.',
-          impact: 'Las 68 pruebas pasaron en local, incluidas las de permisos, historial de versiones y vencimientos en PGlite.',
+          impact: 'Las operaciones preservan la coherencia entre meses, pagos y vencimientos, con acceso controlado por espacio.',
         },
       ],
       learningsAndNextSteps:
