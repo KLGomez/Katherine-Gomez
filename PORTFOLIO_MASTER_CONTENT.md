@@ -30,7 +30,7 @@ Arquitectura modular, APIs resilientes en **MongoDB/Redis** y sistemas con **LLM
 1. **VS Code Marketplace:** Extensión **GitSOS** (`klgomez.gitsos`) publicada y plataforma web en producción (`Vercel`).
 2. **235+ & 140 Tests:** Suites automatizadas en CI/CD (`CodeScribe AI`, `EvenGo`, `GoGYM`, `GitSOS`).
 3. **AWS CLF-C02:** Certificada oficialmente (verificable en Credly) · Preparando `DP-700`.
-4. **5 Ecosistemas:** Soluciones Full-Stack + IA aplicada con seguridad, `LLM FinOps` y colas asíncronas.
+4. **6 Ecosistemas:** Soluciones Full-Stack + IA aplicada con seguridad, `LLM FinOps` y colas asíncronas.
 
 ### Bio / Sobre mí
 Soy desarrolladora Full-Stack e IA Aplicada (**TypeScript/NestJS**, **Python/FastAPI**, **React/Next.js**) enfocada en construir software confiable que resiste uso real: APIs con control atómico de concurrencia, cobros idempotentes, colas asíncronas en **BullMQ/Redis** y sistemas conversacionales con **Google Gemini** y **LangGraph** diseñados bajo presupuesto (**LLM FinOps**).
@@ -67,6 +67,7 @@ No me quedo en prototipos felices: blindo fronteras críticas (*OAuth 2.0*, cifr
 | `#3` | **GoGYM** | `Full-Stack & Operaciones` | `Demo en Vivo · Release Candidate` | `Sí` | Control atómico anti-overbooking en `MongoDB`, rotación de refresh tokens con *single-flight*, cobros inmutables e idempotentes, check-in QR y 10 endpoints analíticos *AI-ready*. |
 | `#4` | **CodeScribe AI** | `IA & Sistemas Distribuidos` | `Release Candidate · 235+ Tests CI` | `Sí` | Pipeline asíncrono en `NestJS` + `BullMQ`/`Redis` *fail-closed* y grafo adaptativo Map-Reduce en `LangGraph` + `Google Gemini` con defensa en 4 capas anti-prompt-injection y XSS. |
 | `#5` | **Medora** | `Full-Stack & IA Aplicada` | `MVP Avanzado · En Endurecimiento` | `No` | Ecosistema clínico políglota (`Next.js`, `NestJS`, `FastAPI`) con agenda SSE, confirmaciones `.ics` + fallback WhatsApp/Web Push, subida directa a `Cloudflare R2`/`AWS S3` y copiloto `CORA` en solo lectura. |
+| `#6` | **PresupuestApp** | `Full-Stack & IA Aplicada` | `PWA · Local y nube` | `No` | Motor financiero compartido entre localStorage y Supabase, con detección de conflictos y carga de gastos con Gemini. |
 
 ---
 
@@ -370,6 +371,18 @@ Separar el núcleo transaccional (`NestJS`) del servicio cognitivo (`FastAPI`) s
 
 ---
 
+### Proyecto #6 · PresupuestApp
+
+[Repositorio](https://github.com/KLGomez/presupuest-app) · `/projects/presupuestapp`
+
+La PWA permite registrar gastos sin conexión, consultar vencimientos y compartir un presupuesto familiar. React utiliza un adaptador para guardar datos en el dispositivo o sincronizarlos con PostgreSQL mediante Supabase.
+
+* **Sincronización.** El control de versiones detecta ediciones concurrentes. Pasar de documentos mensuales a movimientos individuales reduciría los conflictos entre compras distintas.
+* **Asistente.** Gemini interpreta el texto de una compra y Pydantic valida los campos antes de que la persona confirme el gasto.
+* **Simulación.** JavaScript calcula escenarios hipotéticos sin consumir la cuota de IA ni cambiar los datos guardados.
+
+---
+
 ## 4. Checklist Consolidado de Pendientes (`[COMPLETAR MANUALMENTE]`)
 
 ### 1. GitSOS
@@ -414,3 +427,7 @@ Separar el núcleo transaccional (`NestJS`) del servicio cognitivo (`FastAPI`) s
 * **Capturas y remediación pre-producción:**
   * Grabar captura o GIF de la agenda `SSE` y del copiloto `CORA` para sumar a `public/images/`.
   * Revisar la configuración de producción, el almacenamiento de credenciales, la autorización por profesional y la cobertura de pruebas antes de ampliar la publicación.
+
+### 6. PresupuestApp
+
+* Confirmar la URL pública de Vercel antes de activar el enlace en la ficha.

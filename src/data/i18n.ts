@@ -416,7 +416,7 @@ export const profileDataEn: ProfileData = {
       title: 'Modular Backend, Concurrency & Integrity',
       description:
         'NestJS and FastAPI services with BullMQ/Redis async queues, atomic anti-overbooking in MongoDB, integer-cents idempotent payments, Svix-verified webhooks and append-only audit logs.',
-      backedBySlugs: ['gogym', 'codescribe-ai', 'medora'],
+      backedBySlugs: ['gogym', 'codescribe-ai', 'medora', 'presupuestapp'],
     },
     {
       id: 'security-by-design',
@@ -963,6 +963,74 @@ export const projectsDataEn: ProjectData[] = [
         'Separating NestJS from the FastAPI service isolates Python dependencies. Before expanding the deployment, the priorities are strengthening access controls, reviewing production configuration and adding tests for data isolation.',
     },
   },
+  {
+    ...projectsData[5]!,
+    homeDifferential: 'One financial engine for offline personal budgets and shared household workspaces.',
+    metadata: {
+      ...projectsData[5]!.metadata,
+      role: 'Full-stack development, data synchronization and AI integration',
+      status: 'PWA with local storage and shared cloud workspaces',
+      statusBadge: 'PWA · Local and cloud',
+    },
+    cardPreview: {
+      ...projectsData[5]!.cardPreview,
+      title: 'PresupuestApp — Personal and household budgeting',
+      tagline: 'Track expenses offline and share a monthly budget with your household.',
+      executiveSummary:
+        'See balances, upcoming bills and category limits in one place. Enter expenses in plain language with Gemini and preview how a purchase would affect your balance without changing actual transactions.',
+    },
+    caseStudy: {
+      contextAndProblem:
+        'How much can we spend after covering this month’s bills? In a shared household, the answer changes whenever someone logs a purchase, even while offline.',
+      solutionSummary:
+        'I built a PWA that supports both personal budgets on a single device and shared workspaces on Supabase. Both modes use the same rules to calculate balances, group expenses and forecast spending.',
+      endToEndFlow: [
+        'A user enters a purchase manually or types “I spent $35,000 on groceries with Visa in three installments.”',
+        'For assisted entry, a Python function checks the session and usage quota. Gemini parses the text and Pydantic validates the fields for the user to review.',
+        'Once confirmed, the browser recalculates the balance and category totals.',
+        'In a shared workspace, the app syncs changes to PostgreSQL and flags concurrent edits to the same monthly document.',
+      ],
+      stackDecisions: [
+        {
+          layer: 'Interface and calculations',
+          technologies: projectsData[5]!.caseStudy.stackDecisions[0]!.technologies,
+          rationale: 'The PWA keeps the interface available offline and runs simulations on the device.',
+        },
+        {
+          layer: 'Shared data',
+          technologies: projectsData[5]!.caseStudy.stackDecisions[1]!.technologies,
+          rationale: 'An adapter separates financial rules from storage. Row-level security limits access based on workspace membership.',
+        },
+        {
+          layer: 'Assistant and reminders',
+          technologies: projectsData[5]!.caseStudy.stackDecisions[2]!.technologies,
+          rationale: 'Serverless functions enforce AI usage limits and send email reminders for upcoming bills.',
+        },
+      ],
+      engineeringHighlights: [
+        {
+          title: 'Consistent balances across modes',
+          problem: 'Separate implementations could produce different totals for identical expenses.',
+          solution: 'The financial engine receives a storage adapter with the same operations for local and shared budgets.',
+          impact: 'A single set of financial rules can be tested and maintained in one place.',
+        },
+        {
+          title: 'Detecting concurrent edits',
+          problem: 'A device coming back online may hold an older budget.',
+          solution: 'The sync engine compares versions, merges changes to separate keys and flags conflicts on the same key.',
+          impact: 'Households can review conflicting edits before one overwrites the other.',
+        },
+        {
+          title: 'What-if scenarios without AI calls',
+          problem: 'Comparing potential purchases requires repeatable results without using the assistant’s quota.',
+          solution: 'JavaScript runs simulateWhatIf() locally. Gemini handles expense parsing and recommendations.',
+          impact: 'Users can recalculate scenarios without contacting a model or changing saved transactions.',
+        },
+      ],
+      learningsAndNextSteps:
+        'Storing one document per month makes budgets easy to read, but separate purchases in the same month can still conflict. The next step is to sync individual transactions.',
+    },
+  },
 ];
 
 export function getLocalizedProfile(locale: Locale): ProfileData {
@@ -971,7 +1039,7 @@ export function getLocalizedProfile(locale: Locale): ProfileData {
 
 export function getLocalizedProjects(locale: Locale): ProjectData[] {
   const projects = locale === 'en' ? projectsDataEn : projectsData;
-  return ['codescribe-ai', 'evengo', 'gitsos', 'medora', 'gogym'].flatMap((slug) =>
+  return ['codescribe-ai', 'evengo', 'gitsos', 'medora', 'gogym', 'presupuestapp'].flatMap((slug) =>
     projects.filter((project) => project.metadata.slug === slug).map((project) => {
       const overview = caseOverviews[locale][project.metadata.slug];
       return {

@@ -41,6 +41,14 @@ const previews: Record<Slug, Preview> = {
     ],
     paths: ['M77 37 H96 M185 37 H205 M77 91 H96 M185 91 H205'],
   },
+  presupuestapp: {
+    layout: 'branch',
+    nodes: [
+      [5, 47, 64, ['Gasto', 'Expense']], [89, 47, 89, ['Adaptador', 'Adapter'], 'decision'],
+      [211, 20, 98, ['localStorage', 'localStorage'], 'output'], [211, 76, 98, ['Supabase', 'Supabase'], 'output'],
+    ],
+    paths: ['M69 59 H89 M178 59 H194 V32 H211', 'M194 59 V88 H211'],
+  },
   gogym: {
     layout: 'branch',
     nodes: [

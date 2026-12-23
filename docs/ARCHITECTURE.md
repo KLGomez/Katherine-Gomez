@@ -7,7 +7,7 @@ Este documento explica cómo está diseñado, tipado y conectado el portfolio pr
 ## 1. Mapa General (Big Picture)
 
 ### ¿Qué problema resuelve?
-Presenta el posicionamiento profesional (**Full-Stack & Applied AI Engineer · TypeScript · Python · AWS CLF-C02**), métricas verificables (`proofStats`), 5 casos de estudio técnicos profundos en rutas estáticas dedicadas (`/projects/[slug]`), matriz de habilidades por dominio, certificaciones, formación académica y canales de contacto directo, manteniendo la identidad visual **Tilo** (tema claro crema/cobre y oscuro obsidiana/lima) y una escena 3D interactiva en WebGL con degradación limpia a SVG.
+Presenta el posicionamiento profesional (**Full-Stack & Applied AI Engineer · TypeScript · Python · AWS CLF-C02**), métricas verificables (`proofStats`), 6 casos de estudio técnicos profundos en rutas estáticas dedicadas (`/projects/[slug]`), matriz de habilidades por dominio, certificaciones, formación académica y canales de contacto directo, manteniendo la identidad visual **Tilo** (tema claro crema/cobre y oscuro obsidiana/lima) y una escena 3D interactiva en WebGL con degradación limpia a SVG.
 
 ### Actores, entradas, decisiones y salidas
 - **Fuente única de verdad (`src/data/portfolio.data.ts`) e i18n (`src/data/i18n.ts`, `src/lib/locale.ts`):** centralizan `profileData`/`profileDataEn`, `projectsData`/`projectsDataEn`, `UI_COPY` (`ES`/`EN`), `PROJECT_CATEGORIES`, `ALL_PROJECT_TAGS` y los helpers `getProjectBySlug` e `isValidExternalUrl`.
@@ -83,7 +83,7 @@ flowchart TD
 ### Capa 2: Única Fuente de Verdad Tipada
 - **`src/data/portfolio.data.ts`:**
   - Define interfaces estrictas para perfil (`ProfileData`, `TechnicalPillar`, `SkillCategory`, `CertificationItem`, `EducationItem`) y proyectos (`ProjectData`, `ProjectMetadata`, `ProjectCardPreview`, `ProjectCaseStudy`, `ProjectPendingChecklist`).
-  - Exporta `profileData` y `projectsData` con 5 proyectos unificados (`gitsos`, `evengo`, `gogym`, `codescribe-ai`, `medora`).
+  - Exporta `profileData` y `projectsData` con 6 proyectos unificados (`gitsos`, `evengo`, `gogym`, `codescribe-ai`, `medora`, `presupuestapp`).
   - Provee `PROJECT_CATEGORIES`, `ALL_PROJECT_TAGS`, `getFeaturedProjects()`, `getProjectBySlug(slug)` e `isValidExternalUrl(url)`, que filtra placeholders `[COMPLETAR MANUALMENTE]` para evitar enlaces rotos en producción.
 
 ### Capa 3: Sistema de Diseño Tilo, Layout Global y Anti-FOUC
@@ -165,8 +165,8 @@ sequenceDiagram
    - **Qué pasaría si se hiciera mal:** leer `localStorage` dentro de `useState` inicial rompería SSR por diferencia entre servidor y cliente; actualizarlo en `useEffect` provocaría parpadeo crema -> oscuro y warnings de React 19.
 
 3. **Frontera Server vs. Client Components y SSG (`page.tsx`, `projects/[slug]/page.tsx`):**
-   - **Qué hace:** mantiene páginas y placas SVG como Server Components y genera las 5 páginas de casos de estudio en build time con `generateStaticParams()`.
-   - **Qué pasaría si se hiciera mal:** marcar todo el árbol como `'use client'` enviaría innecesariamente datos completos de los 5 casos de estudio al bundle JS de la home y perdería SEO/metadata granular por ruta.
+   - **Qué hace:** mantiene páginas y placas SVG como Server Components y genera las 6 páginas de casos de estudio en build time con `generateStaticParams()`.
+   - **Qué pasaría si se hiciera mal:** marcar todo el árbol como `'use client'` enviaría innecesariamente datos completos de los 6 casos de estudio al bundle JS de la home y perdería SEO/metadata granular por ruta.
 
 4. **Carga perezosa de Three.js y degradación limpia a SVG (`TiloStage.tsx`):**
    - **Qué hace:** importa `three` bajo demanda dentro de `useEffect`, limita el *delta time* (`Math.min(rawDt, 0.05)`), pausa el loop fuera de viewport o en `document.hidden`, libera geometrías/materiales/texturas/`PMREMGenerator` al desmontar y mantiene visible el SVG si falla WebGL o ocurre `webglcontextlost`.

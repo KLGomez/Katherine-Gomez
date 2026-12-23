@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const detail = readFileSync('src/components/projects/ProjectDetailContent.tsx', 'utf8');
-assert.match(detail, /<ProjectArchitecture\b/, 'All four additional cases must use their own architecture graphs.');
+assert.match(detail, /<ProjectArchitecture\b/, 'All additional cases must use their own architecture graphs.');
 assert.match(detail, /<CodeScribeArchitecture\b/, 'Keep the reviewed CodeScribe implementation.');
 if (process.argv.includes('--source-only')) process.exit(0);
 
@@ -13,6 +13,7 @@ const expected = {
   evengo: ['Gemini', 'Groq', 'Respuesta estática'],
   gitsos: ['Gemini', 'Sin conexión', 'Confirmación humana'],
   medora: ['Recordatorio', 'Solo lectura', 'Revisión profesional'],
+  presupuestapp: ['localStorage', 'Supabase', 'Adaptador'],
   gogym: ['MongoDB', 'Queda cupo', 'Sin cupo'],
 };
 for (const [slug, labels] of Object.entries(expected)) {
@@ -24,4 +25,4 @@ for (const [slug, labels] of Object.entries(expected)) {
   assert.match(detail, /data-tour-step="0"/, 'No tour should start automatically.');
   for (const label of labels) assert.ok(detail.toLowerCase().includes(label.toLowerCase()), `${slug}: missing ${label}`);
 }
-console.log('Five distinct architecture tours, opt-in controls and mobile lanes verified in the export.');
+console.log('Six distinct architecture tours, opt-in controls and mobile lanes verified in the export.');
