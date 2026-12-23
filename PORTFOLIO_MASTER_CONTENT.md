@@ -67,7 +67,7 @@ No me quedo en prototipos felices: blindo fronteras críticas (*OAuth 2.0*, cifr
 | `#3` | **GoGYM** | `Full-Stack & Operaciones` | `Demo en Vivo · Release Candidate` | `Sí` | Control atómico anti-overbooking en `MongoDB`, rotación de refresh tokens con *single-flight*, cobros inmutables e idempotentes, check-in QR y 10 endpoints analíticos *AI-ready*. |
 | `#4` | **CodeScribe AI** | `IA & Sistemas Distribuidos` | `Release Candidate · 235+ Tests CI` | `Sí` | Pipeline asíncrono en `NestJS` + `BullMQ`/`Redis` *fail-closed* y grafo adaptativo Map-Reduce en `LangGraph` + `Google Gemini` con defensa en 4 capas anti-prompt-injection y XSS. |
 | `#5` | **Medora** | `Full-Stack & IA Aplicada` | `MVP Avanzado · En Endurecimiento` | `No` | Ecosistema clínico políglota (`Next.js`, `NestJS`, `FastAPI`) con agenda SSE, confirmaciones `.ics` + fallback WhatsApp/Web Push, subida directa a `Cloudflare R2`/`AWS S3` y copiloto `CORA` en solo lectura. |
-| `#6` | **PresupuestApp** | `Full-Stack & IA Aplicada` | `PWA · Local y nube` | `No` | Motor financiero compartido entre localStorage y Supabase, con detección de conflictos y carga de gastos con Gemini. |
+| `#6` | **PresupuestApp** | `Full-Stack & IA Aplicada` | `PWA · Local y nube` | `No` | Fusión de tres vías por gasto, Delta Sync por clave y 68 pruebas superadas en local. |
 
 ---
 
@@ -377,7 +377,10 @@ Separar el núcleo transaccional (`NestJS`) del servicio cognitivo (`FastAPI`) s
 
 La PWA permite registrar gastos sin conexión, consultar vencimientos y compartir un presupuesto familiar. React utiliza un adaptador para guardar datos en el dispositivo o sincronizarlos con PostgreSQL mediante Supabase.
 
-* **Sincronización.** El control de versiones detecta ediciones concurrentes. Pasar de documentos mensuales a movimientos individuales reduciría los conflictos entre compras distintas.
+* **Sincronización.** La fusión de tres vías combina gastos independientes del mismo mes. Supabase Realtime avisa de nuevas revisiones si está habilitado y hay consultas de respaldo cada 30 segundos.
+* **Delta Sync.** Con la migración aplicada, el cliente transfiere las claves modificadas. Cada entrada admite hasta 500 KB. Si faltan las funciones de PostgreSQL, el cliente utiliza la API anterior.
+* **Arquitectura.** TypeScript define contratos para el motor financiero. React separa estado, acciones e interfaz y delega la gestión de la cuenta en hooks especializados.
+* **Validación.** 68 pruebas superadas en local, con cobertura de conflictos, permisos por fila y transferencias parciales.
 * **Asistente.** Gemini interpreta el texto de una compra y Pydantic valida los campos antes de que la persona confirme el gasto.
 * **Simulación.** JavaScript calcula escenarios hipotéticos sin consumir la cuota de IA ni cambiar los datos guardados.
 

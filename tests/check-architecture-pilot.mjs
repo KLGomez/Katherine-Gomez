@@ -13,7 +13,7 @@ const expected = {
   evengo: ['Gemini', 'Groq', 'Respuesta estática'],
   gitsos: ['Gemini', 'Sin conexión', 'Confirmación humana'],
   medora: ['Recordatorio', 'Solo lectura', 'Revisión profesional'],
-  presupuestapp: ['localStorage', 'Supabase', 'Adaptador'],
+  presupuestapp: ['localStorage', 'Supabase', 'Fusión de tres vías', 'Delta Sync', 'Revisar'],
   gogym: ['MongoDB', 'Queda cupo', 'Sin cupo'],
 };
 for (const [slug, labels] of Object.entries(expected)) {

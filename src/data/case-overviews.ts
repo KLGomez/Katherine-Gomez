@@ -14,11 +14,11 @@ export const caseOverviews: Record<Locale, Record<ProjectSlug, CaseOverview>> = 
   es: {
     presupuestapp: {
       title: 'PresupuestApp — Presupuestos personales y familiares',
-      subtitle: 'Registrá gastos sin conexión y compartí el presupuesto del mes con tu familia.',
-      problem: 'Cuando dos personas cargan compras desde distintos dispositivos, una edición puede reemplazar a la otra.',
-      contribution: 'Integré el cálculo de saldos con almacenamiento local y sincronización en Supabase. Gemini interpreta gastos que la persona revisa antes de guardarlos.',
-      evidence: 'El repositorio incluye pruebas de sincronización y simulaciones de gastos que se calculan en el navegador.',
-      visual: 'Cómo se guarda un gasto en el dispositivo o se sincroniza con el espacio familiar.',
+      subtitle: 'Registrá gastos sin conexión y reuní las compras de varios dispositivos en un presupuesto familiar.',
+      problem: 'Dos personas podían cargar compras distintas del mismo mes y aun así tener que resolver un conflicto.',
+      contribution: 'Implementé una fusión de tres vías en TypeScript y sincronización incremental con Supabase. Las compras independientes se combinan automáticamente y las ediciones incompatibles se revisan.',
+      evidence: '68 pruebas superadas en local, con casos de edición simultánea, permisos y transferencias parciales sobre PostgreSQL en PGlite.',
+      visual: 'Seguí el recorrido de dos compras desde el borrador local hasta el presupuesto familiar.',
     },
     'codescribe-ai': {
       title: 'CodeScribe AI — Documentación de arquitectura con IA',
@@ -64,11 +64,11 @@ export const caseOverviews: Record<Locale, Record<ProjectSlug, CaseOverview>> = 
   en: {
     presupuestapp: {
       title: 'PresupuestApp — Personal and household budgeting',
-      subtitle: 'Track expenses offline and share a monthly budget with your household.',
-      problem: 'When two people log purchases on separate devices, one edit can overwrite another.',
-      contribution: 'I connected balance calculations to local storage and Supabase sync. Gemini parses expenses for users to review before saving.',
-      evidence: 'The repository includes sync tests and spending simulations that run in the browser.',
-      visual: 'How a purchase is saved on the device or synced to a household workspace.',
+      subtitle: 'Track expenses offline and combine purchases from multiple devices in one household budget.',
+      problem: 'Two people could record different purchases in the same month and still have to resolve a conflict.',
+      contribution: 'I built a three-way merge in TypeScript and added incremental sync with Supabase. Independent purchases merge automatically. Incompatible edits prompt a review.',
+      evidence: '68 tests passed locally, including simultaneous edits, permissions and partial transfers with PostgreSQL in PGlite.',
+      visual: 'Follow two purchases from a local draft to a shared household budget.',
     },
     'codescribe-ai': {
       title: 'CodeScribe AI — AI-assisted architecture documentation',
