@@ -373,7 +373,7 @@ Separar el núcleo transaccional (`NestJS`) del servicio cognitivo (`FastAPI`) s
 
 ### Proyecto #6 · PresupuestApp
 
-[Repositorio](https://github.com/KLGomez/presupuest-app) · `/projects/presupuestapp`
+[Repositorio](https://github.com/KLGomez/presupuest-app) · [Abrir aplicación](https://planner-presupuestapp.vercel.app/) · `/projects/presupuestapp`
 
 La PWA permite registrar gastos sin conexión, consultar vencimientos y compartir un presupuesto familiar. React utiliza un adaptador para guardar datos en el dispositivo o sincronizarlos con PostgreSQL mediante Supabase.
 
@@ -427,7 +427,3 @@ La PWA permite registrar gastos sin conexión, consultar vencimientos y comparti
 * **Capturas y remediación pre-producción:**
   * Grabar captura o GIF de la agenda `SSE` y del copiloto `CORA` para sumar a `public/images/`.
   * Revisar la configuración de producción, el almacenamiento de credenciales, la autorización por profesional y la cobertura de pruebas antes de ampliar la publicación.
-
-### 6. PresupuestApp
-
-* Confirmar la URL pública de Vercel antes de activar el enlace en la ficha.

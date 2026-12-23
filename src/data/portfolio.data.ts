@@ -1200,7 +1200,7 @@ export const projectsData: ProjectData[] = [
       statusBadge: 'PWA · Local y nube',
       links: {
         repoUrl: 'https://github.com/KLGomez/presupuest-app',
-        liveUrl: '',
+        liveUrl: 'https://planner-presupuestapp.vercel.app/',
       },
     },
     cardPreview: {
@@ -1262,7 +1262,7 @@ export const projectsData: ProjectData[] = [
         'Guardar un documento por mes simplifica la lectura del presupuesto, pero dos gastos distintos del mismo mes pueden entrar en conflicto. El próximo paso es sincronizar cada movimiento por separado.',
     },
     pendingChecklist: {
-      urlsAndMetrics: ['Confirmar la URL pública de Vercel.'],
+      urlsAndMetrics: [],
       visualAssets: [],
       securityGitAndDocs: [],
     },
