@@ -13,7 +13,8 @@ for (const slug of ['codescribe-ai','evengo','gitsos','medora','gogym', 'presupu
   assert.match(page, /Mi aporte/);
   if (slug === 'presupuestapp') {
     const visible = page.replace(/<script[\s\S]*?<\/script>/g, '');
-    assert.match(visible, /68 pruebas/);
+    assert.match(visible, /Finanzas colaborativas/);
+    assert.doesNotMatch(visible, /68 pruebas|PGlite/);
     assert.match(visible, /Delta Sync/);
     assert.ok(visible.includes('https://planner-presupuestapp.vercel.app/'));
     assert.doesNotMatch(visible, /El próximo paso es sincronizar cada movimiento/);
